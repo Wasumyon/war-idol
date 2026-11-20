@@ -223,7 +223,12 @@ channel.
     the principal; each next offer stays open, Debtobot snickers to try the legitimate way
     (impossible), and the job is forced before the following wall. Spacing is for playtesting.
   - **Facility names** (author, 2026-11-18): dark, mythological. The audition's target is
-    **ARGUS**. Later ones: **PLUTO**, **NEPTUNE**.
+    **ARGUS**. *(Updated 2026-11-20, author.)* The story raids
+    are ARGUS → **ANANKE** → **LETHE**, kicking off in the last third of the game (outline
+    Beats 28A, 36A); LETHE ends in the runner getaway. The repeatable job's smaller facilities
+    are **CHARON** and **NEPTUNE**, with a pool for more: CHRONOS, TITAN, CHAOS, the three
+    Furies (ALECTO, MEGAERA, TISIPHONE). Open: PLUTO's place; whether minor raids stay a
+    regular offer or become rare.
 - *(mine)* After that the buyer is most naturally the info dealer — Ottenok, then Kathay — or the
   loanshark's master again. Not decided.
 

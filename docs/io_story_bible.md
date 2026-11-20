@@ -109,7 +109,7 @@ Four streamers, one per side of how a culture consumes a war:
   Detail: `canon/08_cast.md`.
 * **Kathay** — an underground conspiracy broadcaster with real hacking skills; bombastic, talks over
   guests, sells supplements and Faraday helmets. After Ottenok dies she takes over his position as
-  the info dealer — badly.
+  the info dealer — badly — and joins the crew as its hacker on top of it.
 
 Supporting cast — Tank, Keno, the Gazestruck soldier, the recruiter and others: `canon/08_cast.md`.
 

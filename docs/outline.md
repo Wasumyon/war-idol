@@ -8,8 +8,8 @@ are in `punchlist.md` §B. Beats marked *proposed* fill a gap the bible leaves a
 The story follows the narrator (an amputee veteran seeking legitimacy and absolution) and Chip (a broke, neurotic VTuber seeking viral popularity as armor against abandonment) as they navigate the counterinsurgency media-industrial complex on Io.
 
 - **Act 1: The protective illusion (Beats 01–16, 0–25%)** — Chaac, the rejection, Keno's, the contract, Day 1's stream; Aysel and Langley; the red flag; Kathay's stream and the LZ.
-- **Act 2: The cracking facade (Beats 17–33, 25–75%)** — Albrecht's rescue, Ottenok's trap and death, the ice, the gala, Aysel's vendetta, the EMP, the visor falls, the capture.
-- **Act 3: The interrogation, the heist and the finale concert (Beats 34–40, 75–100%)** — Albrecht's one scene and the deal; one shared path through the heist; the finale concert is the fork, into Ending A or Ending B.
+- **Act 2: The cracking facade (Beats 17–33, 25–75%)** — Albrecht's rescue, Ottenok's trap and death, the ice, the gala, the loanshark's raids begin (ANANKE), Aysel's vendetta, the EMP, the visor falls, the capture.
+- **Act 3: The interrogation, the heist and the finale concert (Beats 34–40, 75–100%)** — Albrecht's one scene and the deal; the last raid (LETHE) and its getaway; one shared path through the heist; the finale concert is the fork, into Ending A or Ending B.
 
 Beats 01–10 are Day 1 and are written (`game/story/scenes/00_`–`04_`). The beat numbers changed in the
 three-act restructure; the old-to-new map is at the end.
@@ -199,7 +199,7 @@ money, pamphlets and soundbites (bible, Act 1).
 ### Beat 26: Reorganizing the Crew
 - **Setting:** Tank's Mechie Garage.
 - **Action:** The crew consolidates. Langley signs on as primary tactical enforcer. The narrator is formally designated **Executive Producer**, controlling operations, stream routes, and asset allocation.
-- **Kathay:** She does not join the crew. She takes over Ottenok's position as the info dealer — badly (bible). She sells to the crew like anyone else, oversells, gets things wrong, and is the leak point Aysel will use in Beat 30.
+- **Kathay:** She takes over Ottenok's position as the info dealer — badly (bible). She sells to the crew like anyone else, oversells and gets things wrong. **She is also a member of the crew** (author, 2026-11-20), on top of her own business: the hacker on the jobs that need one, the loanshark's raids included (Beats 28A, 36A). She is still the leak point Aysel uses in Beat 30, and it cuts deeper now that she is one of them.
 
 ### Beat 27: Infiltrating the Terpsichores
 - **Setting:** Upper Tier Spire, Juno Grand District.
@@ -210,6 +210,15 @@ money, pamphlets and soundbites (bible, Act 1).
 - **Action:** Kathay cracks the estate network from her chair while Chip runs social interference. The narrator infiltrates Aysel's sanctum.
 - **The Discovery** *(proposed)*: the hardware, not the plan. Ministry of Logistics procurement for synchronized mass-driver engines, and the Terpsichore boosters from Beat 25 routed into it. It reads as an arms build-up no one can explain. What it is for is Albrecht's to say, in Beat 34 — the bible gives him one scene, and it should not be pre-empted here.
 - **Fallout:** Chip leaks what they found on stream. Aysel is exposed on public channels.
+
+### Beat 28A: ANANKE — The Loanshark's Raids Begin *(proposed; placement open, days 24–27)*
+- **Source:** the author, 2026-11-20. Mechanics: `stealth_spec.md` §5 (the job); `game_design.md` THE DAY > THE OPENING CYCLES (the loanshark).
+- **Action:** The loanshark's big secret raids start here and run through the last third of the game. ARGUS (the audition, days 6–10) was the test; **ANANKE** is the first of the big ones, a story stealth map. Kathay comes along as the crew's hacker.
+- **The raids:** the story raids are ARGUS → ANANKE → LETHE (Beat 36A). Smaller facilities are the repeatable job's maps, not story beats: CHARON, NEPTUNE, and a pool of names for more (CHRONOS, TITAN, CHAOS, the three Furies — ALECTO, MEGAERA, TISIPHONE).
+- **Open:**
+  - What ANANKE is and what the crew takes from it; what the loanshark's client wants with it.
+  - Whether PLUTO (named 2026-11-18 as a later raid) stays a story raid or joins the pool.
+  - Whether the minor raids stay a repeatable job offer (`stealth_spec.md` §5, counted on for income) or become rare.
 
 ### Beat 29: Aysel's Vendetta
 - **Setting:** Broadcast network back-alleys.
@@ -259,6 +268,31 @@ money, pamphlets and soundbites (bible, Act 1).
 - **Setting:** Tank's blackout bunker.
 - **Action:** Whatever footage survived the blackout and the capture is raw, but the Ministry controls the decryption keys and transmission towers. Any broadcast showing unrendered humans is instantly scrubbed as "deepfake terrorist propaganda." They need hard, knock-down evidence — proof that Albrecht knowingly ran it — and a way to put it on every screen.
 - **Aysel's drive** *(proposed)*: Kathay finally cracks what Ottenok left in the locker (Beat 19). It points the way into the Ministry.
+
+### Beat 36A: LETHE — The Getaway *(proposed; placement open, days 32–36)*
+- **Source:** the author, 2026-11-20. The runner's side (sweeps, the lane lock, the setpiece) is to be written into `game_design.md` THE RUNNER.
+- **Setting:** LETHE, a secret facility in the outskirts; then the perimeter road out.
+- **The raid:** the last and biggest of the loanshark's raids (Beat 28A), a story stealth map. The crew gets what they came for and runs for it in the rig: a quick, dirty escape.
+- **The getaway (runner):** a harder setpiece with few enemies.
+  - The base's defence lasers sweep down the shoulders, off the lanes, and burn whatever is out there. Then the beam comes in, taking the three lanes on one side one by one while the player weaves.
+  - It keeps creeping until the rig is pinned in the last of the five lanes, with obstacles to jump, dash through or wait out, and drones' rounds sailing overhead.
+  - The rig's driving AI will not leave its route: **ROUTE LOCKED** (the same message every run shows as it starts). Chip argues with the crew; the narrator, driving, has to unlock the onboard driving AI; Kathay plugs her computer into the navigation module and hacks it. The laser's warning light is under the rig, the player is hammering left against the lock, and at the last moment a new lane lights up and the rig skirts onto the safe shoulder.
+  - The beam's energy dies down. Everything on that side is melted, and nothing is left to chase them. A few seconds to film the wreckage before the goal.
+- **Not live.** The job's rule holds: nothing goes on the channel. No donation pings, no chat; new music. The getaway should feel darker, more alone and isolated. Chip films anyway, to sell the reel.
+- **Draft lines** (the author's, for the run's opening chatter; not yet edited against the style guide):
+  - MC: "Don't film!"
+  - Chip: "I-I'm not live! M-maybe we could sell this reel to our slavemaster."
+  - MC: "Oh hells!"
+  - Chip: "PLEASE! I need to do this, ok? Or my heart is going to explode!"
+  - MC: "Just...! Just be careful ok?"
+  - Chip: "Haha... You know Chip, Ms. Careful... Always!"
+- **After:** a story scene follows the getaway. Its content is open.
+- **Open:**
+  - Whether the route lock is real (the rig's AI refuses to steer) or partly the visor's text; the bible's rule is that the visor lies.
+  - What LETHE holds, and whether it ties into the way into the Ministry (Beat 36).
+  - How a raid for the loanshark fits after the deal with Albrecht (Beat 34).
+  - After the twist, the melted wreckage the player films is people.
+  - Whether Kathay's hack unlocks locked routes on the map afterwards.
 
 ### Beat 37: The Assembly
 - **Setting:** Captain Keno's back room.

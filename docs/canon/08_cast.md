@@ -84,6 +84,9 @@ detail and the supporting cast. The original design doc's cast table is the sour
   - Visual design: `source_art/characters/aysel_design.md`.
 - **Kathay is a handle, not a name.** Nobody in this world goes by a real one — Chip,
   Aysel, Langley are all brands. She has an ordinary name nobody has used in years.
+- **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) she
+  is both the info dealer in Ottenok's chair and a member of the crew, its hacker on the jobs
+  that need one, the loanshark's raids included. Her own business comes first when it suits her.
 - Unwritten stubs: Aysel's stream, **Issac Thermidor** (intelligence officer), special
   ops, a wartuber, the bartender, duelling fans, a jaded soldier, a contented officer, a
   stoic soldier, a fake pioneer.

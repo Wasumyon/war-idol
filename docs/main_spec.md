@@ -40,10 +40,10 @@ Placement, by the beat numbers of the three-act `outline.md`:
 | 6–10 | Investigation offers; Day 7 Kathay at the LZ (16, canon 11); free days; checkpoint at 10 closes Act 1 |
 | 11–15 | Albrecht's rescue (17); Ottenok's trap and death (18–19); free days |
 | 16–19 | Ice sequence (20–25): hub locked, four scripted days |
-| 20–27 | Crew reorganised (26), gala and the hardware (27–28), vendetta (29), the bait (30), free days |
+| 20–27 | Crew reorganised (26), gala and the hardware (27–28), proposed: the ANANKE raid (28A), vendetta (29), the bait (30), free days |
 | 28–30 | EMP, the visor falls, captured (31–33) |
 | 31 | Interrogation; the crew takes the deal (34) |
-| 32–40 | Shared by every player: out of custody (35), inadmissible truth (36), assembly (37), heist (38), escape (39), finale concert and the fork (40) |
+| 32–40 | Shared by every player: out of custody (35), inadmissible truth (36), assembly (37), heist (38), escape (39), finale concert and the fork (40); proposed: the LETHE raid and getaway (36A) |
 
 The ending is chosen at the finale concert (day 40), not at the interrogation: the lane pick sets the
 `route` flag, and the ending plays after it. Days 31–40 are placeholders.
