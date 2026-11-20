@@ -1,6 +1,8 @@
 # The stealth minigame — spec
 
-Status: **design agreed 2026-11-15, not built.** §10 lists what is still open. Project: root `game/`,
+**Working design, 2026-11-19.** Build steps 1–3 are in the prototype. Q already freezes movement
+and shows the full overlay. Target selection and takedowns are the next build step (§11).
+The formation, alert and escape rules below are the design draft for review. Project: root `game/`,
 folder `game/minigames/stealth/`. Sources: the bible (Act 3, the heist), `outline.md` beats 16, 18, 27–28, 35,
 38, 39, canon 8 and 11, `game_design.md`, `main_spec.md` §3 and §5. Replaces the
 provisional note `boundarypush/heist-escape-minigame.md`.
@@ -22,13 +24,32 @@ Clearing guards is never required. It is used two ways:
 A map is 5–10 minutes. Depth comes from a small number of abilities against the layout, not from
 map size.
 
+### The first formation
+
+Give the player a safe spot overlooking three guards and a goal they can see. One sentry
+watches the approach to the goal. A second guard watches that sentry. A third watches the
+second guard, but nobody watches the third guard's back. Space them so that a clean approach
+to the third guard also puts the takedown outside the other two guards' hearing.
+
+The player presses Q, looks from guard to guard and spots the exposed third guard. Removing
+him takes his sightline off the second. Peeling the second opens a path behind the sentry.
+From there the player can reach the goal or remove the last guard for a safer trip back.
+The first playtest question is whether the player can point to the opening and explain why
+it works before taking the first guard down.
+
+Teach this small formation before the heist. In a later room, a passing patrol might briefly
+leave a guard exposed, or a planter might let the player cut a sightline themselves. In the
+heist and escape, combine familiar rules in denser rooms. An optional side route can hold
+intel, a useful item or valuables to sell. The extra reward or a clear flank can make one
+more guard worth peeling after the route to the objective is already open.
+
 ## 2. Decisions
 
 | question | decision |
 |---|---|
 | Where it appears | Story beats and a repeatable free-slot job |
 | Control | One leader (the narrator) in real time; crew are abilities, not bodies |
-| Detection | Alarm, then escape or hide. Caught while alarmed = back to the checkpoint |
+| Detection | A confirmed sighting starts pursuit on the same map. Getting caught currently returns the player to a checkpoint. Hearts are an alternative to try (§6). |
 | Takedowns | Knockout only, always, before and after the reveal |
 | Pictures | An aim-mode action: Q, click the subject, it snaps. No hold. The snap makes noise |
 | Overlay | Real time shows guard facing and filling meters; Q shows everything. On a debug toggle to compare |
@@ -40,26 +61,34 @@ map size.
 
 ## 3. Moving and being seen
 
-- **Move:** WASD. Hold a key to crouch-walk: slower, smaller footstep noise.
+- **Move:** WASD. In the prototype, crouch-walking is slower and makes less footstep noise.
 - **Sprint and stamina** (author, 2026-11-17: you can't run all the time). Hold Shift to run:
   faster, louder footsteps, and it drains a stamina bar. When the bar is empty he drops to a walk
   until it refills. *(proposed)* It refills while walking, faster while crouched or still. A rest
   buff can give extra stamina for one map (`game_design.md`, REST).
-- **Sight:** every guard has a vision cone drawn on the floor. Standing in it fills that guard's
+- **Sight:** an attentive guard has a vision cone drawn on the floor. Standing in it fills that guard's
   detection meter; it fills faster the closer you are and drains when you leave. Walls block it.
   Low cover blocks it only while crouched.
 - **Height:** on high ground you are hidden from guards below. A guard on high ground does not see
   the floor below unless he is already alerted.
 - **Concealment:** patches (steam vents, sulfur fog, hanging tarps) hide anyone inside them.
-- **Hearing:** guards also have a hearing range, drawn as a fainter arc than the vision cone.
-  Footsteps inside it fill the detection meter slowly; crouching shrinks your footsteps.
+- **Hearing:** Q shows hearing range as a fainter arc than sight. The prototype counts footsteps
+  inside this range and sustained footsteps can currently fill the meter to alarm. The draft
+  caps sound alone at yellow (§6). For the first formation, try giving noise only to explicit
+  actions such as a shot, snap or takedown. Check whether footstep noise adds enough tension
+  to justify making the player slow down. Sprint noise, soft soles and escort noise depend on
+  that choice.
 - **Noise:** an action's noise is a **red dashed outline** on the floor with a sound symbol,
   centred on whoever makes it and shown in aim mode before you commit. On the action, a soft
-  white ring travels outward from the centre and stops at that outline. **Every guard inside the
-  outline who was not knocked out by the action is alerted** and walks to the centre; everyone
-  outside it is unaffected. Guards the outline would catch are marked while you aim.
-- **Guard states:** patrol → suspicious (walks to what he noticed) → alarmed → searching → patrol.
-  A knocked-out guard who is found by another raises suspicion in that guard.
+  white ring travels outward from the centre and stops at that outline. A conscious guard inside
+  hears the action, even if the source is outside his sightline. A mobile guard may investigate
+  the sound's origin. A stationary sentry holds his post and can turn to face it. Deliberately
+  drawing that sentry's attention can open the lane he was watching. Q marks who would hear.
+- **Guard routines:** a patrol opens and closes gaps as it walks. A stationary sentry can cover
+  one narrow lane from a distance. An inattentive guard might have only a short area of vision.
+  A sleeper can start with no sight at all. Both can become threats when disturbed. At yellow,
+  a guard on post can gain a longer, focused cone, including one who had no cone at rest.
+  A sleeper is easy to reach when isolated, but a nearby guard can hear the takedown.
 
 The cones, circles and meters are the AR visor's overlay. That satisfies "no HUD without an
 instrument" (`game_design.md`) and gives the reveal something to take away (§10).
@@ -97,8 +126,26 @@ Actions on a target:
 | Picture | the narrator | One shot of a subject in line of sight and in lens range (§5) | Medium, at the narrator |
 | Gas canister | item | Thrown; a small knockout cloud | Small |
 
-A knockout that another guard sees happening goes straight to alarm. Knocked-out guards stay
-down for the rest of the map.
+A guard who sees the player performing a knockout gains detection by the sight rule (§6).
+A guard who only hears it reacts to the noise. Taking physical cover and being watched by
+another guard are separate risks. Cover can spoil Langley's knockout shot. A witness can
+spot the narrator even when the knockout itself succeeds. Knocked-out guards stay down for
+the rest of the map. The earlier design has a discovered body raise suspicion. The reference
+game removes bodies after takedowns. The choice for War Idol is open (§10).
+
+### Field tools and escape routes
+
+Smoke bombs and Io foliage planters are single-use items found on the map. Give a player a
+reason to notice where they could use one on the way in. On the way out, they might already
+have prepared the route, or recognize the opportunity with a guard on their heels.
+
+- A planter completes a row at a spot laid out by the map designer. The empty site gives
+  no cover. A completed row blocks sight through it, so the player can cross on the far side
+  or cut one guard's view of another. It can be deployed during pursuit in time to escape.
+- A smoke bomb gives someone caught in the open a chance to break sight and change direction.
+  Smoke placement, reach and duration are still to be tried.
+- Other terrain and tool ideas include a ladder to a different approach, a door the player
+  can close behind them, or caltrops to slow a pursuer. Choose tools to suit the room.
 
 ## 5. Pictures
 
@@ -164,14 +211,25 @@ channel.
 
 ## 6. The alarm
 
-- A full detection meter on any guard starts an **alarm** in that area: guards converge on where
-  you were last seen.
-- Break line of sight and stay unseen for a few seconds and they drop to **searching**, then
-  return to patrol.
-- Every alarm raises the map's **crisis level** by one for the rest of the run: detection meters
-  fill faster, and in the job the payout multiplier drops a step. This is the cost of being loud.
-- A guard who reaches you while alarmed **catches** you: back to the last checkpoint, unbanked
-  shots lost, crisis level kept.
+- **Blue, relaxed.** The guard follows his ordinary routine. Entering his sight starts a
+  visible charge toward full detection. The player has time to react.
+- **Yellow, attentive.** A partial sighting or an audible action can draw attention. Break
+  sight during the charge and the guard stays yellow for a while before relaxing to blue.
+  A lone investigator leaving a post can open a route the player can use immediately.
+- **Red, confirmed sighting.** A guard must spot the player long enough to fill the meter.
+  The area alarm draws a response to the last sighting. The player keeps control and flees
+  on the same map. At high alert a gap may still open, but crossing takes quick timing.
+- **Losing pursuit.** Once sight breaks, guards search the last known position. The player
+  can wait them out, take another route or move through the gap they leave. When the search
+  ends, surviving guards resume their usual posts or routes. What a newly woken sleeper
+  does after a search is open.
+- **Cost of an alarm.** The prototype raises crisis for the rest of the run, making later
+  detection faster. The earlier job design also reduces the payout multiplier. Playtest
+  whether the lasting detection penalty fits the quick return to normal guard behavior.
+- **Contact.** The prototype returns a caught player to the last checkpoint and keeps crisis.
+  The picture system calls for unbanked shots to be lost on a catch. A proposed alternative
+  is for a pursuing guard to knock off a heart on contact while the player can still escape.
+  Contact damage, recovery and what happens at zero hearts are open.
 - Story maps have no fail state beyond the checkpoint, unless the beat scripts one.
 
 ## 7. The party
@@ -237,6 +295,14 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 
 ## 10. Open points
 
+- **Reading and executing a peel.** Q shows facing, cover, sight and the actions' audible
+  ranges. Should selecting a guard also highlight every visual witness, or should players
+  trace the cones? Should an exposed rear takedown be one immediate, reliable input?
+- **Search and recovery.** Decide whether an awakened sleeper goes back to sleep or gains
+  a patrol, whether bodies remain discoverable, and how long yellow attention lingers.
+  Compare ordinary footstep noise with noise only from actions (§3). Try heart damage
+  against the prototype's checkpoint catch and review persistent crisis (§6).
+
 - **The job's loose ends** (§5): who the dark buyers are, what the Ministry trouble event is, and
   what "the enemy's fortified areas" look like through the visor before the reveal — a colonist
   position rendered as a nest, whose pictures would mean something else afterwards.
@@ -257,7 +323,9 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 1. Grey-box test map, the narrator's movement, crouch, the camera rig with both presets.
 2. Guards: patrol paths, cones, detection meter, the state machine, the alarm and the checkpoint.
 3. Noise circles and concealment, cover and height.
-4. Aim mode, with the narrator's takedown and Chip's distraction.
+4. Extend the existing Q pause into aim mode, with the narrator's takedown and Chip's
+   distraction. Use the three-guard formation in §1 to check the first peel. Follow it
+   with a short chase room for comparing the §6 recovery rules and single-use tools.
 5. Pictures as an aim-mode action: subjects, lens range, shots, distance to danger, banking.
 6. The segment root: `begin(args)`, `finished(result)`, and one job offer in `calendar_data.gd`.
    Extend `tests/first_shot_campaign` to play it headless (0 failures).
