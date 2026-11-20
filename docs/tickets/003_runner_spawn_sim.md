@@ -1,6 +1,6 @@
 # Ticket 003 — runner spawn simulation test
 
-**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** open
+**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** built 2026-11-19; awaiting Claude review. All 3 zones x 3 seeds x 90 s pass; simulation runtime 3.720 s; full suite 21 tests, 0 failed; no gameplay files changed; committed locally, not pushed.
 
 ## Goal
 A headless test that runs the runner's spawner on its own, against a fake player driving at
