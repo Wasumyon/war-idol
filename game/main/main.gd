@@ -244,6 +244,15 @@ func debug_runner(zone: String, seed: int, start_t: float) -> void:
 	await _show(node, world)
 
 
+func debug_toggle_bend() -> void:
+	if not OS.is_debug_build() or transition.is_busy() or not is_instance_valid(current):
+		return
+	if current.scene_file_path == "res://minigames/runner/runner_segment.tscn":
+		var run = current.get("_run")
+		if is_instance_valid(run):
+			run.debug_toggle_bend()
+
+
 func debug_jump(day: int) -> void:
 	if transition.is_busy():
 		return

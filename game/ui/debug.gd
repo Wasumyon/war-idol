@@ -48,6 +48,7 @@ func _ready() -> void:
 	_hotkey(keys, KEY_F4, "File all entries", func() -> void: get_parent().debug_file_all())
 	_hotkey(keys, KEY_F5, "Toggle visor reveal", func() -> void: get_parent().debug_toggle_reveal())
 	_hotkey(keys, KEY_F6, "Play tunnel (hub only)", func() -> void: get_parent().debug_tunnel())
+	_hotkey(keys, KEY_F8, "Toggle runner bend", func() -> void: get_parent().debug_toggle_bend())
 	var runner_row := HBoxContainer.new()
 	column.add_child(runner_row)
 	_runner_stage = OptionButton.new()

@@ -44,6 +44,10 @@ var start_t := 0.0
 var debug_run := false
 var elapsed := 0.0
 var _debug_label: Label
+var bend := RunnerBend.new()
+var _stage_def: RouteDef
+var _start_z := 0.0
+var _test_bend := false
 
 var followers := 0.0
 var money := 0.0
@@ -78,7 +82,10 @@ func _ready() -> void:
 		rng = RandomNumberGenerator.new()
 		rng.randomize()
 	shields = route_def.start_shields
+	_stage_def = route_def
+	_start_z = player.global_position.z
 	_apply_look()
+	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
 	run_timer.timeout.connect(_end_run)
@@ -113,6 +120,32 @@ func _apply_look() -> void:
 
 func intensity() -> float:
 	return route_def.intensity.sample(clampf(elapsed / route_def.duration, 0.0, 1.0)) if route_def.intensity != null else 1.0
+
+
+func _sample_bend() -> void:
+	bend.sample_route(route_def, _start_z - player.global_position.z, cam.global_position.z)
+
+
+func update_bend_visuals() -> void:
+	_sample_bend()
+	# 100 m behind, 1100 m ahead, well beyond the 480 m fog end. Snap to the
+	# 2 m vertex grid so moving the plane never changes its bend tessellation.
+	var center_z := floorf(player.global_position.z / 2.0) * 2.0 - 500.0
+	$Ground.global_position.z = center_z
+	$LaneLines.global_position.z = center_z
+	bend.apply_material($Ground.material_override)
+	bend.apply_material($LaneLines.material)
+	$BendVisuals.apply($Spawner, bend)
+	$Backdrop.apply_bend(bend)
+
+
+func debug_toggle_bend() -> void:
+	if not OS.is_debug_build():
+		return
+	_test_bend = not _test_bend
+	route_def = RunnerBend.test_route(_stage_def) if _test_bend else _stage_def
+	update_bend_visuals()
+	_update_hud(1.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -179,13 +212,14 @@ func _reticle_half() -> Vector2:
 ## Returns the point of interest whose screen position falls inside the
 ## viewfinder rectangle, or null.
 func _film_target():
+	_sample_bend()
 	var half := _reticle_half()
 	var best = null
 	var best_d := INF
 	for n in get_tree().get_nodes_in_group("interest"):
 		if not (n is Area3D) or not n.visible:
 			continue
-		var gp: Vector3 = n.global_position
+		var gp: Vector3 = bend.visual(n.global_position)
 		if cam.is_position_behind(gp):
 			continue
 		var sp := cam.unproject_position(gp)
@@ -228,8 +262,9 @@ func _update_hud(mult: float) -> void:
 	var t := int(ceil(run_timer.time_left))
 	time_label.text = "%02d:%02d" % [int(t / 60.0), t % 60]
 	if _debug_label != null:
-		_debug_label.text = "%s | %s | %.1f / %.1fs | intensity %.2f" % [
-			route_def.zone_id, route_def.tier, elapsed, route_def.duration, intensity()]
+		_debug_label.text = "%s | %s | %.1f / %.1fs | intensity %.2f | bend %s" % [
+			route_def.zone_id, route_def.tier, elapsed, route_def.duration, intensity(),
+			"on" if route_def.bend_scale != 0.0 else "off"]
 
 
 func _end_run() -> void:

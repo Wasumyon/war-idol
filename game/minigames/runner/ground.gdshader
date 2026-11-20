@@ -11,11 +11,22 @@ uniform float track_half_width = 10.4;
 uniform float track_edge = 2.5;
 uniform float patch_size = 70.0;   // metres per repeat of the large patches
 uniform float grain_size = 9.0;   // metres per repeat of the fine grain
+uniform float bend_cx = 0.0;
+uniform float bend_cy = 0.0;
+uniform float bend_scale = 0.0;
+uniform float cam_z = 0.0;
+uniform bool lane_line = false;
+uniform vec3 lane_color : source_color = vec3(0.22, 0.22, 0.24);
 
 varying vec3 world_pos;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float d = max(0.0, cam_z - world_pos.z);
+	vec3 offset = vec3(bend_cx * d * d, bend_cy * d * d, 0.0) * bend_scale;
+	if (bend_scale != 0.0) {
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(world_pos + offset, 1.0)).xyz;
+	}
 }
 
 void fragment() {
@@ -34,4 +45,8 @@ void fragment() {
 	ALBEDO = mix(flats, track, on_track);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.1;
+	if (lane_line) {
+		ALBEDO = lane_color;
+		SPECULAR = 0.5;
+	}
 }

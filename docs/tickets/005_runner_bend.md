@@ -1,6 +1,6 @@
 # Ticket 005 — the runner's bend (curved-world road)
 
-**For:** GPT (Astra)   **Written by:** Claude, 2026-11-19   **Status:** open
+**For:** GPT (Astra)   **Written by:** Claude, 2026-11-19   **Status:** built; 23 tests, 0 failed; awaiting Wesley's clarification on filming's negative control (120 m bend moves 17 px inside a 56 px-high viewfinder; proposed edge-based check), then Claude review and Wesley's window playtest
 
 ## Goal
 The runner's road can swing left and right and rise and dip ahead of the player, by bending

@@ -19,6 +19,12 @@ class_name RouteDef extends Resource
 @export_group("Pacing")
 @export var intensity: Curve
 
+@export_group("Road shape")
+@export var bend_x: Curve
+@export var bend_y: Curve
+@export var bend_length := 1200.0
+@export var bend_scale := 0.0
+
 @export_group("Look")
 @export var sky_texture: Texture2D
 @export var far_texture: Texture2D

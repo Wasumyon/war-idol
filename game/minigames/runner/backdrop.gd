@@ -11,9 +11,17 @@ extends Node3D
 
 var _player: Node3D
 var _start_z := 0.0
+var _rest_xy := Vector2.ZERO
+
+
+func apply_bend(bend: RunnerBend) -> void:
+	# Equivalent to the offset at 300 m: enough horizon motion to read a turn.
+	position.x = _rest_xy.x + bend.cx * bend.scale * 90000.0
+	position.y = _rest_xy.y + bend.cy * bend.scale * 90000.0
 
 
 func _ready() -> void:
+	_rest_xy = Vector2(position.x, position.y)
 	_player = get_tree().get_first_node_in_group("player")
 	if _player != null:
 		_start_z = _player.global_position.z

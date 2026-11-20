@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://minigames/runner/art/backdrop/io_sky.webp" id="11_sky"]
 [ext_resource type="Texture2D" path="res://minigames/runner/art/backdrop/io_terrain.png" id="12_terrain"]
 [ext_resource type="Shader" uid="uid://c640en7n4v4qt" path="res://minigames/runner/ground.gdshader" id="13_ground"]
+[ext_resource type="Script" path="res://minigames/runner/bend_visuals.gd" id="14_bend"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
 sky_horizon_color = Color(0.55, 0.53, 0.5, 1)
@@ -51,7 +52,8 @@ shader = ExtResource("13_ground")
 shader_parameter/noise_tex = SubResource("GroundNoiseTex_1")
 
 [sub_resource type="PlaneMesh" id="GroundMesh_1"]
-size = Vector2(2400, 8000)
+size = Vector2(2400, 1200)
+subdivide_depth = 599
 
 [sub_resource type="StandardMaterial3D" id="BackSky_1"]
 shading_mode = 0
@@ -122,6 +124,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3600)
 material_override = SubResource("GroundMat_1")
 mesh = SubResource("GroundMesh_1")
+extra_cull_margin = 600.0
 
 [node name="LaneLines" type="Node3D" parent="."]
 script = ExtResource("8_lanelines")
@@ -192,6 +195,9 @@ shape = SubResource("StreamHitShape_1")
 
 [node name="Spawner" type="Node3D" parent="."]
 script = ExtResource("4_spawner")
+
+[node name="BendVisuals" type="Node" parent="."]
+script = ExtResource("14_bend")
 
 [node name="RunTimer" type="Timer" parent="."]
 one_shot = true
