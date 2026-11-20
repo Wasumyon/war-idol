@@ -99,6 +99,11 @@ instrument" (`game_design.md`) and gives the reveal something to take away (§10
   once it starts to fill. Nothing else.
 - **In aim mode (Q):** the full picture — vision cones, hearing arcs, noise outlines, and which
   guards an action would alert.
+- **Before confirming a takedown:** show a warning bar above the narrator if another guard
+  would react. Draw a slowly pulsing arc from each responding guard toward the narrator.
+  The bar names the predicted consequence in plain words, such as “Will wake a guard” or
+  “A guard will see you.” Hearing alone can wake a sleeper or draw attention (§6).
+  Update the bar and arcs as the player cycles targets. Clear both when nobody would react.
 - This is one exported setting on the segment root, switched from the Debug layer, with three
   values: `always` (cones in real time too), `facing` (the default above) and `aim_only` (nothing
   in real time, not even facing). Play all three on the first map, then keep one (§11 step 8).
@@ -295,9 +300,7 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 
 ## 10. Open points
 
-- **Reading and executing a peel.** Q shows facing, cover, sight and the actions' audible
-  ranges. Should selecting a guard also highlight every visual witness, or should players
-  trace the cones? Should an exposed rear takedown be one immediate, reliable input?
+- **Executing a peel.** Should an exposed rear takedown be one immediate, reliable input?
 - **Search and recovery.** Decide whether an awakened sleeper goes back to sleep or gains
   a patrol, whether bodies remain discoverable, and how long yellow attention lingers.
   Compare ordinary footstep noise with noise only from actions (§3). Try heart damage
