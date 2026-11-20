@@ -56,6 +56,7 @@ Every element serves the licence. If a beat does not touch this, it is decoratio
   * *Audio:* human screaming and radio static become synthesised roars.
   * *Visuals:* interface lag shifts anchors and hitboxes — a subtle hint that the 3D monster is
     covering a smaller human frame.
+* **Only the soldiers see bugs.** The colonists wear no filter; they know they are fighting men.
 * Some of Albrecht's old loyalists are among them, caught in the crossfire (see Albrecht).
 * Scene rules for writing the lie — the tells, who has seen what: `canon/02_the_lie.md`.
 
@@ -133,19 +134,31 @@ The campaign runs **40 in-game days**, with checkpoints every five. Loop and eco
   miner wielding industrial tools. **They are captured** at once by Albrecht's elite forces to
   contain the leak.
 
-### Act 3: The interrogation and the fork (75–100%)
+### Act 3: The interrogation, the heist and the finale concert (75–100%)
 * Albrecht confronts them face to face — the numbers, the elites' corruption, and the plan to smash
-  the moons into Eden. This is his one scene of self-justification.
-* **The permanent fork:**
-  * **Route A — Whistleblower, the burden of truth (canon route, full Act 3).** The player rejects
-    Albrecht. The last act is **the heist**: with Chip, break out, get the hard, knock-down evidence,
-    and escape with it under separatist support, then broadcast the unfiltered footage. Society
-    collapses, the elites are exposed, the genocide stops, and humanity has to face its stagnation.
-    Aysel survives as a beacon, a possible next Grand Executor.
-  * **Route B — Complicit, the hero (short epilogue).** The player agrees with Albrecht. A chilling
-    time-skip: the MC lives a lavish, decorated life as a war hero; Chip's channel is a huge success
-    and her avatar's eyes are dead; the artificial war quietly grinds on toward Eden.
-    **Aysel becomes the enemy** (rough, subject to change). The player may kill her. If they
-    refuse, Albrecht moves to kill her, and the player may stop him. Each outcome changes the
-    epilogue.
-* **How the run feeds the fork is open** — `game_design.md`, "The ending".
+  the moons into Eden. This is his one scene of self-justification. **The crew accepts his deal out
+  loud**, whatever each of them means by it, and his admissions are secretly recorded.
+* **One path for everyone up to the concert.** The heist gets the hard evidence, so every player
+  has it in hand at the end.
+* **The fork is the finale concert**, a huge idol event and the culmination of the concert rhythm
+  game. Aysel, a Terpsichore, brings it up either way. At Chip's side, the MC talks it through with
+  her; the player's earlier answers lean what he says, but the player has the final say. The choice
+  drops as lanes, an even split for and against Albrecht from a neutral start. Same stage, same
+  song, opposite meaning.
+  * **Ending A — Whistleblower, the burden of truth.** The screen behind Chip shows the carnage: the
+    flip from killing monsters to killing people. Images and emotion move the crowd; the logistics
+    trail, the collision schematics and the recording are the part people can check. Albrecht runs
+    or is captured (open). The shakeup improves things for a while, then business as usual takes
+    over: no one wants radical change, and Albrecht was right that things only improve for a while.
+    **Aysel becomes Grand Executor.** Eventually the congress pushes to end her dictatorial term,
+    the stagnation sets back in, and she has to deal with the same internal rot he did.
+  * **Ending B — Complicit, the hero.** The concert sells Albrecht's plan. The refurbished old
+    shelters and new ones lift off, and Io is sent into Europa. It breaks the gridlock at the cost
+    of many lives: **the infested side is left behind**, and the more complete the excision, the
+    better for the story. Albrecht wants no loose ends. The player can talk him into saving a few;
+    if they do, his warning comes to pass in the epilogue (grudges, insurgency, terrorism).
+    **Aysel knows the truth and can't let it go ahead**; she becomes the enemy at the concert (how
+    she is stopped is open: she turns mid-song, rushes the stage, or is disposed of out of the
+    crowd's sight).
+* **The run does not decide the ending.** Earlier answers only lean the deliberation; each epilogue
+  shows the consequences of the choice. The mechanics: `game_design.md`, "The ending".

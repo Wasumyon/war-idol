@@ -556,8 +556,9 @@ THE DIALS
        High Drama    :  [OPEN -- access not yet named]
        High Sympathy :  [OPEN -- access not yet named]
 
-     This is the conduct axis and the only one carrying STORY paths. It picks the
-     ending: the sign of the net total decides Whistleblower or Complicit.
+     This is the conduct axis and the only one carrying STORY paths. It does not pick
+     the ending: its answers lean the MC's deliberation at the finale concert, and the
+     player has the final say (THE ENDING).
 
      It is a conduct axis rather than a faction one, which is why it works -- it is
      available in every scene. You can offer it in a bedroom, a bar or a car.
@@ -642,7 +643,7 @@ MECHANICS RULES STILL IN FORCE (from canon 11)
   honest, and a consistent marker on every axis choice is how the player infers a tally.
   One marker lands in the intro.
 
-  The ending is [OPEN] -- three models, none settled. See THE ENDING below.
+  The ending is settled: a two-door choice made at the finale concert. See THE ENDING below.
 
   Hype is floor plus window. The floor comes only from mandatory content and gates the
   story; the window comes from optional content and performance and gates the bonus.
@@ -665,67 +666,42 @@ MECHANICS RULES STILL IN FORCE (from canon 11)
 THE ENDING
 ----------
 
-  [OPEN -- unsettled. Three models, none chosen; A and B are not compatible. This wants
-  settling before the last chapter is written, and will be settled in a dedicated
-  session. All are cheap to try.]
+  [SETTLED 2026-11-19. Model C, chosen at the finale concert. Models A (the total
+  decides) and B (the total sets the offers) are dropped. The story side -- both
+  endings, Aysel, the costs -- is the bible's, Act 3.]
 
 
-  MODEL A -- DETERMINATION
+  THE CHOICE
 
-    The ending is the sign of the net Drama <> Sympathy total. There is no final menu.
-    Checkpoints record the value for feedback; they do not decide.
+    A straight two-door choice at the climax: support Albrecht or betray him. Both
+    doors are open to every player.
 
-    For     :  the ending is the run, and it cannot be contradicted.
-    Against :  no scene at the climax, and the man becomes something without ever
-               acting. Canon 13 wants Albrecht one scene of self-justification or the
-               title is decoration, and this model gives him none.
+    It is made inside the finale concert, the culmination of the concert rhythm game,
+    the way the rig's name is picked in the first run. At Chip's side, the MC talks it
+    through with her: the player makes his intentions clear and they weigh the
+    problems. Then the choice drops as lanes, some for siding with Albrecht and some
+    for betraying him. Chip starts in a neutral lane and the split is even, so the
+    player has to move; freezing decides nothing.
+    (proposed) Two lanes per side, the middle lane forcing a move.
 
-
-  MODEL B -- THE OFFERS                                          (proposed)
-
-    The axis decides WHICH OFFERS EXIST. The player decides which to accept.
-
-      -  A high-Drama, established player is offered a seat at the table. Refusing it
-         is the betrayal.
-      -  A high-Sympathy player is never offered that seat, because nobody would offer
-         it to him. He gets a different temptation, framed as relief rather than
-         promotion.
-
-    The run sets the menu; the player picks an item. Each ending's cost is set by the
-    run, because what is being given up differs in each case.
-
-    An extreme player may face a single offer. That is not lost agency -- they decided
-    already, by becoming someone with no other door.
-
-    For     :  the climax is a scene, and it lets him SELL OUT, which is the character.
-               Canon 4: he cannot reconcile practicality and morality himself, so he
-               subcontracts the job to legitimacy, which makes it absolution. That is
-               a choice, not a tally being read out.
-    Against :  a middle player can hold both offers and take either, so the ending can
-               contradict the run.
+    Act 3 is one shared path up to it: at the interrogation the crew accepts
+    Albrecht's deal out loud, everyone runs the heist and has the evidence, and the
+    concert decides whether it is used.
 
 
-  MODEL C -- THE CHOICE
+  WHAT THE RUN DOES
 
-    The author's framing. At the climax the player agrees or disagrees with Albrecht's
-    designs, and either supports him or reports him. A straight two-door choice.
+    No axis decides the ending or closes a door. Certain answers through the game lean
+    the MC's deliberation with Chip toward one side; the player always has the final
+    say. Each epilogue shows the consequences of the lane picked.
 
-    It rules out pure Model A, and it gives Albrecht his scene.
+    One branch inside an ending: in Ending B the player can talk Albrecht into saving
+    a few of the infested side, and the epilogue answers for it (bible, Act 3).
 
-    (proposed) Both doors stay open for everyone; the run sets how each door is framed
-    and what it costs. A high-Drama player who reports him gives up the seat they
-    earned; a high-Sympathy player who supports him is selling out. This keeps Model B's
-    strength (the run prices the choice) without a middle player's ending contradicting
-    the run.
-
-
-  WHAT WOULD SETTLE IT
-
-    Draft the last beat each way, short, and read them. This is a decision made by
-    drafting rather than by argument -- twenty lines each would show it.
-
-  [OPEN] How the run feeds the fork. A scene fork rules out pure Model A.
-         docs/main_spec.md assumes neither: days 31-40 are gated on a route flag.
+  [OPEN] Which answers lean the deliberation which way, and how the lines read them.
+  [OPEN] The lane layout.
+  [OPEN] What it takes to talk Albrecht round in Ending B.
+         The calendar's route flag is now set by the lane pick (docs/main_spec.md).
 
 
 WHAT THE PLAYER SEES
@@ -844,8 +820,7 @@ SCOPE AND PRIORITIES
 OPEN QUESTIONS
 --------------
 
-  1.  THE ENDING. Moved to its own section above -- three models, unsettled. It needs a
-      decision before the last chapter is written, in a dedicated session.
+  1.  THE ENDING. Settled 2026-11-19 -- see THE ENDING above.
 
   2.  "Only Drama <> Sympathy has different paths" does not match the bullets above:
       propaganda has two trees and Bloodlust has one. If the distinction is STORY

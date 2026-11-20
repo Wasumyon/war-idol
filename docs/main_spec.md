@@ -20,8 +20,9 @@ Keep the bible's and canon 11's 40 days with a checkpoint every five. The count 
 constant in code, so it can move.
 
 - Acts by the bible's percentages: Act 1 = days 1–10, Act 2 = 11–30, Act 3 = 31–40. The EMP and
-  capture (70–75%) land on days 28–30; the interrogation and fork on day 31.
-- The outline has 34 beats on the calendar (07–40, plus Route B's epilogue; 01–06 are the prologue
+  capture (70–75%) land on days 28–30; the interrogation on day 31; the finale concert, which is
+  the fork, on day 40.
+- The outline has 34 beats on the calendar (07–40, with two endings after 40; 01–06 are the prologue
   the written scenes already cover inside Day 1). Several share a day and the ice sequence (20–25)
   runs four days, which gives roughly 24–28 story days.
 - That leaves about 12 fully free days, plus the open slot on story days that use only one. About
@@ -41,11 +42,11 @@ Placement, by the beat numbers of the three-act `outline.md`:
 | 16–19 | Ice sequence (20–25): hub locked, four scripted days |
 | 20–27 | Crew reorganised (26), gala and the hardware (27–28), vendetta (29), the bait (30), free days |
 | 28–30 | EMP, the visor falls, captured (31–33) |
-| 31 | Interrogation and the fork (34). Route B: epilogue (B1), calendar ends here |
-| 32–40 | Route A: breakout (35), inadmissible truth (36), assembly (37), heist (38), escape (39), broadcast (40) |
+| 31 | Interrogation; the crew takes the deal (34) |
+| 32–40 | Shared by every player: out of custody (35), inadmissible truth (36), assembly (37), heist (38), escape (39), finale concert and the fork (40) |
 
-The ending stays open: days 31–40 are placeholders gated on a `route` flag, and the calendar
-does not assume Model A or Model B.
+The ending is chosen at the finale concert (day 40), not at the interrogation: the lane pick sets the
+`route` flag, and the ending plays after it. Days 31–40 are placeholders.
 
 ## 3. Data model
 

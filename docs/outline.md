@@ -9,7 +9,7 @@ The story follows the narrator (an amputee veteran seeking legitimacy and absolu
 
 - **Act 1: The protective illusion (Beats 01–16, 0–25%)** — Chaac, the rejection, Keno's, the contract, Day 1's stream; Aysel and Langley; the red flag; Kathay's stream and the LZ.
 - **Act 2: The cracking facade (Beats 17–33, 25–75%)** — Albrecht's rescue, Ottenok's trap and death, the ice, the gala, Aysel's vendetta, the EMP, the visor falls, the capture.
-- **Act 3: The interrogation and the fork (Beats 34–40, 75–100%)** — Albrecht's one scene, the fork; Route A's breakout, heist and broadcast; Route B's epilogue.
+- **Act 3: The interrogation, the heist and the finale concert (Beats 34–40, 75–100%)** — Albrecht's one scene and the deal; one shared path through the heist; the finale concert is the fork, into Ending A or Ending B.
 
 Beats 01–10 are Day 1 and are written (`game/story/scenes/00_`–`04_`). The beat numbers changed in the
 three-act restructure; the old-to-new map is at the end.
@@ -239,26 +239,21 @@ money, pamphlets and soundbites (bible, Act 1).
 
 ---
 
-## Act 3: The interrogation and the fork
+## Act 3: The interrogation, the heist and the finale concert
 
-### Beat 34: The Interrogation — The Fork
+*Settled 2026-11-19: one shared path for every player up to the finale concert (Beat 40), which is the fork. The endings are the bible's (Act 3).*
+
+### Beat 34: The Interrogation — The Deal
 - **Source:** bible, Act 3; canon §13 (the Grand Inquisitor).
 - **Setting:** Albrecht's custody.
 - **Action:** Albrecht confronts them face to face. The numbers; the elites' corruption; the plan to send Io into Europa and fuse the wreck into **Eden**. His one scene of self-justification. He wants agreement, not obedience.
-- **Who is in the room** *(proposed)*: the narrator and Chip. Aysel is held apart, treated with respect — the hostage he respects (canon §8) — so she does not hear him, and the Route A heist stays her reveal.
-- **The Fork:** permanent. Reject him (Route A) or agree (Route B). How the run feeds the fork is open: `game_design.md`, "The ending".
+- **The deal:** the crew accepts it out loud, whatever each of them means by it. This is not the fork: the player's intent shows in the dialogue, not in a branch.
+- **The recording:** his admissions of complicity are secretly recorded here. Who records it, and with what: open.
+- **Who is in the room** *(proposed)*: the narrator and Chip. Aysel is held apart, treated with respect — the hostage he respects (canon §8) — so she does not hear him, and the heist stays her reveal.
 
-### Route B — Complicit, the hero (short epilogue)
-
-### Beat B1: Epilogue — The Hero
-- **Action:** A chilling time-skip. The narrator lives a lavish, decorated life as a war hero; Chip's channel is a huge success and her avatar's eyes are dead; the artificial war quietly grinds on toward Eden.
-- **Aysel** *(rough, subject to change)*: she becomes the enemy. The player may kill her. If they refuse, Albrecht moves to kill her, and the player may stop him. Each outcome changes the epilogue.
-
-### Route A — Whistleblower, the burden of truth (canon route)
-
-### Beat 35: The Breakout
-- **Action:** The narrator and Chip break out of Albrecht's custody. Aysel comes with them: she has turned, though she still blames someone around him.
-- **Open:** how the separatists make contact (bible: the escape is "under separatist support").
+### Beat 35: Out of Custody
+- **Open:** with the deal taken, a breakout no longer fits as written. How the crew leaves custody, and how the separatists make contact, are open.
+- Aysel comes with them: she has turned, though she still blames someone around him.
 
 ### Beat 36: Inadmissible Truth
 - **Setting:** Tank's blackout bunker.
@@ -279,18 +274,19 @@ money, pamphlets and soundbites (bible, Act 1).
 
 ### Beat 38: The Heist — The Ministry Breach
 - **Setting:** Ministry of Logistics & Broadcasting Citadel, Central Juno.
-- **Action:** Infiltrating the tower during an orbital alignment celebration. Fighting through private guards and automated systems.
+- **Action:** Infiltrating the tower during an orbital alignment celebration. *Idea:* a second major concert covers the heist as a distraction. Fighting through private guards and automated systems.
 - **The Evidence:** The filter itself — the logistics trail from Albrecht's old desk to every visor. It proves he knowingly ran it. Aysel's reveal as much as the team's (canon §8).
-- **The Encounter:** Standoff with the Enlistment Recruiter from Beat 02, now revealed as a mid-tier logistics officer who knew the truth all along. He offers the narrator a high-ranking military pardon — the counterfeit legitimate door (punchlist B5). The fork is already taken; this tests it.
+- **The Encounter:** Standoff with the Enlistment Recruiter from Beat 02, now revealed as a mid-tier logistics officer who knew the truth all along. He offers the narrator a high-ranking military pardon — the counterfeit legitimate door (punchlist B5). The fork is still ahead; this tests where the narrator stands.
 
 ### Beat 39: The Escape
 - **Action:** Out of the Citadel with the evidence, under separatist support. The cost of getting out is paid here.
 
-### Beat 40: Climax & System Broadcast
-- **Setting:** Master Transmission Array, Crown of Io.
-- **Action:** Final confrontation with Grand Executor Albrecht's automated security and the Ministry's forces.
-- **The Feed Goes Hot:** Chip takes the stage. The unrendered footage of the colonists and the orbital collision schematics are broadcast across every screen, visor, and datapad from Io to Ganymede.
-- **The Ending (bible, Route A):** Society collapses, the elites are exposed, the genocide stops, and humanity has to face its stagnation. Aysel survives as a beacon, a possible next Grand Executor.
+### Beat 40: The Finale Concert — The Fork
+- **Setting:** a huge idol event; the culmination of the concert rhythm minigame. *(The old setting was the Master Transmission Array, Crown of Io; whether the concert is staged there is open.)*
+- **Action:** Chip on stage, the narrator at her side; Aysel, a Terpsichore, brings the event up either way. Mid-song he talks it through with Chip (the player's earlier answers lean what he says). Then the choice drops as lanes, an even split for and against Albrecht from a neutral start, like the rig-naming pick (Beat 07). Same stage, same song, opposite meaning.
+- **Ending A — Whistleblower:** the screen behind Chip shows the carnage, the flip from killing monsters to killing people. The logistics trail, the collision schematics and the Beat 34 recording are the part people can check. Epilogue: bible, Act 3.
+- **Ending B — Complicit:** the concert sells the plan; the shelters lift off and Io is sent into Europa, the infested side left behind. Aysel can't let it go ahead and is the finale's confrontation *(open: she turns mid-song, rushes the stage, or is disposed of out of the crowd's sight)*. Epilogue: bible, Act 3.
+- **Open:** Kathay's job at the finale; the lane layout.
 
 ---
 

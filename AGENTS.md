@@ -80,3 +80,7 @@ Builders:
 - Update `STATUS.md`: what is done, what is next, what is blocked or waiting on Wesley.
 - Claude: log any decision made in the chat; mark the ticket done after checking the work.
 - Tell Wesley in plain words: what changed, how to see it in the game, what he needs to decide.
+
+## Art work
+
+Before any art task (BGs, CGs, concept images, character art, sprite repaints), read `E:\Work\AI\art-procedure.md` and follow it. Every BG or CG concept generation must come with a perspective/structure guide (horizon line, vanishing points, rough floor grid, gray boxes) for the author to sketch over.
