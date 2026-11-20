@@ -1,6 +1,6 @@
 # Runner routes — spec
 
-**Written by:** Claude, 2026-11-19   **Status:** proposed (Wesley to confirm §2)
+**Written by:** Claude, 2026-11-19   **Status:** §2 decided; tickets 002–003 done
 **Code:** `game/minigames/runner/`   **Design:** `docs/game_design.md`, "Routes and lanes", "Difficulty"
 
 How the runner is split into maps ("routes") that differ in enemies, background, pacing and
@@ -16,15 +16,18 @@ calendar day, a route's place in the story or a payout final: those stay provisi
   `drone.gd`, `fighter.gd`, `hazard_emitter.gd` and `run.gd` (donations). Runs cannot be replayed.
 - The road is flat and straight.
 
-## 2. Zone and route (proposed)
-- **`zone` is the map**: look, enemy roster, pacing, road shape, run length. One data file per zone.
-- **`route` is the difficulty** (`easy`, `medium`, `hard`, later `premium`): a small table of
-  multipliers on top of the zone. One zone can then be offered at several difficulties.
-- An unknown zone falls back to `supply_road` with a warning; an unknown route to `medium`.
-
-The design doc says "routes are maps"; this reading keeps both fields the calendar already has.
-**[OPEN] Wesley confirms**, or says zone and route are one thing (then the difficulty table folds
-into the zone file).
+## 2. Zone and route (decided by Wesley, 2026-11-19)
+- A route is a choice on the map the player picks from, and leads into the stage they play.
+  **One data file per stage** (`zone`) holds all of its tuning: look, roster, pacing, road shape,
+  run length, and its tier.
+- **No difficulty slider and no shared difficulty table.** Each stage is tuned by hand. Its
+  `tier` (`easy`, `medium`, `hard`, later `premium`) is a label plus the stage's follower and pay
+  bonus. The calendar's `route` arg must match the stage's `tier` (a test checks it).
+- An unknown zone falls back to `supply_road` with a warning.
+- **Later, not built yet:** an optional game-wide Story / Challenge choice for players who want
+  more challenge. Story is the default the stages are tuned for. Challenge would sit on top as
+  one setting (denser spawns, less hidden forgiveness). [OPEN] What Challenge changes, whether it
+  pays anything extra (it should not make Story players poorer), and where it is chosen.
 
 ## 3. `RouteDef` — one resource per zone
 `game/minigames/runner/route_def.gd` (`class_name RouteDef extends Resource`), one `.tres` per
@@ -39,17 +42,19 @@ zone in `game/minigames/runner/routes/<zone>.tres`. Fields, grouped:
 | air layer | `air_interval`, `air_spawn_ahead`, `hover_chance`, `max_hover`, `drone_shots` (the shot types this zone uses, with weights) |
 | battles | `battle_interval`, `cluster_min`, `cluster_max`, `pocket_x`, `cluster_x_spread`, `cluster_z_spread`, `cluster_z_min`, `cluster_z_max` |
 | lasers | `laser_interval` (0 = none) |
-| pacing (ticket 004) | `intensity: Curve` over run time 0..1, multiplying every spawn rate |
+| tier and pacing (ticket 004) | `tier`, `follower_mult`, `money_mult`; `intensity: Curve` over run time 0..1, multiplying the hazard spawn rates |
 | road shape (ticket 005) | `bend_x: Curve`, `bend_y: Curve` over distance, `bend_scale` |
 | timeline (later) | `timeline: Array[Dictionary]` of `{t, kind, params}`, the Chaac run format (`docs/chaac_run_spec.md` §7) |
 
 New enemy kinds join a roster field; the spawner does not grow a branch per zone.
 
-## 4. Difficulty table (ticket 004)
-`ROUTES` in `route_def.gd`: per route, `spawn_rate`, `intensity_max`, `follower_mult`, `money_mult`.
-Starting values (tune in playtests): easy 0.75 / 0.7 / 1.0 / 1.0; medium 1.0 / 0.85 / 1.25 / 1.25;
-hard 1.3 / 1.0 / 1.6 / 1.6. Danger is still sold by presentation, not failure rate
-(`game_design.md`, "Difficulty: tuned for feeling").
+## 4. Tier and pacing per stage (ticket 004)
+Each stage file gets `tier`, `follower_mult`, `money_mult` and an `intensity` curve. Starting
+values (tune in playtests): supply_road easy 1.0 / 1.0, peaks 0.8; perimeter medium 1.25 / 1.25,
+peaks 1.0; sulfur_pits hard 1.6 / 1.6, peaks 1.3. Every curve has two calm stretches (§6a).
+Battles are not scaled by intensity, so a calm stretch is when the fights are there to film.
+Danger is still sold by presentation, not failure rate (`game_design.md`, "Difficulty: tuned
+for feeling").
 
 ## 5. Seeded randomness
 `run.gd` owns one `RandomNumberGenerator`. `begin()` may pass `seed` (an int); without it the run
@@ -104,7 +109,7 @@ like the tunnel tests.
 3. **Replay**: two runs with the same seed log the same spawns (kind, lane, time) over 10 s;
    different seeds differ.
 4. **Spawn simulation** (ticket 003): the spawner alone, against a fake player at constant speed,
-   90 s of game time per zone and route. Checks: hard > medium > easy in hazards per minute;
+   90 s of game time per stage. Checks: hard > medium > easy in hazards per minute;
    spawn density follows the intensity curve; no row blocks all 5 lanes; a laser never lands
    within one row of a ground hazard in every lane; at most one battle cluster at a time.
 5. **Bend** (ticket 005): offset is 0 at the camera; `RunnerBend.visual` matches the shader
@@ -120,7 +125,7 @@ like the tunnel tests.
 |---|---|---|
 | 002 | `RouteDef` + three zone files holding today's values; segment loads by zone; seeded RNG; tests 1–3 | none |
 | 003 | spawn simulation test (test 4, without the intensity and difficulty checks) | none |
-| 004 | difficulty table + intensity curve; test 4 in full; F3 entry | yes |
+| 004 | tier, pay bonus and intensity curve per stage; test 4 in full; F3 entry | yes |
 | 005 | the bend (§6), test 5 | yes, Wesley checks in a window |
 
 After 005: give each zone its own look and roster (art and tuning, with Wesley), then the
