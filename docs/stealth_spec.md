@@ -56,7 +56,7 @@ an open path can hide a pickup and give the player a reason to look behind it.
 |---|---|
 | Where it appears | Story beats and a repeatable free-slot job |
 | Control | One leader (the narrator) in real time; crew are abilities, not bodies |
-| Detection | A confirmed sighting starts pursuit on the same map. Getting caught currently returns the player to a checkpoint. Hearts are an alternative to try (§6). |
+| Detection | A confirmed sighting starts pursuit on the same map. A witnessed takedown costs one heart total, even when multiple sentries fire (§4). The prototype still returns a caught player to a checkpoint. |
 | Takedowns | Knockout only, always, before and after the reveal |
 | Pictures | An aim-mode action: Q, click the subject, it snaps. No hold. The snap makes noise |
 | Overlay | Real time shows guard facing and filling meters; Q shows everything. On a debug toggle to compare |
@@ -331,10 +331,13 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 ## 10. Open points
 
 - **Executing a peel.** Should an exposed rear takedown be one immediate, reliable input?
+- **Guard type readability.** The chase draft has stationary ranged sentries, melee guards
+  who stop near cover, and stamina-limited chargers. Decide how Q and the guards' visuals
+  communicate these behaviors before the first encounter teaches them.
 - **Search and recovery.** Decide whether an awakened sleeper goes back to sleep or gains
   a patrol, whether bodies remain discoverable, and how long yellow attention lingers.
-  Compare ordinary footstep noise with noise only from actions (§3). Try heart damage
-  against the prototype's checkpoint catch and review persistent crisis (§6).
+  Compare ordinary footstep noise with noise only from actions (§3), and review persistent
+  crisis after the search ends (§6).
 
 - **The job's loose ends** (§5): who the dark buyers are, what the Ministry trouble event is, and
   what "the enemy's fortified areas" look like through the visor before the reveal — a colonist
