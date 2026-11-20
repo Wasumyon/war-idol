@@ -7,6 +7,7 @@ const KINDS := ["target", "emitter", "drone_cross", "drone_hover", "battle", "la
 const ROUTES := "res://minigames/runner/routes/"
 
 var _failures := 0
+var _tier_rates := {}
 
 
 func _check(ok: bool, what: String) -> void:
@@ -31,12 +32,18 @@ func _ready() -> void:
 			continue
 		zones += 1
 		var before := _failures
+		var results: Array[Dictionary] = []
 		for seed in SEEDS:
 			var result: Dictionary = await harness.simulate(def, seed, def.duration)
+			results.append(result)
 			_check_result(def, seed, result)
+		_check_pacing(def, results)
 		print("zone %s: %d seeds x %.1fs, %d failures" % [
 			def.zone_id, SEEDS.size(), def.duration, _failures - before])
 	_check(zones > 0, "simulated every zone file (at least one)")
+	_check(_tier_rates.get("hard", 0.0) > _tier_rates.get("medium", 0.0)
+		and _tier_rates.get("medium", 0.0) > _tier_rates.get("easy", 0.0),
+		"mean hazards/min strictly hard > medium > easy: %s" % str(_tier_rates))
 	harness.free()
 	_check(get_tree().get_nodes_in_group("player").is_empty()
 		and get_tree().get_nodes_in_group("pocket").is_empty()
@@ -81,6 +88,10 @@ func _check_result(def: RouteDef, seed: int, result: Dictionary) -> void:
 	_check(valid_lanes, label + " ground lanes are in range")
 	_check(alternating, label + " consecutive ground entries change lane")
 	_check(emitter_gaps, label + " emitters respect minimum z gap (rounded log)")
+	var unique_rows := {}
+	for z in ground:
+		unique_rows[z] = true
+	_check(unique_rows.size() == ground.size(), label + " one ground entry per z leaves four lanes free")
 	_check(result.peak_clusters <= 1, label + " at most one live battle cluster")
 	_check(result.peak_hover <= def.max_hover, label + " hover count respects cap")
 	_check(is_equal_approx(result.simulated_time, def.duration)
@@ -129,17 +140,24 @@ func _band(count: int, expected: float, low: float, high: float, label: String) 
 func _check_rates(def: RouteDef, label: String, counts: Dictionary, result: Dictionary) -> void:
 	var seconds: float = result.simulated_time
 	var rows := HARNESS.SPEED * seconds / def.row_spacing
-	var ground_expected := rows * def.spawn_chance
+	# Integrate the curve rather than widening the ticket 003 rate bands.
+	var ground_probability := 0.0
+	var mean_intensity := 0.0
+	for sample_index in 5400:
+		var i := def.intensity.sample((sample_index + 0.5) / 5400.0) if def.intensity != null else 1.0
+		ground_probability += minf(1.0, def.spawn_chance * i) / 5400.0
+		mean_intensity += i / 5400.0
+	var ground_expected := rows * ground_probability
 	# Emitters suppress further emitters for the intervening rows. This renewal
 	# estimate accounts for that gap instead of assuming independent emitter rolls.
 	var blocked_rows := maxi(0, ceili(def.emitter_min_gap / def.row_spacing) - 1)
-	var probability := def.spawn_chance * def.emitter_chance
+	var probability := ground_probability * def.emitter_chance
 	var emitter_expected := rows * probability / (1.0 + probability * blocked_rows)
 	_band(counts.target + counts.emitter, ground_expected, 0.5, 1.5, label + " ground")
 	_band(counts.target, ground_expected - emitter_expected, 0.5, 1.5, label + " target")
 	_band(counts.emitter, emitter_expected, 0.5, 1.5, label + " emitter")
 	if def.laser_interval > 0.0:
-		_band(counts.laser, seconds / def.laser_interval, 0.5, 1.5, label + " laser")
+		_band(counts.laser, seconds * mean_intensity / def.laser_interval, 0.5, 1.5, label + " laser")
 	else:
 		_check(counts.laser == 0, label + " disabled lasers do not spawn")
 	# A pocket lives until its initial z is passed by 40 m and the next 1s
@@ -156,7 +174,49 @@ func _check_rates(def: RouteDef, label: String, counts: Dictionary, result: Dict
 	# Use measured free time and a deliberately wider band for that scheduling
 	# effect. Individual mode bands also allow random selection and the hover cap;
 	# the combined air assertion prevents two zero counts passing these bands.
-	var air_expected: float = seconds * (1.0 - result.battle_busy_fraction) / def.air_interval
+	var air_expected: float = seconds * mean_intensity * (1.0 - result.battle_busy_fraction) / def.air_interval
 	_band(counts.drone_cross + counts.drone_hover, air_expected, 0.25, 1.75, label + " air")
 	_band(counts.drone_hover, air_expected * def.hover_chance, 0.0, 2.0, label + " drone_hover")
 	_band(counts.drone_cross, air_expected * (1.0 - def.hover_chance), 0.0, 2.0, label + " drone_cross")
+
+
+func _phase(def: RouteDef, seconds: float) -> int:
+	var t := seconds / def.duration
+	if def.intensity.sample(clampf(t, 0.0, 1.0)) <= 0.35:
+		return 0 if t < 0.5 else 1
+	var peak := 0.0
+	for index in 101:
+		peak = maxf(peak, def.intensity.sample(index / 100.0))
+	return 2 if is_equal_approx(def.intensity.sample(clampf(t, 0.0, 1.0)), peak) else -1
+
+
+func _check_pacing(def: RouteDef, results: Array[Dictionary]) -> void:
+	var exposure := [0.0, 0.0, 0.0]
+	var ground := [0, 0, 0]
+	var clusters := [0, 0, 0]
+	var hazard_count := 0
+	for frame in roundi(def.duration * 60.0):
+		var phase := _phase(def, (frame + 0.5) / 60.0)
+		if phase >= 0:
+			exposure[phase] += results.size() / 60.0
+	for result in results:
+		for entry: Dictionary in result.timed_spawns:
+			if entry.kind in ["emitter", "drone_cross", "drone_hover", "laser"]:
+				hazard_count += 1
+			var phase := _phase(def, entry.t)
+			if phase >= 0 and entry.kind in ["target", "emitter"]:
+				ground[phase] += 1
+		for t: float in result.cluster_times:
+			var phase := _phase(def, t)
+			if phase >= 0:
+				clusters[phase] += 1
+	var ground_rates := [ground[0] / exposure[0], ground[1] / exposure[1], ground[2] / exposure[2]]
+	var cluster_rates := [60.0 * clusters[0] / exposure[0], 60.0 * clusters[1] / exposure[1], 60.0 * clusters[2] / exposure[2]]
+	_tier_rates[def.tier] = 60.0 * hazard_count / (def.duration * results.size())
+	print("PACING %s: mean_hazards/min=%.3f; ground/s calm1=%.3f calm2=%.3f peak=%.3f; clusters/min calm1=%.3f calm2=%.3f peak=%.3f; exposure_s=[%.2f, %.2f, %.2f]; ground_counts=%s; cluster_counts=%s" % [
+		def.zone_id, _tier_rates[def.tier], ground_rates[0], ground_rates[1], ground_rates[2],
+		cluster_rates[0], cluster_rates[1], cluster_rates[2], exposure[0], exposure[1], exposure[2], str(ground), str(clusters)])
+	_check(ground_rates[0] <= ground_rates[2] * 0.5 and ground_rates[1] <= ground_rates[2] * 0.5,
+		def.zone_id + " both calm ground rates are at most half the peak rate (3 seeds)")
+	_check(cluster_rates[0] >= cluster_rates[2] and cluster_rates[1] >= cluster_rates[2],
+		def.zone_id + " battle clusters/min do not drop in either calm stretch (3 seeds)")

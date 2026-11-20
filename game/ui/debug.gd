@@ -10,6 +10,9 @@ var _state: Label
 var _day: SpinBox
 var _flag: LineEdit
 var _hotkeys := {}   ## keycode -> Callable
+var _runner_stage: OptionButton
+var _runner_seed: SpinBox
+var _runner_start: SpinBox
 
 
 func _ready() -> void:
@@ -45,6 +48,41 @@ func _ready() -> void:
 	_hotkey(keys, KEY_F4, "File all entries", func() -> void: get_parent().debug_file_all())
 	_hotkey(keys, KEY_F5, "Toggle visor reveal", func() -> void: get_parent().debug_toggle_reveal())
 	_hotkey(keys, KEY_F6, "Play tunnel (hub only)", func() -> void: get_parent().debug_tunnel())
+	var runner_row := HBoxContainer.new()
+	column.add_child(runner_row)
+	_runner_stage = OptionButton.new()
+	runner_row.add_child(_runner_stage)
+	var files := DirAccess.get_files_at("res://minigames/runner/routes/")
+	files.sort()
+	for file in files:
+		if file.ends_with(".tres"):
+			var def := load("res://minigames/runner/routes/" + file) as RouteDef
+			if def == null:
+				continue
+			_runner_stage.add_item("%s (%s)" % [def.display_name, def.tier])
+			_runner_stage.set_item_metadata(_runner_stage.item_count - 1, def.zone_id)
+			if def.zone_id == "supply_road":
+				_runner_stage.select(_runner_stage.item_count - 1)
+	var seed_label := Label.new()
+	seed_label.text = "Seed (0=random)"
+	runner_row.add_child(seed_label)
+	_runner_seed = SpinBox.new()
+	_runner_seed.max_value = 2147483647
+	_runner_seed.custom_minimum_size.x = 130
+	runner_row.add_child(_runner_seed)
+	var time_label := Label.new()
+	time_label.text = "Start (0–1)"
+	runner_row.add_child(time_label)
+	_runner_start = SpinBox.new()
+	_runner_start.max_value = 1.0
+	_runner_start.step = 0.01
+	runner_row.add_child(_runner_start)
+	_hotkey(runner_row, KEY_F7, "Play runner (hub only)", func() -> void:
+		if _runner_stage.selected < 0:
+			return
+		hide()
+		get_parent().debug_runner(str(_runner_stage.get_selected_metadata()),
+			int(_runner_seed.value), float(_runner_start.value)))
 
 
 func _hotkey(parent: Node, key: Key, text: String, action: Callable) -> void:

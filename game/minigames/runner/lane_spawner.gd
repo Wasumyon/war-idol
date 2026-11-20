@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 	# --- air layer (slowed while a battle cluster is running) ---
 	_air_cool -= delta
 	if _air_cool <= 0.0:
-		_air_cool = route_def.air_interval * rng.randf_range(0.7, 1.3)
+		_air_cool = route_def.air_interval * rng.randf_range(0.7, 1.3) / maxf(_run.intensity(), 0.1)
 		if feature_busy:
 			_air_cool *= 2.0
 		else:
@@ -96,7 +96,7 @@ func _process(delta: float) -> void:
 	# --- filmer-targeting lasers (duck to survive) ---
 	_laser_cool -= delta
 	if route_def.laser_interval > 0.0 and _laser_cool <= 0.0:
-		_laser_cool = route_def.laser_interval * rng.randf_range(0.8, 1.2)
+		_laser_cool = route_def.laser_interval * rng.randf_range(0.8, 1.2) / maxf(_run.intensity(), 0.1)
 		_spawn_laser()
 
 	# --- recycle what the player has passed ---
@@ -109,7 +109,7 @@ func _process(delta: float) -> void:
 
 
 func _spawn_row(z: float) -> void:
-	if rng.randf() > route_def.spawn_chance:
+	if rng.randf() > minf(1.0, route_def.spawn_chance * _run.intensity()):
 		return
 
 	var lane := _pick_lane()

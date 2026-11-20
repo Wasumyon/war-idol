@@ -7,6 +7,13 @@ const SPEED := 26.0 # player_craft.gd's base_speed.
 class SimRun extends Node:
 	var route_def: RouteDef
 	var rng: RandomNumberGenerator
+	var elapsed := 0.0
+
+	func _physics_process(delta: float) -> void:
+		elapsed += delta
+
+	func intensity() -> float:
+		return route_def.intensity.sample(clampf(elapsed / route_def.duration, 0.0, 1.0)) if route_def.intensity != null else 1.0
 
 class FakePlayer extends Node3D:
 	var speed := SPEED
@@ -19,9 +26,16 @@ class ObservedSpawner extends LaneSpawner:
 	# guessing clusters from their random positions. All spawn behaviour is super's.
 	var cluster_count := 0
 	var pocket_clusters := {}
+	var timed_spawns: Array[Dictionary] = []
+	var cluster_times: Array[float] = []
+
+	func _log_spawn(kind: String, lane: int, z: float) -> void:
+		super._log_spawn(kind, lane, z)
+		timed_spawns.append({"kind": kind, "t": _run.elapsed})
 
 	func _spawn_battle() -> void:
 		cluster_count += 1
+		cluster_times.append(_run.elapsed)
 		super._spawn_battle()
 		for child in get_children():
 			if child is BattlePocket and not pocket_clusters.has(child.get_instance_id()):
@@ -73,6 +87,8 @@ func simulate(def: RouteDef, seed: int, seconds: float) -> Dictionary:
 	peak_hover = maxi(peak_hover, get_tree().get_nodes_in_group("hover_drone").size())
 	var result := {
 		"spawn_log": spawner.spawn_log.duplicate(true),
+		"timed_spawns": spawner.timed_spawns.duplicate(true),
+		"cluster_times": spawner.cluster_times.duplicate(),
 		"simulated_time": frames / float(Engine.physics_ticks_per_second),
 		"distance": -player.position.z,
 		"peak_pockets": peak_pockets,

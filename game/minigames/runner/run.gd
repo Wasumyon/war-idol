@@ -40,6 +40,10 @@ const VIG_RATE := 3.5
 
 var route_def: RouteDef
 var rng: RandomNumberGenerator
+var start_t := 0.0
+var debug_run := false
+var elapsed := 0.0
+var _debug_label: Label
 
 var followers := 0.0
 var money := 0.0
@@ -78,8 +82,17 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
 	run_timer.timeout.connect(_end_run)
-	run_timer.start()
+	elapsed = clampf(start_t, 0.0, 1.0) * route_def.duration
+	if elapsed < route_def.duration:
+		run_timer.start(route_def.duration - elapsed)
+	if OS.is_debug_build() and debug_run:
+		_debug_label = Label.new()
+		_debug_label.position = Vector2(16, 82)
+		_debug_label.add_theme_font_size_override("font_size", 12)
+		$HUD.add_child(_debug_label)
 	_update_hud(1.0)
+	if elapsed >= route_def.duration:
+		_end_run()
 
 
 func _apply_look() -> void:
@@ -98,9 +111,14 @@ func _apply_look() -> void:
 	material.set_shader_parameter("track_color", route_def.track_color)
 
 
+func intensity() -> float:
+	return route_def.intensity.sample(clampf(elapsed / route_def.duration, 0.0, 1.0)) if route_def.intensity != null else 1.0
+
+
 func _physics_process(delta: float) -> void:
 	if not run_active:
 		return
+	elapsed = minf(route_def.duration, elapsed + delta)
 	_iframe = max(0.0, _iframe - delta)
 
 	# --- zoom (right mouse) ---
@@ -124,10 +142,10 @@ func _physics_process(delta: float) -> void:
 	if target != null:
 		tier = int(target.tier)
 		mult = _proximity_mult(target)
-		followers += route_def.follow_per_sec * float(target.value) * mult * delta
+		followers += route_def.follow_per_sec * float(target.value) * mult * delta * route_def.follower_mult
 		footage_by_type[target.type_name] = float(footage_by_type.get(target.type_name, 0.0)) + 1.0
 		# Donations are stochastic but driven by follower count.
-		money += followers * route_def.donation_rate * delta * rng.randf_range(0.5, 1.5)
+		money += followers * route_def.donation_rate * delta * rng.randf_range(0.5, 1.5) * route_def.money_mult
 		footage_by_type["_donations"] = float(footage_by_type.get("_donations", 0.0)) + 1.0
 
 	var width: float = RETICLE_W_ZOOM if _zoom else RETICLE_W
@@ -143,7 +161,7 @@ func _physics_process(delta: float) -> void:
 	var lmb := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	var good_snap: bool = target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
 	if lmb and not _lmb_prev and good_snap:
-		followers += SNAP_BURST * mult
+		followers += SNAP_BURST * mult * route_def.follower_mult
 		_snap_cd = SNAP_COOLDOWN
 		snap_toast.modulate.a = 1.0
 	_lmb_prev = lmb
@@ -209,6 +227,9 @@ func _update_hud(mult: float) -> void:
 	speed_label.text = "%d m/s   x%.1f" % [int(player.speed), mult]
 	var t := int(ceil(run_timer.time_left))
 	time_label.text = "%02d:%02d" % [int(t / 60.0), t % 60]
+	if _debug_label != null:
+		_debug_label.text = "%s | %s | %.1f / %.1fs | intensity %.2f" % [
+			route_def.zone_id, route_def.tier, elapsed, route_def.duration, intensity()]
 
 
 func _end_run() -> void:

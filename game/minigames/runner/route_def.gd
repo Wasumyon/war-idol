@@ -1,5 +1,5 @@
 class_name RouteDef extends Resource
-## Zone tuning. Defaults preserve the original runner; difficulty is not applied yet.
+## One stage's tuning, tier bonuses and pacing. A null curve preserves flat intensity.
 
 @export_group("Id")
 @export var zone_id := "supply_road"
@@ -10,6 +10,14 @@ class_name RouteDef extends Resource
 @export var start_shields := 3
 @export var follow_per_sec := 10.0
 @export var donation_rate := 0.004
+
+@export_group("Tier")
+@export_enum("easy", "medium", "hard", "premium") var tier: String = "easy"
+@export var follower_mult := 1.0
+@export var money_mult := 1.0
+
+@export_group("Pacing")
+@export var intensity: Curve
 
 @export_group("Look")
 @export var sky_texture: Texture2D

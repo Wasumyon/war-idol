@@ -225,6 +225,25 @@ func debug_tunnel() -> void:
 	await _show(node, world)
 
 
+## Plays a selected runner stage outside the calendar, with no save or payout.
+func debug_runner(zone: String, seed: int, start_t: float) -> void:
+	if not OS.is_debug_build() or current_id != "" or transition.is_busy():
+		return
+	if not is_instance_valid(current) or current.scene_file_path != HUB_SCENE.resource_path:
+		return
+	current_id = "debug:runner"
+	var node: Node = load("res://minigames/runner/runner_segment.tscn").instantiate()
+	var args := {"zone": zone, "start_t": clampf(start_t, 0.0, 1.0), "debug_run": true}
+	if seed != 0:
+		args["seed"] = seed
+	node.begin(args)
+	node.finished.connect(func(result: Dictionary) -> void:
+		print("Debug: runner finished ", result)
+		current_id = ""
+		_next(), CONNECT_ONE_SHOT)
+	await _show(node, world)
+
+
 func debug_jump(day: int) -> void:
 	if transition.is_busy():
 		return
