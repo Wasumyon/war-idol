@@ -4,9 +4,10 @@ extends Node3D
 ## ============================================================================
 ##
 ## CONTROLS
-##   A / D            strafe            W / S   boost / slow
+##   A / D            strafe            W       boost
+##   CTRL / DOWN      slow
 ##   SPACE            jump (cooldown)
-##   CTRL             duck / cover (avoids filmer attacks; suspends filming)
+##   S, thumb buttons duck / cover (avoids filmer attacks; suspends filming)
 ##   SHIFT            dash
 ##   RIGHT MOUSE      zoom (slower, tighter viewfinder)
 ##   mouse            aim the viewfinder

@@ -267,11 +267,21 @@ THE RUNNER
     [OPEN] How much a returning player can learn to anticipate enemy-on-enemy footage;
     which terrain, encounter patterns and movement abilities first appear on each route.
 
-  CONTROLS (current build)
-    A / D strafe, W / S boost and slow, Space jump, Ctrl duck into cover (dodges attacks
-    aimed at the filmer, stops filming), Shift dash (super armour, smashes obstacles).
-    Mouse aims the viewfinder, right mouse zooms, left mouse snaps.
-    [OPEN] Final key layout (the build's two files disagree on Ctrl and S).
+  CONTROLS (2026-11-20; the build still has the old layout)
+    A / D strafe, W boost, S brake, Space jump, Shift dash (super armour, smashes
+    obstacles). Mouse aims the viewfinder, right mouse zooms.
+    Left mouse (hold) ducks into cover: dodges attacks aimed at the filmer and stops
+    filming, so it never competes with the camera. The front thumb button is a second
+    duck input.
+    The back thumb button snaps; Q is the keyboard backup for the snap.
+    -  S is a brake on the vehicle only. In a lull the player can hang back near
+       something worth filming and keep the points coming instead of driving past it.
+    -  The slow-time module is an upgrade: once bought, S slows all time, so the player
+       can graze on purpose. [OPEN] Meter refilled by grazes and snaps, or free once
+       bought; whether the automatic aim slow-down (tier 2 below) goes when it arrives.
+    -  Teach the new buttons in the rev-up chat (RUN START); "click to shoot" is the
+       habit players bring.
+    The build has S duck, Ctrl and Down slow, left mouse snap; ticket 1 below changes it.
 
   FILMING AND SNAPS
     Holding the viewfinder on a subject earns followers over time; the reticle's colour
@@ -345,6 +355,112 @@ THE RUNNER
     the repair, or one who already has the shot they wanted. The burning-finale lines and
     bonus stay with runs the MC calls at the end.
     [OPEN] The bail-out line sets.
+
+  HAZARDS: ONE LOOK PER ACTION (2026-11-20; colours and numbers provisional)
+    A review of the build's hazards (all from the early prototype) found the player
+    can't tell at a glance what a shot wants from them. Rule: every threat says what to
+    do by its colour, shape and sound, and nothing else on screen uses that look.
+      Dodge (hits the car)      :  hot magenta orb, white core, a shadow dot on its lane.
+      Duck (hits the filmer)    :  electric cyan horizontal bar, a rising whine. Every
+                                   duck threat (bolt, beam, blast) uses it.
+      Ignore (passes overhead)  :  thin pale white-gold streak, a whizz, no shadow.
+      Obstacles                 :  dull rust.
+      Spectacle (fights, blasts off the lanes): never magenta or cyan.
+    A drone's body is the colour of what it fires. Lane warnings on the road use the
+    visor's alert colour (WHAT THE PLAYER SEES), not a new one.
+
+    Bullet counts, shmup-style: lots of fire on screen as long as little of it can hit.
+    The one cap of 14 becomes three:
+      -  few car-lethal shots near the player at once (about 4-6);
+      -  many harmless overhead shots, limited only by performance;
+      -  one duck threat at a time.
+
+    Fixes from the review:
+      -  The emitter tower's hitbox is a 3 m sphere, which hits a car in the next lane.
+         Make it a box about a lane wide, a bit smaller than the art.
+      -  The cyan blast grows to about 5 m, three lanes wide. Cap it at about one lane.
+      -  A drone shows its red-cross warning and then fires nothing when the cap is
+         full. Hold the warning until it can fire.
+      -  Cyan bolts are not counted against any cap.
+      -  The lane weights are fixed, so the centre lane is always the safest. Vary
+         them by section.
+
+  OFF THE LANES (2026-11-20)
+    The shoulders outside the five lanes are not interactive: nothing there can hit the
+    player. They carry spectacle, and they carry more of it in lulls.
+    -  Busy stretches: the background is noise, worth watching only for a good player.
+       Lulls: more happens off the lanes, a safe moment to breathe and film.
+       (proposed) Battles spawn more often as the route's intensity falls; the build
+       spawns them every 5.5 s whatever the intensity.
+    -  Battle timing: fighters kill each other about 4 s after spawning, by which time
+       the rig has reached or passed them, so the kill is out of frame. This is why
+       "they don't always blow up". (proposed) Spawn them further ahead or with less
+       HP so the kill lands 30-60 degrees off the road ahead.
+    -  Shoulder sweeps: powerful lasers sweep down the shoulders, just past the edge of
+       the screen. They cannot hit the player and burn whatever is off the lanes,
+       fighters included, so they make kill explosions to film. A timed sound or
+       warning lets the player anticipate them. They show why the route was planned
+       (to keep the rig out of this) and teach the beam's safe distance before beams
+       that clear lanes appear: first a safe show, then a sweep of a lane that is lit
+       first, then a cleared lane that becomes a safe corridor.
+    -  Background enemies: the same drone types far off the road, in lulls only, never
+       aiming at the player. They replace the build's cube fighters. (provisional)
+       Drop them if they make the game feel worse in playtests.
+
+  THE OFF-SCREEN CUE (2026-11-20; proposed)
+    Problem from playtesting: the player watches a side fight, waits for the kill and
+    gets hit. A cue tells them when to look away from the road for a second.
+    -  Base game: a ring or arrow at the screen edge, pointing at an event about to pay
+       most (a fighter at 2 HP or less, any tier-4 event). It blinks faster as the event
+       nears, with a sound. Only the biggest events get one.
+    -  Upgrade: a module that extends the cue to more events, or to everything off
+       screen. In the visor's main colour, never covering the lanes.
+
+  FILMING THE SAME THING TWICE (2026-11-20; numbers proposed)
+    Each type of subject pays less the more of it the player has filmed in this run,
+    and recovers over about 20 s of not filming it, so the player moves their focus
+    around. Each route gives three to five types to choose from. The drop shows: a tag
+    on the reticle or chat saying "seen it". Grazes are exempt.
+    This is within one run; Hype's variety-and-rest model works across days (OPEN
+    QUESTIONS 6).
+
+  RUN START: REV-UP AND ROUTE LOCKED (2026-11-20)
+    A run starts with the rig cruising and speeding up to full speed over 6-10 s
+    (shorter on a repeat). The timer doesn't run and nothing hostile spawns.
+    -  Chat and super chats scroll as text, partly a briefing for the route and the
+       controls. Amounts show only on the phone.
+    -  The lanes draw in, small X's appear on a grid on the shoulders, and a floating
+       "ROUTE LOCKED" blinks three times and fades, in the visor's main colour (the
+       alert colour in the setpiece below).
+    -  In a run, steering into the edge gives a bump, a thunk and a flash of the lock.
+    -  The map screen X's out the routes the player can't take, each saying why. A
+       later story beat may have Kathay crack one. Waits for the hub work.
+    [OPEN] Whether the lock is real, or only the visor's text.
+
+  ROUTE SECTIONS (2026-11-20; proposed)
+    A route becomes a timeline of hand-built sections between the random stretches.
+    -  The road split: the road narrows to two or three lanes between walls while
+       harmless fire flies overhead and around, for the moments of trusting the gap
+       and not panicking. Always a damage-free path.
+    -  The lane count can change in a section, a sixth lane included (the setpiece).
+    -  The laser squeeze, the setpiece: a slow beam knocks out the three lanes on one
+       side, the player weaves (few enemies), the beam creeps until one shoulder lane
+       is left with obstacles to jump, dash through or sit out, and drones sail shots
+       overhead. Then the energy levels out, everything on that side is melted, no
+       one is left harassing the rig, and the player films the wreckage before the
+       goal. Rules: the beam moves slower than a strafe, every lane it takes is lit
+       first, the dash is ready when it starts, and it cannot fail the run (worst case
+       leaves 1 HP). It has its own MC bail-out line.
+       Story place: the LETHE getaway (outline Beat 36A), where Kathay hacks the nav
+       module and a new lane opens onto the shoulder.
+
+  BUILD ORDER (2026-11-20; tickets in docs/tickets/)
+    1. Hazard look and fairness (HAZARDS, the new controls).
+    2. Off-lane spectacle (OFF THE LANES, the cue).
+    3. Route sections.
+    4. Scoring (filming the same thing twice, the cue module).
+    5. Run start (the rev-up and ROUTE LOCKED); can run alongside 1.
+    Order: 1 and 5, then a playtest in a window, then 2, then 3; 4 any time.
 
   RUN LENGTH
     Leaning 60-90 s for a full run, shorter for the tutorial run. The build runs 90 s.
