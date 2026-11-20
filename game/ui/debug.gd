@@ -55,6 +55,7 @@ func _ready() -> void:
 	var files := DirAccess.get_files_at("res://minigames/runner/routes/")
 	files.sort()
 	for file in files:
+		file = file.trim_suffix(".remap")   # exported builds list converted resources as .remap
 		if file.ends_with(".tres"):
 			var def := load("res://minigames/runner/routes/" + file) as RouteDef
 			if def == null:

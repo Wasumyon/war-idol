@@ -1,6 +1,6 @@
 # Ticket 004 — runner stage tier, pacing curve and F7 launcher
 
-**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** built; 22 tests, 0 failed; awaiting Claude review and Wesley playtest
+**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (22 tests, 0 failed); awaiting Wesley playtest (F7)
 
 ## Goal
 Each runner stage file gets its tier (easy / medium / hard), its follower and pay bonus, and
