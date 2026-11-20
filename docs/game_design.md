@@ -237,6 +237,36 @@ THE RUNNER
   Chip's rig drives down five lanes. The player dodges with the keyboard and films
   dangerous events with the cursor. Code: game/minigames/runner/.
 
+  WHAT A GOOD RUN FEELS LIKE
+    The player finds a rhythm they trust enough to look up from the road. From a safer
+    lane they can watch a fight through the zoom, earn a good shot and feel clever for
+    picking their line. A narrow gap invites them closer. Grazing pays more for the
+    risk, and threading the gap should feel good even before the score comes in.
+
+    The reference moment from playtesting is slipping between two hazards as four
+    rounds whistle overhead. The rounds pass cleanly over a grounded rig every time;
+    jumping into their path is a risk the player takes. The pass still feels close on
+    replay. Give the player time to see the gap, commit and enjoy pulling it off.
+
+    Leave stretches where the road asks little enough that the player can follow a
+    distant fight. One playtest highlight was catching an explosion as two enemies
+    fought each other. A player who spends that stretch filming can have as satisfying
+    a run as one who uses it to line up the next graze. The story can return later to
+    what draws people to this work.
+
+  BUILDING THE ROUTES
+    Start with flatter ground and clear sightlines. Introduce rises and bends as maps
+    get more complex. Roadside landmarks can show speed and trace the road ahead.
+    At an unbreakable cluster, the player must be able to see and reach a damage-free
+    way past with the abilities available on that map. Check the exit at boost speed
+    wherever boost is available, including past a crest or a foreground obstruction.
+
+    In playtests, watch whether players can both choose a line and notice a fight away
+    from it. When everyone films only the usual targets, check what is competing for
+    their attention before adding another encounter.
+    [OPEN] How much a returning player can learn to anticipate enemy-on-enemy footage;
+    which terrain, encounter patterns and movement abilities first appear on each route.
+
   CONTROLS (current build)
     A / D strafe, W / S boost and slow, Space jump, Ctrl duck into cover (dodges attacks
     aimed at the filmer, stops filming), Shift dash (super armour, smashes obstacles).
@@ -340,8 +370,11 @@ STEALTH AND OTHER MINIGAMES
 ---------------------------
 
   STEALTH
-    A real-time sneak on foot, 5-10 minutes a map: steer the narrator through a guarded
-    space and take pictures of what is there. Story maps at outline beats 16, 18, 27-28,
+    A real-time sneak on foot, 5-10 minutes a map. Q pauses the action so the player can
+    read a cluster of guards and spot the one whose back nobody covers. Peeling that guard
+    opens the next approach. Stop when the way to the picture or objective is clear, or
+    clear a flank for the trip back. If spotted, break sight and escape on the same map.
+    Early rooms teach the rules that return in the heist. Story maps at outline beats 16, 18, 27-28,
     35, 38, 39, plus the audition, the loanshark's first map (an optional event in
     days 6-10, forced at wall 2 if refused: THE DAY, THE OPENING CYCLES). The audition
     opens the job, a repeatable free-slot offer to photograph fortified positions and sell the dirt. The job pays a lot of
@@ -350,7 +383,7 @@ STEALTH AND OTHER MINIGAMES
     can bail out at any respawn point. This is the answer for story-only players. A
     minimum clear of the audition earns the loanshark's passive-aggressive insult, and
     he brings it up again at wall 2. The stealth game is built standalone first, as a
-    test for the next game jam. Detail: docs/stealth_spec.md (section 12, minimum clear).
+    test for the next game jam. [Stealth design and build steps](stealth_spec.md).
     [OPEN] How many snaps is "a few"; whether the spawn counts as a bail-out point.
 
   TUNNEL ESCAPE
