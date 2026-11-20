@@ -43,6 +43,13 @@ heist and escape, combine familiar rules in denser rooms. An optional side route
 intel, a useful item or valuables to sell. The extra reward or a clear flank can make one
 more guard worth peeling after the route to the objective is already open.
 
+### Laying out a room
+
+Use rocks and barriers to give routes readable shapes. A row of barriers might close one
+approach and leave a gap around its end. A designer can align props to a grid while the
+player moves freely around them. Leave some objects off the main routes. A rock beside
+an open path can hide a pickup and give the player a reason to look behind it.
+
 ## 2. Decisions
 
 | question | decision |
@@ -132,9 +139,11 @@ Actions on a target:
 | Picture | the narrator | One shot of a subject in line of sight and in lens range (§5) | Medium, at the narrator |
 | Gas canister | item | Thrown; a small knockout cloud | Small |
 
-A confirmed takedown resolves as previewed. **Proposed for playtesting:** if a sentry sees
-the player knock out a guard, the target goes down and the sentry immediately retaliates
-for one heart. This witnessed action counts as a confirmed sighting. The player keeps
+A confirmed takedown resolves as previewed. If several sentries witness it and have a clear
+shot, the target goes down and all those sentries visibly fire. Their immediate retaliation
+costs **one heart total**. Extra shots can visibly miss. Losing a heart starts a short
+invulnerability period shared across incoming attacks, giving the player time to move.
+Tune its duration in the chase room. This witnessed action counts as a confirmed sighting. The player keeps
 control and can flee on the same map. Ordinary exposure still has the §6 detection charge.
 A guard who only hears it reacts to the noise. Taking physical cover and being watched by
 another guard are separate risks. Cover can spoil Langley's knockout shot. A witness can
@@ -240,6 +249,18 @@ channel.
   is for a pursuing guard to knock off a heart on contact while the player can still escape.
   Contact damage, recovery and what happens at zero hearts are open.
 - Story maps have no fail state beyond the checkpoint, unless the beat scripts one.
+
+### How guards pursue
+
+- A ranged sentry holds position and takes a shot when the line is clear. Any solid
+  obstacle between muzzle and player stops the shot. Rounding a rock can protect the
+  player even while the sentry is still on alert.
+- A melee guard closes the distance while stamina allows. One type stops near the cover
+  where sight broke. The player can circle around for an exposed knockout shot.
+- A more aggressive guard charges past the last sighting for a short distance, then
+  takes nearby cover to recover stamina. Watch for the quick return run. Crossing
+  open ground exposes the guard to a knockout shot. Stamina limits how long a guard
+  can keep rushing. Chase distance and recovery time are playtest values.
 
 ## 7. The party
 
