@@ -181,6 +181,23 @@ func _check_filming() -> void:
 	_check(run._film_target() == subject, "120m target films at its bent screen position")
 	_check(run._proximity_mult(subject) == proximity, "filming proximity keeps the straight distance")
 	print("FILMING 120m: straight=", straight, " drawn=", drawn, " reticle half=", run._reticle_half())
+	# Edge check: the drawn point sits 3 px inside the viewfinder's edge on the axis the
+	# bend moved it most; the straight point is then outside, so only the drawn one films.
+	var shift := drawn - straight
+	var half: Vector2 = run._reticle_half()
+	var edge := Vector2.ZERO
+	if absf(shift.x) / half.x >= absf(shift.y) / half.y:
+		edge.x = signf(shift.x) * (half.x - 3.0)
+	else:
+		edge.y = signf(shift.y) * (half.y - 3.0)
+	run._reticle_pos = drawn + edge
+	var straight_out: bool = absf(straight.x - run._reticle_pos.x) > half.x or absf(straight.y - run._reticle_pos.y) > half.y
+	_check(straight_out and run._film_target() == subject,
+		"bend on: viewfinder edge holds the drawn point and not the straight one, and films")
+	run._reticle_pos = straight - edge
+	var drawn_out: bool = absf(drawn.x - run._reticle_pos.x) > half.x or absf(drawn.y - run._reticle_pos.y) > half.y
+	_check(drawn_out and run._film_target() == null,
+		"bend on: a viewfinder holding only the straight point films nothing")
 	run.debug_toggle_bend()
 	run._reticle_pos = straight
 	_check(run._film_target() == subject, "bend off films at the original straight screen position")
