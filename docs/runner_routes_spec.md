@@ -72,6 +72,28 @@ bend curves sampled at the distance travelled, pushed each frame as global shade
 - The backdrop rig shifts in X (and Y) with the current curvature so the horizon swings with turns.
 - `bend_scale = 0` turns it off (and is the default until a zone sets it).
 
+## 6a. What the design asks of a route
+From `game_design.md`, "What a good run feels like" and "Building the routes" (Wesley,
+2026-11-19). These are the rules the tickets build and test against.
+- **Rhythm with lulls.** The intensity curve is not a ramp: it has calm stretches where the
+  road asks little, so the player can follow a distant fight. Ticket 004's default curve
+  dips at least twice. Today the longest empty stretch is about 2 s (ticket 003), so lulls
+  are new.
+- **A safer lane to film from.** No row blocks every lane. During a battle cluster, at least
+  one lane stays clear of ground hazards so the player can watch it.
+- **Rounds pass over a grounded rig.** Drone fire aimed above the road never hits a player who
+  stays on the ground; only a jump puts the rig in its path. Ticket 004 tests it.
+- **A damage-free way past every unbreakable cluster,** visible and reachable with the
+  abilities that map has, checked at boost speed (44 m/s, `player_craft.gd`). With the bend
+  (005), checked past a crest too.
+- **Flat first.** Early zones keep `bend_scale = 0` and clear sightlines; rises and bends come
+  in later zones. Roadside landmarks (props that show speed and trace the road ahead) are a
+  later art ticket, after 005.
+- **Grazing pays more** is scoring, not route data; it is not in these tickets.
+- [OPEN] in the design doc: which terrain, encounter patterns and abilities first appear on
+  each route; how far a returning player can anticipate enemy-on-enemy footage. Until those are
+  settled the three zones keep today's roster.
+
 ## 7. Tests
 All headless, in `game/tests/`, run by `tools/run_tests.ps1`. Runner tests run at `--fixed-fps 60`
 like the tunnel tests.
