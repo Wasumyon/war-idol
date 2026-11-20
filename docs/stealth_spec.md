@@ -102,7 +102,8 @@ instrument" (`game_design.md`) and gives the reveal something to take away (§10
 - **Before confirming a takedown:** show a warning bar above the narrator if another guard
   would react. Draw a slowly pulsing arc from each responding guard toward the narrator.
   The bar names the predicted consequence in plain words, such as “Will wake a guard” or
-  “A guard will see you.” Hearing alone can wake a sleeper or draw attention (§6).
+  “Sentry will retaliate · −1 heart” under the proposed retaliation rule (§4). Hearing
+  alone can wake a sleeper or draw attention (§6).
   Update the bar and arcs as the player cycles targets. Clear both when nobody would react.
 - This is one exported setting on the segment root, switched from the Debug layer, with three
   values: `always` (cones in real time too), `facing` (the default above) and `aim_only` (nothing
@@ -131,7 +132,10 @@ Actions on a target:
 | Picture | the narrator | One shot of a subject in line of sight and in lens range (§5) | Medium, at the narrator |
 | Gas canister | item | Thrown; a small knockout cloud | Small |
 
-A guard who sees the player performing a knockout gains detection by the sight rule (§6).
+A confirmed takedown resolves as previewed. **Proposed for playtesting:** if a sentry sees
+the player knock out a guard, the target goes down and the sentry immediately retaliates
+for one heart. This witnessed action counts as a confirmed sighting. The player keeps
+control and can flee on the same map. Ordinary exposure still has the §6 detection charge.
 A guard who only hears it reacts to the noise. Taking physical cover and being watched by
 another guard are separate risks. Cover can spoil Langley's knockout shot. A witness can
 spot the narrator even when the knockout itself succeeds. Knocked-out guards stay down for
