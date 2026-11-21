@@ -1,6 +1,6 @@
 # War Idol — status
 
-Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-20.
+Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-20 (ticket 008).
 
 ## Focus
 - **The runner and the stealth minigame.** Both will be playtested through upcoming game jams.
@@ -13,9 +13,11 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Tunnel port: step 8 next (Wesley's play check in a window), per `docs/tunnel_port_plan.md`. Step 7 done: F3 panel / F6 launches the tunnel from the hub (`debug_tunnel` on Main); not in the calendar; `tunnel_from_main` test covers the round trip.
 - Demo builds: the shell (`game/demo/`) and the tunnel web demo are built (2026-11-17); `tools/export_demo.ps1 tunnel` makes the zip. Next: Wesley tries it in a browser (below), then the runner demo, then stealth (`docs/demo_spec.md`, build order).
 - Ticket 001 (open): the default player name in code becomes Phoroneus.
+- Ticket 008 (menus): steps 1–6 built 2026-11-20 (Music/SFX buses, `user://settings.cfg`, title screen, in-game menu on Esc, History, Skip of read lines). Step 7 (three restore points, Load on the title) waits on Wesley's four answers in the ticket. **Overlap:** the Apocalypse Years VN engine is building its own backlog and skip, to be ported here later; ours are stand-ins to swap then: `game/ui/history.gd`, the read-line store in `GameState` (`mark_read`/`is_read`), and the History/Skip hooks in `vn.gd` (`HISTORY.record`, `_skip_step`, the quick menu).
 - Day 1 opening run: build order in `docs/chaac_run_spec.md` §10.
 
 ## Waiting on Wesley
+- Ticket 008: play the menus in a window (launch → title; Esc in a scene; Settings sliders; mouse wheel up for History; Skip or hold Ctrl on a replayed scene), then answer the four restore-point questions so step 7 can be built. Note: the Tunnel still has its own Esc menu, and its volume slider moves the Master volume.
 - Review the three-view buggy concept sheet in `source_art/buggy-concept-sheet.png`.
 - Review the porcelain prop finish and two alternate colors in source_art/porcelain-prop-study.svg.
 - Review the cel-shaded parade costume turnaround for Aysel in `source_art/aysel-parade-model-sheet.png`.
