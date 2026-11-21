@@ -218,5 +218,8 @@ func _check_pacing(def: RouteDef, results: Array[Dictionary]) -> void:
 		cluster_rates[0], cluster_rates[1], cluster_rates[2], exposure[0], exposure[1], exposure[2], str(ground), str(clusters)])
 	_check(ground_rates[0] <= ground_rates[2] * 0.5 and ground_rates[1] <= ground_rates[2] * 0.5,
 		def.zone_id + " both calm ground rates are at most half the peak rate (3 seeds)")
-	_check(cluster_rates[0] >= cluster_rates[2] and cluster_rates[1] >= cluster_rates[2],
-		def.zone_id + " battle clusters/min do not drop in either calm stretch (3 seeds)")
+	# Battles follow intensity (ticket 011), so the interval is no longer fixed. The calm stretches
+	# are only ~8 s each, so judge them together; runner_spectacle checks the effect per route.
+	var calm_rate: float = 60.0 * (clusters[0] + clusters[1]) / (exposure[0] + exposure[1])
+	_check(calm_rate >= cluster_rates[2],
+		def.zone_id + " battle clusters/min do not drop in the calm stretches (pooled, 3 seeds)")

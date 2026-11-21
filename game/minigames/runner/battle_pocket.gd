@@ -13,6 +13,7 @@ const KILL_ANGLE_MIN := 28.0   # the band is 25-45; the pick stays inside it wit
 const KILL_ANGLE_MAX := 40.0
 const BAND_LOW := 25.0
 const BAND_HIGH := 45.0
+const WIND_DOWN := 3.0 # seconds after the deciding shot until the pocket is gone
 
 @export var min_spread := 12.0
 @export var max_spread := 34.0
@@ -27,6 +28,7 @@ var _player: Node3D
 var _loser: Fighter
 var _winner: Fighter
 var _prev_angle := -1.0
+var _after_kill := 0.0
 
 
 func _ready() -> void:
@@ -76,7 +78,10 @@ static func angle_off_axis(player_pos: Vector3, point: Vector3) -> float:
 
 
 func _physics_process(delta: float) -> void:
-	if kill_fired or _player == null or not is_instance_valid(_loser):
+	if kill_fired:
+		_wind_down(delta)
+		return
+	if _player == null or not is_instance_valid(_loser):
 		return
 	var angle := angle_off_axis(_player.global_position, _loser.global_position)
 	var rate := 0.0
@@ -105,3 +110,17 @@ func _fire_deciding_shot() -> void:
 		t.lethal = true
 	else:
 		_loser.take_hit(true)
+
+
+## After the deciding shot the winner flies off and the pocket ends, so a lull can have its next
+## battle soon instead of waiting for the rig to pass the leftovers.
+func _wind_down(delta: float) -> void:
+	_after_kill += delta
+	if is_instance_valid(_winner) and _after_kill > 1.2:
+		_winner.global_position += Vector3(signf(_winner.global_position.x - _player_x()) * 14.0, 6.0, 0.0) * delta
+	if _after_kill >= WIND_DOWN:
+		queue_free()
+
+
+func _player_x() -> float:
+	return _player.global_position.x if _player != null else 0.0

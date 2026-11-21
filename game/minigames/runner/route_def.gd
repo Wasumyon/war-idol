@@ -71,6 +71,10 @@ class_name RouteDef extends Resource
 
 @export_group("Battles")
 @export var battle_interval := 5.5
+# The time between battles is battle_interval times lerp(battle_scale_calm, battle_scale_busy,
+# intensity), sampled continuously: lulls (low intensity) get more battles, busy stretches fewer.
+@export var battle_scale_calm := 0.3
+@export var battle_scale_busy := 2.2
 @export var cluster_min := 2
 @export var cluster_max := 4
 @export var pocket_x := 55.0

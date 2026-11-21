@@ -99,7 +99,8 @@ func _process(delta: float) -> void:
 			_spawn_air()
 
 	# --- battle clusters (only when nothing else is featuring) ---
-	_battle_cool -= delta
+	# The countdown runs faster in a lull, so a short calm stretch still brings its battles.
+	_battle_cool -= delta / battle_scale()
 	if _battle_cool <= 0.0:
 		_battle_cool = route_def.battle_interval * rng.randf_range(0.8, 1.2)
 		if not feature_busy:
@@ -124,6 +125,11 @@ func _process(delta: float) -> void:
 		for child in get_children():
 			if child is Node3D and child.global_position.z > _player.global_position.z + 40.0:
 				child.queue_free()
+
+
+## Lulls get more going on off the road: the battle interval stretches as intensity rises.
+func battle_scale() -> float:
+	return lerpf(route_def.battle_scale_calm, route_def.battle_scale_busy, clampf(_run.intensity(), 0.0, 1.0))
 
 
 func _spawn_row(z: float) -> void:

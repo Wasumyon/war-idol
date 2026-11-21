@@ -28,6 +28,7 @@ func _ready() -> void:
 			_defs.append(load(ROUTES + file) as RouteDef)
 	_check(_defs.size() >= 3, "all route files load")
 	await _check_kill_angles()
+	await _check_battles_by_intensity()
 	print("runner spectacle: %d failures" % _failures)
 	get_tree().quit(1 if _failures else 0)
 
@@ -54,3 +55,32 @@ func _check_kill_angles() -> void:
 				print("MEASURE kills %s seed %d speed %.0f: %s" % [def.zone_id, seed, speed, str(angles.map(func(a): return roundi(a)))])
 		_check(total >= 20 and good >= 0.8 * total,
 			"kills at speed %.0f: %d of %d land 25-45 deg off axis (need 80%%)" % [speed, good, total])
+
+
+## Low-intensity stretches start battles more often than high-intensity ones.
+func _check_battles_by_intensity() -> void:
+	for def in _defs:
+		var exposure := [0.0, 0.0] # seconds in low, high stretches (summed over seeds)
+		var starts := [0, 0]
+		for seed in SEEDS:
+			var result: Dictionary = await _harness.simulate(def, seed, def.duration)
+			for frame in roundi(def.duration * 60.0):
+				var k := _stretch(def, (frame + 0.5) / 60.0)
+				if k >= 0:
+					exposure[k] += 1.0 / 60.0
+			for t: float in result.cluster_times:
+				var k := _stretch(def, t)
+				if k >= 0:
+					starts[k] += 1
+		var low_rate: float = 60.0 * starts[0] / exposure[0]
+		var high_rate: float = 60.0 * starts[1] / exposure[1]
+		print("MEASURE battles %s: low %.2f/min (%d), high %.2f/min (%d)" % [def.zone_id, low_rate, starts[0], high_rate, starts[1]])
+		_check(low_rate > high_rate, "%s: battles start more often in lulls (%.2f/min) than in busy stretches (%.2f/min)" % [def.zone_id, low_rate, high_rate])
+
+
+## 0 = a lull (intensity 0.4 or less), 1 = busy (0.7 or more), -1 = in between.
+func _stretch(def: RouteDef, seconds: float) -> int:
+	var i := def.intensity.sample(clampf(seconds / def.duration, 0.0, 1.0)) if def.intensity != null else 1.0
+	if i <= 0.4:
+		return 0
+	return 1 if i >= 0.7 else -1
