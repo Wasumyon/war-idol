@@ -435,7 +435,8 @@ THE RUNNER
     -  In a run, steering into the edge gives a bump, a thunk and a flash of the lock.
     -  The map screen X's out the routes the player can't take, each saying why. A
        later story beat may have Kathay crack one. Waits for the hub work.
-    [OPEN] Whether the lock is real, or only the visor's text.
+    The lock is real (2026-11-21): it is programmed into the run for safety, so the rig's
+    AI won't steer past it. The visor only shows it.
 
   ROUTE SECTIONS (2026-11-20; proposed)
     A route becomes a timeline of hand-built sections between the random stretches.

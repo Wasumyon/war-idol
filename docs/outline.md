@@ -218,7 +218,7 @@ money, pamphlets and soundbites (bible, Act 1).
 - **Open:**
   - What ANANKE is *(proposed, author 2026-11-20: ANANKE takes over the old NEPTUNE facility, the dark testing site in the haze off Loki Patera, with human experiments; see the Claude Project's `claude/mission_map_spec.md` §6)* and what the crew takes from it; what the loanshark's client wants with it.
   - Whether PLUTO (named 2026-11-18 as a later raid) stays a story raid or joins the pool.
-  - Whether the minor raids stay a repeatable job offer (`stealth_spec.md` §5, counted on for income) or become rare.
+- **Repeatable or once** (author, 2026-11-21): the minor raids are repeatable job maps, drawn from the name pool. The story facilities (ARGUS, ANANKE, LETHE) are raided once, in the story only.
 
 ### Beat 29: Aysel's Vendetta
 - **Setting:** Broadcast network back-alleys.
@@ -286,9 +286,9 @@ money, pamphlets and soundbites (bible, Act 1).
   - Chip: "PLEASE! I need to do this, ok? Or my heart is going to explode!"
   - MC: "Just...! Just be careful ok?"
   - Chip: "Haha... You know Chip, Ms. Careful... Always!"
+- **The route lock is real** (author, 2026-11-21): it is programmed into the run for safety, so the rig's AI refuses to steer past it. That is why Kathay has to hack the nav module.
 - **After:** a story scene follows the getaway. Its content is open.
 - **Open:**
-  - Whether the route lock is real (the rig's AI refuses to steer) or partly the visor's text; the bible's rule is that the visor lies.
   - What LETHE holds, and whether it ties into the way into the Ministry (Beat 36).
   - How a raid for the loanshark fits after the deal with Albrecht (Beat 34).
   - After the twist, the melted wreckage the player films is people.

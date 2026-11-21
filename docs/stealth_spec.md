@@ -250,8 +250,8 @@ channel.
     are ARGUS → **ANANKE** → **LETHE**, kicking off in the last third of the game (outline
     Beats 28A, 36A); LETHE ends in the runner getaway. The repeatable job's smaller facility
     is **CHARON**, with a pool for more: CHRONOS, TITAN, CHAOS, the three
-    Furies (ALECTO, MEGAERA, TISIPHONE). Open: PLUTO's place; whether minor raids stay a
-    regular offer or become rare.
+    Furies (ALECTO, MEGAERA, TISIPHONE). The minor raids are repeatable (author,
+    2026-11-21); the story facilities are raided once, in the story only. Open: PLUTO's place.
 - *(mine)* After that the buyer is most naturally the info dealer — Ottenok, then Kathay — or the
   loanshark's master again. Not decided.
 
