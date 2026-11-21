@@ -61,6 +61,11 @@ The design was written for another universe and is being re-themed to War Idols.
   deeper gradually instead of the floor dropping away. The pool's entry worm stays, so it still
   teaches "don't stand in the deep part". The sizzle and the bubbling warning were also turned
   down 8 dB (2026-11-21). Ticket 012.
+- **No vent before the gate in chamber 2 (Wesley, 2026-11-21).** The entry vent (x 650) is removed.
+  The first harmful vent you meet is the one past the gate (x 1450), and you watch the guard hurry
+  past it through the grille while you charge the floor switch: see the threat, then face it.
+  The approach to the gate is a safe place. Don't make a vent harmless to get this; a vent that
+  never strikes teaches that vents bluff.
 
 
 ---

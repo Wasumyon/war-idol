@@ -266,12 +266,6 @@ position = Vector2(1450, -65)
 script = ExtResource("s_vent")
 tip_radius = 48.0
 
-[node name="EntryVent" type="Node2D" parent="PuzzlesAndHazards"]
-position = Vector2(650, -65)
-script = ExtResource("s_vent")
-tip_radius = 48.0
-readable_grate = true
-
 [node name="FloorSwitch" type="Area2D" parent="PuzzlesAndHazards"]
 z_index = 3
 position = Vector2(900, 0)
