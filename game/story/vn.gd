@@ -84,6 +84,7 @@ const INLINE_MARKS := preload("res://story/inline_marks.gd")
 const DOSSIER_DATA := preload("res://dossier/dossier_data.gd")
 const GLITCH_FX := preload("res://dossier/glitch_effect.gd")
 const CAMPAIGN_PHONE := preload("res://ui/phone.gd")
+const SETTINGS := preload("res://ui/settings.gd")   # text_speed scales the typewriter
 const CHARS_PER_SEC := 45.0
 const NARR_CHARS_PER_SEC := 80.0    # narration typewriter speed (brisk; tune to taste)
 const SFX_DIR := "res://assets/sfx/"
@@ -169,6 +170,8 @@ var _link_hover := 0               # labels with the mouse over a dossier link
 
 
 func _ready() -> void:
+	music_player.bus = &"Music"
+	sfx_player.bus = &"SFX"
 	var bg_mat := ShaderMaterial.new()
 	var bg_sh := Shader.new()
 	bg_sh.code = BG_SHADER
@@ -1025,7 +1028,7 @@ func _clear_choices() -> void:
 func _process(delta: float) -> void:
 	_tick_auto(delta)
 	if _narr_typing and narration_label.visible:
-		_narr_pos += _narr_speed * delta
+		_narr_pos += _narr_speed * SETTINGS.text_speed * delta
 		if _narr_pos >= float(_narr_target):
 			_narr_pos = float(_narr_target)
 			_narr_typing = false
@@ -1033,7 +1036,7 @@ func _process(delta: float) -> void:
 	if not _revealing:
 		return
 	var stop: int = _dlg_stops[_dlg_seg] if _dlg_seg < _dlg_stops.size() else 0
-	_char_timer += delta * _dlg_speed
+	_char_timer += delta * _dlg_speed * SETTINGS.text_speed
 	if int(_char_timer) >= stop:
 		_char_timer = float(stop)
 		text_label.visible_characters = stop

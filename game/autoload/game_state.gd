@@ -11,6 +11,7 @@ const SAVE_VERSION := 2
 const SLOTS_PER_DAY := 2
 ## The cold open. A version 1 save was only ever written after it.
 const OPENER_SEGMENT := "d01_opener"
+const SETTINGS := preload("res://ui/settings.gd")
 
 var _save_path := "user://campaign.save"
 var has_checkpoint := false
@@ -79,6 +80,8 @@ func current_chapter() -> String:
 
 
 func _ready() -> void:
+	get_tree().node_added.connect(_route_sound)
+	SETTINGS.load_and_apply()
 	var args := OS.get_cmdline_user_args()
 	var fresh_debug := OS.is_debug_build() and "--debug-first-shot-fresh" in args
 	debug_first_shot = fresh_debug or (OS.is_debug_build() and "--debug-first-shot" in args)
@@ -88,6 +91,15 @@ func _ready() -> void:
 		load_error = load_campaign()
 	if load_error == OK and debug_first_shot and not has_checkpoint:
 		chapter_index = FIRST_SHOT_CHAPTER
+
+
+## Every sound plays on the SFX bus unless its own code picks another: the VN's music player
+## and the tunnel's music pick Music (game/default_bus_layout.tres: Master -> Music, SFX).
+## Runs as each node enters the tree, before its _ready, so a later pick still wins.
+func _route_sound(node: Node) -> void:
+	if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+		if node.bus == &"Master":
+			node.bus = &"SFX"
 
 
 func advance_chapter() -> Error:

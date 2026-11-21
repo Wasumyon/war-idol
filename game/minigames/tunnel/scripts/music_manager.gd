@@ -8,7 +8,7 @@ const LEAP: String = "res://minigames/tunnel/art/music/Leap_of_Faith_Loop.ogg"
 const FINAL_ROOM: String = "res://minigames/tunnel/scenes/chambers/chamber_5.tscn"
 const VOLUME_DB: float = -14.0
 const CROSSFADE_TIME: float = 2.0
-const MUSIC_BUS: StringName = &"Soundtrack"
+const MUSIC_BUS: StringName = &"Music"   ## the game's Music bus (default_bus_layout.tres)
 
 var _players: Array[AudioStreamPlayer] = []
 var _active: int = 0
@@ -63,3 +63,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Keep playback advancing while muted, including during a crossfade.
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(MUSIC_BUS), _muted)
 		get_viewport().set_input_as_handled()
+
+
+## M mutes the shared Music bus; leaving the tunnel must not leave the rest of the game silent.
+func _exit_tree() -> void:
+	if _muted:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index(MUSIC_BUS), false)
