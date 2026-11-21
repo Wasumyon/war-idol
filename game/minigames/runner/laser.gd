@@ -13,6 +13,7 @@ var _player: Node3D
 func _ready() -> void:
 	add_to_group("damaging")
 	add_to_group("filmer")
+	add_to_group(Hazard.GROUP_DUCK)
 	_build()
 	_player = get_tree().get_first_node_in_group("player")
 

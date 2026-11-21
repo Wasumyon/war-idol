@@ -7,11 +7,23 @@ class_name Hazard
 ##
 ## `filmer` marks the cyan kind (handled by the streamer hitbox, not the car).
 
+## The split cap (provisional; tune in a playtest). How many of each look may be
+## alive at once, counted separately. Every capped thing joins one of these groups.
+const GROUP_LETHAL := &"cap_lethal"      # dodge look: hits the car
+const GROUP_OVERHEAD := &"cap_overhead"  # ignore look: passes overhead
+const GROUP_DUCK := &"cap_duck"          # duck look: bolts, lasers, beams, blasts
+const CAPS := {
+	GROUP_LETHAL: 5,
+	GROUP_OVERHEAD: 60,   # a performance ceiling only
+	GROUP_DUCK: 1,
+}
+
 @export var type_name: String = "pellet"
 @export var tier: int = 3
 @export var value: float = 1.2
 @export var filmer: bool = false
 @export var bolt: bool = false
+@export var overhead: bool = false   # aimed to sail over the car (the ignore look)
 @export var body_color := Color(1.0, 0.85, 0.2)
 
 var velocity := Vector3(0, 0, 50.0)
@@ -26,8 +38,28 @@ func _ready() -> void:
 		add_to_group("filmer")
 	else:
 		add_to_group("hazard")
+	add_to_group(cap_group())
 	_build()
 	_player = get_tree().get_first_node_in_group("player")
+
+
+## Things alive in a cap group, not counting any already queued for deletion.
+static func live_count(tree: SceneTree, group: StringName) -> int:
+	var n := 0
+	for node in tree.get_nodes_in_group(group):
+		if not node.is_queued_for_deletion():
+			n += 1
+	return n
+
+
+static func has_room(tree: SceneTree, group: StringName) -> bool:
+	return live_count(tree, group) < int(CAPS[group])
+
+
+func cap_group() -> StringName:
+	if filmer:
+		return GROUP_DUCK
+	return GROUP_OVERHEAD if overhead else GROUP_LETHAL
 
 
 func _build() -> void:
@@ -83,9 +115,11 @@ func _physics_process(delta: float) -> void:
 				queue_free()
 				if dead:
 					o.queue_free()
-					var b := Blast.new()
-					get_parent().add_child(b)
-					b.global_position = at
+					# The blast is a duck threat: no room under the cap, no blast.
+					if Hazard.has_room(get_tree(), Hazard.GROUP_DUCK):
+						var b := Blast.new()
+						get_parent().add_child(b)
+						b.global_position = at
 				return
 
 	if _player != null and global_position.z > _player.global_position.z + 25.0:

@@ -16,6 +16,7 @@ func _ready() -> void:
 	add_to_group("interest")
 	add_to_group("damaging")
 	add_to_group("filmer")
+	add_to_group(Hazard.GROUP_DUCK)
 	_build()
 
 

@@ -31,7 +31,6 @@ const MODEL_SCALE := 0.6
 @export var burst_gap: float = 0.12
 @export var projectile_speed: float = 48.0
 @export var lead_time: float = 0.45
-@export var max_active_pellets: int = 14
 @export var min_range: float = 16.0   # deadzone: holds fire when this close
 @export var charge_time: float = 1.5
 @export var beam_width: float = 8.0
@@ -171,9 +170,10 @@ func _hover(delta: float) -> void:
 		_leaving = true
 
 
+## A warning (red cross, or the beam's white flashes) is always followed by a
+## shot: the drone only starts one when its cap group has room, and holds a slot
+## in that group from the warning until its first shot.
 func _tick_fire(delta: float) -> void:
-	if mode == Mode.HOVER and _leaving:
-		return
 	if _charging:
 		_charge_t += delta
 		# Three white flashes across charge_time, then fire.
@@ -197,20 +197,51 @@ func _tick_fire(delta: float) -> void:
 	if _burst_left > 0:
 		_burst_timer -= delta
 		if _burst_timer <= 0.0:
-			_fire()
+			_fire(_burst_left == burst_count)
 			_burst_left -= 1
 			_burst_timer = burst_gap
+		return
+	if mode == Mode.HOVER and _leaving:
+		return   # no new warnings once it is leaving
+	_cool -= delta
+	if _cool > 0.0:
+		return
+	if not _can_warn():
+		_cool = 0.0   # hold the warning off until there is room
+		return
+	_cool = fire_interval
+	add_to_group(cap_group())   # the reserved slot
+	if shot == Shot.BEAM:
+		_charging = true
+		_charge_t = 0.0
 	else:
-		_cool -= delta
-		if _cool <= 0.0:
-			_cool = fire_interval
-			if shot == Shot.BEAM:
-				_charging = true
-				_charge_t = 0.0
-			else:
-				_telling = true
-				_tell_t = 0.0
-				_tell.visible = true
+		_telling = true
+		_tell_t = 0.0
+		_tell.visible = true
+
+
+## The cap group this drone's munition counts in.
+func cap_group() -> StringName:
+	match shot:
+		Shot.ORANGE:
+			return Hazard.GROUP_OVERHEAD
+		Shot.YELLOW:
+			return Hazard.GROUP_LETHAL
+		_:
+			return Hazard.GROUP_DUCK
+
+
+func _can_warn() -> bool:
+	if _player == null:
+		return false
+	if global_position.distance_to(_player.global_position) < min_range:
+		return false   # deadzone: too close to start a warning
+	return Hazard.has_room(get_tree(), cap_group())
+
+
+func _release_slot() -> void:
+	if is_in_group(cap_group()):
+		remove_from_group(cap_group())
 
 
 func _set_flash(on: bool) -> void:
@@ -274,9 +305,10 @@ func _shot_color() -> Color:
 			return Color(0.75, 0.25, 0.9)   # beam drone stays purple
 
 
+## The beam follows its charge, deadzone or not: the charge promised it, and
+## the reserved slot passes to the beam.
 func _fire_beam() -> void:
-	if _player != null and global_position.distance_to(_player.global_position) < min_range:
-		return   # deadzone: too close to fire
+	_release_slot()
 	var l := Laser.new()
 	l.width = beam_width
 	l.speed = projectile_speed * 1.4
@@ -284,13 +316,18 @@ func _fire_beam() -> void:
 	l.global_position = Vector3(global_position.x, 1.62, global_position.z)
 
 
-func _fire() -> void:
-	if get_tree().get_nodes_in_group("hazard").size() >= max_active_pellets:
-		return
+## `first` is the shot the warning promised: it uses the reserved slot and
+## ignores the deadzone. Later shots in the burst need room and range.
+func _fire(first := false) -> void:
+	if first:
+		_release_slot()
 	if _player == null:
 		return
-	if global_position.distance_to(_player.global_position) < min_range:
-		return   # deadzone: too close to fire
+	if not first:
+		if not Hazard.has_room(get_tree(), cap_group()):
+			return
+		if global_position.distance_to(_player.global_position) < min_range:
+			return   # deadzone: too close to fire
 
 	var rp: Vector3 = _player.global_position
 	var h := Hazard.new()
@@ -300,6 +337,7 @@ func _fire() -> void:
 		Shot.ORANGE:
 			# Aimed at your old position; sails overhead.
 			h.body_color = Color(1.0, 0.5, 0.05)
+			h.overhead = true
 			aim = rp + Vector3(0, 2.6, 0)
 		Shot.YELLOW:
 			# Led shot that hits the car.

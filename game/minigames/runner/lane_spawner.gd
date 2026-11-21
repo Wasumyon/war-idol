@@ -34,6 +34,8 @@ var _cleanup := 0.0
 var _air_cool := 0.0
 var _battle_cool := 0.0
 var _laser_cool := 0.0
+var _laser_pending := false
+var _laser_ahead := 0.0
 var _last_emitter_z := 100000.0
 var _last_lane := -1
 
@@ -97,7 +99,13 @@ func _process(delta: float) -> void:
 	_laser_cool -= delta
 	if route_def.laser_interval > 0.0 and _laser_cool <= 0.0:
 		_laser_cool = route_def.laser_interval * rng.randf_range(0.8, 1.2) / maxf(_run.intensity(), 0.1)
-		_spawn_laser()
+		# Draw the distance now, so the random stream does not depend on the cap.
+		_laser_ahead = rng.randf_range(95.0, 130.0)
+		_laser_pending = true
+	# The laser is a duck threat: it waits while the duck cap is full.
+	if _laser_pending and Hazard.has_room(get_tree(), Hazard.GROUP_DUCK):
+		_laser_pending = false
+		_spawn_laser(_laser_ahead)
 
 	# --- recycle what the player has passed ---
 	_cleanup -= delta
@@ -180,8 +188,8 @@ func _pick_drone_shot() -> int:
 
 
 ## A road-wide beam at streamer height; duck to drop below it.
-func _spawn_laser() -> void:
-	var z := _player.global_position.z - rng.randf_range(95.0, 130.0)
+func _spawn_laser(ahead: float) -> void:
+	var z := _player.global_position.z - ahead
 	var l := Laser.new()
 	add_child(l)
 	l.global_position = Vector3(0.0, 1.62, z)

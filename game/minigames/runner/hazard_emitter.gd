@@ -8,7 +8,6 @@ class_name HazardEmitter
 @export var value: float = 2.0
 @export var fire_interval: float = 1.4
 @export var projectile_speed: float = 52.0
-@export var max_active_pellets: int = 14   # global cap; firing stops while at cap
 
 var rng: RandomNumberGenerator
 var _cooldown := 0.0
@@ -54,8 +53,8 @@ func _process(delta: float) -> void:
 
 
 func _fire() -> void:
-	if get_tree().get_nodes_in_group("hazard").size() >= max_active_pellets:
-		return   # too many pellets in the air already
+	if not Hazard.has_room(get_tree(), Hazard.GROUP_LETHAL):
+		return   # the car-lethal cap is full
 	var h := Hazard.new()
 	get_parent().add_child(h)
 	h.global_position = Vector3(global_position.x, 0.8, global_position.z + 3.5)
