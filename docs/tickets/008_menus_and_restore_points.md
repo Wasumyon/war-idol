@@ -83,12 +83,18 @@ its first line, with Skip making the read part quick.
    wall, and before the finale. The calendar has no marks yet for big choices, debt walls or the
    finale: step 7 adds an optional per-segment mark in `calendar_data.gd` and the code that makes a
    restore point when it sees one; only the 5-day checkpoint fires until scenes are marked.
-2. Three by default. Settings gets a choice of 3 to 6 (Wesley's idea). Lowering it keeps the newest.
+2. Three by default. Settings gets a choice of 1 to 6 (Wesley: down to 1 for less clutter). Lowering it
+   keeps the newest.
 3. Each entry shows: location, day, time slot, days to the next debt wall and the debt left, plus
    the real-world save date and time small in the corner. Fields with no data yet (no location or
    debt walls in the calendar so far) are left off, not shown as blanks. Location for now is the
    next segment's place or title from the calendar. The ticking debt (usury) idea goes to
    `docs/story_inbox.md`, not this ticket: the Load screen shows the debt as it stood at that save.
+   Wesley (2026-11-20): "build what needs to be built", so step 7 also adds the data the entries
+   need where it is missing (a place per segment, debt-wall days, the big-choice/wall/finale
+   marks), as optional fields in `calendar_data.gd`, with no story placement invented: entries
+   leave a field off until the calendar fills it in. A loading animation is welcome later (art to
+   come); restoring is quick, so it is not part of this step.
 4. Yes: "Go back to Day N? Everything after this point will be lost." with Load / Cancel.
 
 ## Done when
