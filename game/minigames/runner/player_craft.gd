@@ -56,6 +56,7 @@ func _ready() -> void:
 	add_to_group("player")
 	_ensure_jump_action()
 	_build_dash_fx()
+	_recolor_streamer()
 	lane = GameState.lane_count / 2
 	position.x = lane_x(lane)
 	$Hitbox.area_entered.connect(_on_area_entered)
@@ -71,6 +72,15 @@ func _ensure_jump_action() -> void:
 	InputMap.action_add_event("jump", ev)
 
 
+## The streamer's sphere was magenta, the dodge look: give it the player's own.
+func _recolor_streamer() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Hazard.LOOK_PLAYER
+	mat.emission_enabled = true
+	mat.emission = Hazard.LOOK_PLAYER * 0.4
+	streamer.material_override = mat
+
+
 ## A translucent bubble around the car plus radial speedlines, shown on dash.
 func _build_dash_fx() -> void:
 	_bubble = MeshInstance3D.new()
@@ -79,11 +89,11 @@ func _build_dash_fx() -> void:
 	sm.height = 5.2
 	_bubble.mesh = sm
 	var bm := StandardMaterial3D.new()
-	bm.albedo_color = Color(0.2, 0.9, 1.0, 0.22)
+	bm.albedo_color = Color(Hazard.LOOK_PLAYER, 0.22)
 	bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	bm.emission_enabled = true
-	bm.emission = Color(0.1, 0.6, 0.8)
+	bm.emission = Hazard.LOOK_PLAYER * 0.6
 	_bubble.material_override = bm
 	_bubble.position = Vector3(0, 0.7, 0)
 	_bubble.visible = false

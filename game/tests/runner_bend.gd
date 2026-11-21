@@ -103,6 +103,9 @@ func _check_entities_and_toggle() -> void:
 	var before := {}
 	var meshes := spawner.find_children("*", "GeometryInstance3D", true, false)
 	var collisions := spawner.find_children("*", "CollisionShape3D", true, false)
+	for mesh in meshes:
+		if mesh is Hazard.ShadowDot:
+			mesh._place()   # it places itself each frame; settle it under the moved shot
 	for node in meshes + collisions + entities:
 		before[node] = node.global_transform
 	var camera_before: Transform3D = run.cam.global_transform
@@ -131,12 +134,17 @@ func _check_entities_and_toggle() -> void:
 			entity = entity.get_parent_node_3d()
 		var rest: Transform3D = before[mesh]
 		var expected: Vector3 = rest.origin + run.bend.offset(entity.global_position, run.cam.global_position.z)
+		if mesh is Hazard.ShadowDot:
+			# The dodge shot's shadow sits on the bent road under its shot.
+			mesh._place()
+			var ground := Vector3(entity.global_position.x, 0.03, entity.global_position.z)
+			expected = ground + run.bend.offset(ground, run.cam.global_position.z)
 		if not mesh.global_position.is_equal_approx(expected):
 			print("MESH mismatch ", mesh.get_path(), " actual=", mesh.global_position, " expected=", expected)
 		visuals_ok = visuals_ok and mesh.global_position.is_equal_approx(expected)
 	for node in collisions + entities:
 		straight_ok = straight_ok and node.global_transform == before[node]
-	_check(meshes.size() == 12 and visuals_ok, "all 12 entity meshes, including imported drone and nested fighters, bend without drift")
+	_check(meshes.size() == 16 and visuals_ok, "all 16 entity meshes, including imported drone, nested fighters and the dodge shot's shadow, bend without drift")
 	_check(straight_ok and run.player.global_transform == player_before
 		and run.cam.global_transform == camera_before, "roots, collisions, player and camera never move with the bend")
 	# Parent scaling and rotation must not scale/rotate the world-space offset.
@@ -157,6 +165,8 @@ func _check_entities_and_toggle() -> void:
 	panel._hotkeys[KEY_F8].call()
 	var restored := true
 	for node in meshes + collisions + entities:
+		if node is Hazard.ShadowDot:
+			node._place()
 		restored = restored and node.global_transform.is_equal_approx(before[node])
 	_check(run.route_def == stage and restored and run.get_node("Backdrop").position.x == 0.0
 		and run.get_node("Backdrop").position.y == 0.0

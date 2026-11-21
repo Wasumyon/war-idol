@@ -9,7 +9,7 @@ extends Node3D
 @export var bed_width := 2.2
 @export var bed_length := 2.8
 @export var wall_height := 0.95
-@export var hover_color := Color(0.2, 0.9, 1.0)
+@export var hover_color := Hazard.LOOK_PLAYER   # off the cyan duck look
 
 
 func _ready() -> void:

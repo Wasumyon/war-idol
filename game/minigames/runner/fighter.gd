@@ -9,7 +9,7 @@ class_name Fighter
 enum Behavior { HOLD, APPROACH }
 
 @export var team := 0
-@export var team_color := Color(0.3, 0.85, 1.0)
+@export var team_color := Color(0.62, 0.66, 0.38)
 @export var hp := 5
 @export var fire_interval := 0.7
 @export var tracer_speed := 42.0

@@ -3,7 +3,7 @@ extends Control
 ## clock: a dark arc covers the remaining cooldown and sweeps away as it
 ## becomes ready.
 
-const READY := Color(0.25, 0.9, 1.0)
+const READY := Hazard.LOOK_PLAYER   # off the cyan duck look
 const COOL := Color(0.25, 0.3, 0.35)
 const RADIUS := 28.0
 const SPACING := 92.0

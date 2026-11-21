@@ -18,7 +18,7 @@ func _ready() -> void:
 	var a := Fighter.new()
 	a.rng = rng
 	a.team = 0
-	a.team_color = Color(0.3, 0.85, 1.0)
+	a.team_color = Color(0.62, 0.66, 0.38)   # pale olive: spectacle stays off magenta and cyan
 	a.hp = fighter_hp
 	var a_roll := rng.randf() if rng != null else randf()
 	a.behavior = Fighter.Behavior.APPROACH if a_roll < approach_chance else Fighter.Behavior.HOLD

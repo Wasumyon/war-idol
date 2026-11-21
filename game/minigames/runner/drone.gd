@@ -292,17 +292,17 @@ func _model_center(root: Node3D) -> Vector3:
 	return acc.position + acc.size * 0.5
 
 
-## Body colour advertises this drone's munition, so you can read the threat.
+## Body colour is the look of what it fires, so you can read the threat:
+## ORANGE (overhead) pale white-gold, YELLOW (hits the car) magenta,
+## CYAN bolt and BEAM (hit the filmer) cyan. The warning cross stays red.
 func _shot_color() -> Color:
 	match shot:
 		Shot.ORANGE:
-			return Color(1.0, 0.55, 0.1)
+			return Hazard.LOOK_IGNORE
 		Shot.YELLOW:
-			return Color(1.0, 0.9, 0.2)
-		Shot.CYAN:
-			return Color(0.2, 1.0, 1.0)
+			return Hazard.LOOK_DODGE
 		_:
-			return Color(0.75, 0.25, 0.9)   # beam drone stays purple
+			return Hazard.LOOK_DUCK
 
 
 ## The beam follows its charge, deadzone or not: the charge promised it, and
@@ -336,16 +336,13 @@ func _fire(first := false) -> void:
 	match shot:
 		Shot.ORANGE:
 			# Aimed at your old position; sails overhead.
-			h.body_color = Color(1.0, 0.5, 0.05)
 			h.overhead = true
 			aim = rp + Vector3(0, 2.6, 0)
 		Shot.YELLOW:
 			# Led shot that hits the car.
-			h.body_color = Color(1.0, 0.95, 0.25)
 			aim = rp + _player_vel * lead_time + Vector3(0, 0.7, 0)
 		Shot.CYAN:
 			# Led bolt at the filmer; car immune; duck to avoid.
-			h.body_color = Color(0.2, 1.0, 1.0)
 			h.filmer = true
 			h.bolt = true
 			aim = rp + _player_vel * lead_time + Vector3(0, 1.45, 0)

@@ -1,6 +1,6 @@
 extends Area3D
 class_name Laser
-## Filmer-targeting beam (neon green). Spans the road at streamer height and
+## Filmer-targeting beam (the duck look: electric cyan). Spans the road at streamer height and
 ## travels toward the player. The CAR is immune - only the standing streamer is
 ## hit, and ducking drops them below the beam. Duck to survive.
 
@@ -23,12 +23,9 @@ func _build() -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3(width, 0.35, 1.4)
 	mesh.mesh = box
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.25, 1.0, 0.55)
-	mat.emission_enabled = true
-	mat.emission = Color(0.1, 0.9, 0.35)
-	mesh.material_override = mat
+	mesh.material_override = Hazard.look_material(Hazard.LOOK_DUCK)
 	add_child(mesh)
+	Hazard.add_cue(self, &"duck")
 
 	var cs := CollisionShape3D.new()
 	var sh := BoxShape3D.new()

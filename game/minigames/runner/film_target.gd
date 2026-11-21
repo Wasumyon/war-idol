@@ -12,7 +12,7 @@ class_name FilmTarget
 @export var hp: int = 3
 
 var _mat: StandardMaterial3D
-var _base_emission := Color(0.5, 0.08, 0.04)
+var _base_emission := Hazard.LOOK_OBSTACLE * 0.25
 
 
 func _ready() -> void:
@@ -31,7 +31,7 @@ func _build() -> void:
 	box.size = size
 	mesh.mesh = box
 	_mat = StandardMaterial3D.new()
-	_mat.albedo_color = Color(0.9, 0.22, 0.15)
+	_mat.albedo_color = Hazard.LOOK_OBSTACLE
 	_mat.emission_enabled = true
 	_mat.emission = _base_emission
 	mesh.material_override = _mat

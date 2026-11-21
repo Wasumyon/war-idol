@@ -1,7 +1,8 @@
 extends Area3D
 class_name HazardEmitter
-## Tall orange tower. Sits IN a lane, is filmable (tier 2 -> orange reticle),
-## and fires a single yellow pellet straight down its lane at car height.
+## Tall rust tower with magenta glowing parts. Sits IN a lane, is filmable
+## (tier 2 -> orange reticle), and fires a single dodge shot (magenta orb)
+## straight down its lane at car height.
 
 @export var type_name: String = "emitter"
 @export var tier: int = 2
@@ -28,11 +29,25 @@ func _build() -> void:
 	box.size = Vector3(3.2, 7.0, 3.2)
 	mesh.mesh = box
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.95, 0.55, 0.1)
-	mat.emission_enabled = true
-	mat.emission = Color(0.6, 0.3, 0.03)
+	mat.albedo_color = Hazard.LOOK_OBSTACLE
 	mesh.material_override = mat
 	add_child(mesh)
+	# Glowing parts: a band at the top and the muzzle at car height (y 0.8).
+	var glow := Hazard.look_material(Hazard.LOOK_DODGE)
+	var band := MeshInstance3D.new()
+	var band_box := BoxMesh.new()
+	band_box.size = Vector3(3.3, 0.4, 3.3)
+	band.mesh = band_box
+	band.material_override = glow
+	band.position = Vector3(0, 3.0, 0)
+	add_child(band)
+	var muzzle := MeshInstance3D.new()
+	var muzzle_box := BoxMesh.new()
+	muzzle_box.size = Vector3(1.2, 0.9, 0.3)
+	muzzle.mesh = muzzle_box
+	muzzle.material_override = glow
+	muzzle.position = Vector3(0, 0.8 - 3.5, 1.65)
+	add_child(muzzle)
 
 	var cs := CollisionShape3D.new()
 	var sh := SphereShape3D.new()
