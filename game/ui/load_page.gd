@@ -101,7 +101,7 @@ func _entry(point: Dictionary) -> Button:
 
 func _ask(point: Dictionary) -> void:
 	var host := _host if is_instance_valid(_host) else self
-	var box := CONFIRM.ask(host, "Go back to Day %d?\nEverything after this point will be lost." % int(point.day),
+	var box := CONFIRM.ask(host, "Go back to Day %d?\nYour current progress will be lost." % int(point.day),
 		"Load", "Cancel")
 	if await box.answered:
 		confirmed.emit(int(point.index))

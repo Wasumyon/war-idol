@@ -95,7 +95,7 @@ its first line, with Skip making the read part quick.
    marks), as optional fields in `calendar_data.gd`, with no story placement invented: entries
    leave a field off until the calendar fills it in. A loading animation is welcome later (art to
    come); restoring is quick, so it is not part of this step.
-4. Yes: "Go back to Day N? Everything after this point will be lost." with Load / Cancel.
+4. Yes: "Go back to Day N? Your current progress will be lost." with Load / Cancel. Loading keeps the other restore points (they are autosaves; Wesley, 2026-11-21: "I dont think they should be deleted").
 
 ## Done when
 - [ ] Launch shows the title; Continue resumes; New Game starts fresh.

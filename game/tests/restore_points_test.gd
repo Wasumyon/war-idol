@@ -198,7 +198,7 @@ func _check_load_from_title() -> void:
 	var box: Node = title.get_node_or_null("Confirm")
 	if not _check(box != null, "choosing one asks first"):
 		return
-	_check(box.question == "Go back to Day 5?\nEverything after this point will be lost."
+	_check(box.question == "Go back to Day 5?\nYour current progress will be lost."
 		and box.yes_button.text == "Load" and box.no_button.text == "Cancel", "the confirm says what is lost: Load / Cancel")
 	box.no_button.pressed.emit()
 	await get_tree().process_frame
