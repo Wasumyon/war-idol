@@ -85,6 +85,7 @@ const DOSSIER_DATA := preload("res://dossier/dossier_data.gd")
 const GLITCH_FX := preload("res://dossier/glitch_effect.gd")
 const CAMPAIGN_PHONE := preload("res://ui/phone.gd")
 const SETTINGS := preload("res://ui/settings.gd")   # text_speed scales the typewriter
+const HISTORY := preload("res://ui/history.gd")     # the backlog: every line shown
 const CHARS_PER_SEC := 45.0
 const NARR_CHARS_PER_SEC := 80.0    # narration typewriter speed (brisk; tune to taste)
 const SFX_DIR := "res://assets/sfx/"
@@ -117,6 +118,9 @@ signal call_requested(call_name: String)
 signal filed(id: String)
 ## Emitted when the player clicks an underlined term. Main opens the dossier on it.
 signal term_clicked(id: String)
+## The quick menu's History (or the mouse wheel up) and Menu. Main opens the in-game menu.
+signal history_requested
+signal menu_requested
 
 ## Leave blank to play through GameState.chapters in order; set a path to play one file.
 @export var chapter_file := ""
@@ -150,6 +154,7 @@ var _receipt_opened := false
 var _continue_after_phone := false
 var _ended := false
 var _link_hover := 0               # labels with the mouse over a dossier link
+var _quick: HBoxContainer          # the quick menu: History, Skip, Menu
 
 @onready var box: ColorRect = $Box
 @onready var portrait: TextureRect = $Portrait
@@ -199,7 +204,30 @@ func _ready() -> void:
 	add_child(_phone)
 	_phone.closed.connect(_phone_closed)
 	phone_button.pressed.connect(_open_phone)
+	_build_quick_menu()
 	_open_chapter()
+
+
+## A row of small buttons at the bottom of the screen, as in Ren'Py's quick menu.
+## They never take keyboard focus, so Space and Enter keep advancing the text.
+func _build_quick_menu() -> void:
+	_quick = HBoxContainer.new()
+	_quick.name = "QuickMenu"
+	_quick.position = Vector2(380, 514)
+	_quick.add_theme_constant_override("separation", 18)
+	add_child(_quick)
+	for item in ["History", "Skip", "Menu"]:
+		var b := Button.new()
+		b.name = item
+		b.text = item
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_color_override("font_color", Color(0.75, 0.77, 0.8, 0.8))
+		b.add_theme_color_override("font_pressed_color", Color(1.0, 0.86, 0.45))
+		_quick.add_child(b)
+	_quick.get_node("History").pressed.connect(func() -> void: history_requested.emit())
+	_quick.get_node("Menu").pressed.connect(func() -> void: menu_requested.emit())
 
 
 ## Segment contract: called by Main before the node enters the tree.
@@ -577,6 +605,7 @@ func _goto(id: String, keep_page := false) -> void:
 			_page.append({"t": "", "b": true})   # the source's blank line, kept as a gap
 		if _narr_units.size() > 0:
 			_page.append(_narr_units[0])
+			HISTORY.record("", str(_narr_units[0].t))
 		_render_narration(not keep_page)
 		if not _narration_fits():
 			_flip_page()
@@ -591,6 +620,7 @@ func _goto(id: String, keep_page := false) -> void:
 		portrait.visible = true
 		name_label.text = _speaker_name(node)
 		_setup_dialogue(body)
+		HISTORY.record(name_label.text, text_label.text)
 
 	if _has_staging(node, "input_name"):
 		_show_name_input()
@@ -1062,6 +1092,7 @@ func _present_choices() -> void:
 
 
 func _choose(option: Dictionary) -> void:
+	HISTORY.record("", str(option.get("text", "")), true)
 	_apply_effects(option.get("effects", {}))
 	_goto(str(option.get("goto", "")))
 
@@ -1074,6 +1105,14 @@ func _apply_effects(effects: Dictionary) -> void:
 ## A click on an underlined term opens its file and must NOT also advance the line.
 func _on_term_clicked(meta: Variant) -> void:
 	term_clicked.emit(str(meta))
+
+
+## The mouse wheel up opens History. Caught before the text labels, which would scroll.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if not (name_panel.visible or _phone.visible or _ended):
+			get_viewport().set_input_as_handled()
+			history_requested.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1127,8 +1166,13 @@ func _advance() -> void:
 		_narr_typing = false
 		return
 	if narration_label.visible and _narr_shown < _narr_units.size():
-		_page.append(_narr_units[_narr_shown])
+		var unit: Dictionary = _narr_units[_narr_shown]
+		_page.append(unit)
 		_narr_shown += 1
+		if bool(unit.b):
+			HISTORY.record("", str(unit.t))
+		else:
+			HISTORY.append_to_last(str(unit.t))
 		_render_narration()
 		if not _narration_fits():
 			_flip_page()

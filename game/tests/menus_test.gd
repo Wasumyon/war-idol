@@ -24,6 +24,8 @@ func _run() -> void:
 	_check_settings()
 	_use_temp_save()
 	await _check_title()
+	await _check_menu()
+	await _check_history()
 	await _finish()
 
 
@@ -153,6 +155,96 @@ func _check_title() -> void:
 			"saying yes starts fresh")
 	var skipped: Node = await _boot(true)
 	_check(skipped.name == &"Opener", "--skip-title goes straight to the calendar")
+
+
+func _esc() -> void:
+	var event := InputEventAction.new()
+	event.action = &"ui_cancel"
+	event.pressed = true
+	get_tree().root.push_input(event)
+	await get_tree().process_frame
+
+
+func _check_menu() -> void:
+	# The opener from the last title check is on screen: a segment in play.
+	var pause: Node = _main.pause
+	await _esc()
+	_check(pause.visible and get_tree().paused, "Esc in a segment opens the menu and pauses")
+	for item in ["History", "Settings", "Files", "Main Menu", "Quit"]:
+		_check(pause.frame.buttons.has(item), "the menu has " + item)
+	pause.frame.buttons["Settings"].pressed.emit()
+	_check(pause.frame.page.name == &"Settings", "Settings opens in the menu")
+	await _esc()
+	_check(not pause.visible and not get_tree().paused, "Esc closes the menu and unpauses")
+	pause.open()
+	pause.frame.return_button.pressed.emit()
+	_check(not pause.visible and not get_tree().paused, "Return closes the menu")
+
+	pause.open()
+	pause.frame.buttons["Main Menu"].pressed.emit()
+	var box: Node = pause.get_node_or_null("Confirm")
+	if not _check(box != null, "Main Menu asks first"):
+		return
+	_check(box.question.contains("start again"), "it warns that the scene in play restarts")
+	await _esc()
+	_check(pause.visible and not is_instance_valid(box), "Esc answers no and keeps the menu open")
+	await get_tree().process_frame
+	# Half-played effects must not survive: they are thrown away on the way to the title.
+	GameState.add_stat("hype", 50)
+	pause.frame.buttons["Main Menu"].pressed.emit()
+	pause.get_node("Confirm").yes_button.pressed.emit()
+	var title: Node = await _main.shown
+	_check(title.name == &"Title" and not get_tree().paused, "yes returns to the title, unpaused")
+	_check(GameState.get_stat("hype") == 0, "what the scene changed in memory is thrown away")
+	await _esc()
+	_check(not pause.visible, "Esc does nothing on the title")
+	title.buttons["Continue"].pressed.emit()
+	var again: Node = await _main.shown
+	_check(again.name == &"Opener", "Continue replays the segment from its start")
+
+	var hub: Node
+	GameState.jump_to_day(2)
+	hub = await _boot(true)
+	pause = _main.pause
+	await _esc()
+	_check(pause.visible and get_tree().paused, "Esc in the hub opens the menu")
+	pause.frame.buttons["Quit"].pressed.emit()
+	_check(not pause.get_node("Confirm").question.contains("start again"), "in the hub, Quit has no restart warning")
+	pause.get_node("Confirm").no_button.pressed.emit()
+	pause.close()
+	hub.get_node("Menu").pressed.emit()
+	_check(pause.visible, "the hub's Menu opens it too")
+	pause.close()
+
+
+func _check_history() -> void:
+	var history := preload("res://ui/history.gd")
+	history.clear()
+	GameState.jump_to_day(2)
+	var hub: Node = await _boot(true)
+	hub.get_node("Missions").pressed.emit()
+	hub.get_node("Panel/Column/Body/offer_canteen").pressed.emit()
+	var vn: Node = await _main.shown
+	vn._advance()
+	vn._advance()
+	var texts := []
+	for line in history.lines:
+		texts.append(str(line.who) + "|" + str(line.text))
+	_check(texts.size() == 2 and texts[0].contains("Two trays") and texts[1].begins_with("Chip|Placeholder scene"),
+		"the scene's lines are recorded with their speakers: %s" % str(texts))
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	get_tree().root.push_input(wheel)
+	await get_tree().process_frame
+	var pause: Node = _main.pause
+	_check(pause.visible and pause.frame.page.name == &"History", "the mouse wheel up opens History")
+	var list: Node = pause.frame.page.get_node("Scroll/Lines")
+	_check(list.get_child_count() == 2, "History lists the lines")
+	pause.close()
+	vn._quick.get_node("History").pressed.emit()
+	_check(pause.visible and pause.frame.page.name == &"History", "the quick menu's History opens it")
+	pause.close()
 
 
 func _check(condition: bool, message: String) -> bool:
