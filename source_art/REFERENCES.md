@@ -19,9 +19,9 @@ backgrounds, CGs and mission maps **16:9 landscape**; emblems **square 1:1**.
 ## Characters
 
 ### Phoroneus — the narrator (MC, default name)
-- **Attach:** `phoroneus-character-sheet.png`
+- **Attach:** `characters/phoroneus-character-sheet.png` (the main sheet: front, back with the cape emblem, cap, cane head, leg), `characters/phoroneus-outfits.webp` (four outfits: canonical cape, service coat, short jacket, off duty)
 - **Prompt:** A tall veteran whose face is always hidden behind a smooth black faceplate under a black officer's peaked cap with a brass band; a long black double-breasted greatcoat with brass buttons and gold trim over a torn, cream-lined cape with a gold sunburst-and-wings emblem on the back; a faceted steel prosthetic right leg with brass joints; a black cane with a gold eagle-head handle. Faceted, low-poly-like shading.
-- **Never:** a visible face or eyes; two flesh legs; the old poncho-and-pointed-hat look (`caped-character-*`). A new combined sheet is coming and will replace this one.
+- **Never:** a visible face or eyes; two flesh legs; the old poncho-and-pointed-hat look (`caped-character-*`).
 - **Save to:** `characters/`
 
 ### Chip — VTuber, the narrator's partner
