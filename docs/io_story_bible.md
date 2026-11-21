@@ -102,7 +102,7 @@ Four streamers, one per side of how a culture consumes a war:
 * **Chip** — above.
 * **Langley** — the only one who talks to soldiers as a soldier. A bad interviewer who bonds through
   shared experience. Mercs off-rotation. Believes her missing father is alive.
-* **Aysel** — Chip's rival; a gyaru idol and grifter propagandist with inflated kill counts who
+* **Aysel** — Chip's polished rival; a gyaru idol and grifter propagandist with inflated kill counts who
   cheers on sacrifice. A cute chibi avatar over cruelty; secretly an ex-child soldier. Albrecht's
   coup wiped out her family and she blames the bugs. She doesn't know it was Albrecht until her
   own EMP trap for the team knocks out the AR. **Then she turns** and joins the team for a while.
@@ -139,7 +139,9 @@ The campaign runs **40 in-game days**, with checkpoints every five. Loop and eco
   the moons into Eden. This is his one scene of self-justification. **The crew accepts his deal out
   loud**, whatever each of them means by it, and his admissions are secretly recorded.
 * **One path for everyone up to the concert.** The heist gets the hard evidence, so every player
-  has it in hand at the end.
+  has it in hand at the end. People who oppose Albrecht's power grab, some on Io and some on Earth
+  (the circles Kathay moves in), set the heist off by feeding the crew hints: where to go and what
+  to take.
 * **The fork is the finale concert**, a huge idol event and the culmination of the concert rhythm
   game. Aysel, a Terpsichore, brings it up either way. At Chip's side, the MC talks it through with
   her; the player's earlier answers lean what he says, but the player has the final say. The choice
@@ -159,6 +161,8 @@ The campaign runs **40 in-game days**, with checkpoints every five. Loop and eco
     if they do, his warning comes to pass in the epilogue (grudges, insurgency, terrorism).
     **Aysel knows the truth and can't let it go ahead**; she becomes the enemy at the concert (how
     she is stopped is open: she turns mid-song, rushes the stage, or is disposed of out of the
-    crowd's sight).
+    crowd's sight). **Possible epilogue images (open, to be worked through):** a time-skip in which
+    the MC lives a lavish, decorated life as a war hero; Chip's channel is a huge success, and her
+    avatar's eyes are dead.
 * **The run does not decide the ending.** Earlier answers only lean the deliberation; each epilogue
   shows the consequences of the choice. The mechanics: `game_design.md`, "The ending".
