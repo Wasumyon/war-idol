@@ -40,6 +40,14 @@ signal struck
 ## Seconds between the burst and the kill (so you see them get him).
 @export var strike_time: float = 0.3
 @export var glow: PointLight2D
+@export_group("Sound")
+## Background sizzle at rest; wading adds 5 dB, a warning adds 12 (playtest 2026-11-21: was -16).
+@export var sizzle_volume_db: float = -24.0
+## The bubbling warning when the worms are coming for the player (was -4).
+@export var bubbles_volume_db: float = -12.0
+## The same warning when it is for a wading guard, not the player.
+@export var guard_bubbles_volume_db: float = -20.0
+@export_group("")
 ## A guard who shares the isolated stalks' warning when wading within reach.
 @export var guard: EnemyGuard
 
@@ -103,7 +111,7 @@ func _ready() -> void:
 
 	_sizzle = AudioStreamPlayer2D.new()
 	_sizzle.stream = load("res://minigames/tunnel/art/sfx/acid_sizzle.wav")
-	_sizzle.volume_db = -16.0
+	_sizzle.volume_db = sizzle_volume_db
 	_sizzle.max_distance = 900.0
 	_sizzle.autoplay = true
 	_sizzle.finished.connect(_sizzle.play)
@@ -213,11 +221,11 @@ func _physics_process(delta: float) -> void:
 		_warning_mark.position = to_local(p.global_position) + Vector2(-8.0, -186.0)
 	_update_bubbles(delta)
 	if _sizzle:
-		var target: float = -16.0
+		var target: float = sizzle_volume_db
 		if state == State.WARN:
-			target = -6.0
+			target = sizzle_volume_db + 12.0
 		elif _wading:
-			target = -11.0
+			target = sizzle_volume_db + 5.0
 		_sizzle.volume_db = move_toward(_sizzle.volume_db, target, 40.0 * delta)
 	if glow:
 		var g: float = 0.5 + 0.08 * sin(_time * 2.3)
@@ -309,7 +317,7 @@ func _start_warning(stalk: int, for_player: bool) -> void:
 	_entry_warning = stalk >= 0
 	_warning_for_player = for_player
 	warn_t = 0.0
-	_play("acid_bubbles", -4.0, 1.0)
+	_play("acid_bubbles", bubbles_volume_db if for_player else guard_bubbles_volume_db, 1.0)
 	warning_started.emit()
 
 
