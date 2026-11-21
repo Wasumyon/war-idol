@@ -9,7 +9,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 ## Next
 - Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Next: write tickets 1 (hazard look and fairness, new controls) and 5 (rev-up and ROUTE LOCKED), build them, then playtest in a window; then hook followers and money into the payouts.
 - Story: loanshark raids ANANKE (Beat 28A) and LETHE (36A) added as proposed beats; Kathay is crew. Open questions are in the beats.
-- Stealth: next build step in `docs/stealth_spec.md` (steps 1–3 are in).
+- Stealth: ticket 006 (sprint and stamina, automatic crouch, sprint-only noise, ? and ! marks, hearts, fading crisis, sleepers), then ticket 007 (the three chase types, drones, Q chase lines, chase room). Then build step 4 (aim mode, takedown, Chip's distraction) in `docs/stealth_spec.md` §11.
 - Tunnel port: step 8 next (Wesley's play check in a window), per `docs/tunnel_port_plan.md`. Step 7 done: F3 panel / F6 launches the tunnel from the hub (`debug_tunnel` on Main); not in the calendar; `tunnel_from_main` test covers the round trip.
 - Demo builds: the shell (`game/demo/`) and the tunnel web demo are built (2026-11-17); `tools/export_demo.ps1 tunnel` makes the zip. Next: Wesley tries it in a browser (below), then the runner demo, then stealth (`docs/demo_spec.md`, build order).
 - Ticket 001 (open): the default player name in code becomes Phoroneus.
@@ -28,7 +28,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Log in the decisions log: the new Tank sheet (`source_art/characters/tank-character-sheet.webp`) replaces canon §10's look (two mechanical gauntlets, flat round pauldrons, no visible prosthetic leg); then canon §10 gets updated. Open: do her goggles still follow the "clean eyes, never AR" rule?
 
 ## Threads
-- **Stealth design (2026-11-20).** First formation, Q warnings, alert states, one-heart witnessed takedown, guard chase archetypes and obstacle layout are drafted in [the stealth spec](docs/stealth_spec.md). Continue design review on guard type readability and recovery details, then prepare a build ticket.
+- **Stealth design (2026-11-20).** Settled with Wesley and written into [the stealth spec](docs/stealth_spec.md): three chase types (sentry, melee, charger), with drones on the same types; type read by silhouette plus a visor tag in Q; Q draws lines of fire and run paths (an experiment); guard stamina bars in real time while chasing; ? and ! marks; sprint-only footstep noise and automatic crouch in low cover; contact −1 heart, zero hearts → checkpoint; bodies removed; crisis fades; a woken sleeper stays awake at his post; types taught by a safe chase to watch and by scripted spots. Tickets 006 and 007 written. Still open (§10): behaviour variants per map, alarm level or difficulty; which safe chase teaches each type; the job's payout after an alarm; the drone list; executing a peel.
 - **Image generation (2026-11-19).** `source_art/REFERENCES.md` lists the sheets that count; the CLAUDE.md rule and the `war-idol-image-gen` skill (`.claude/skills/`) use it. Tested once (`source_art/characters/nemean-insignia-patch-test.png`).
 - **Main design review (2026-11-18).** Wesley's direction on pacing and interviews is in `docs/game_design.md`. Revisit whether Albrecht's interview is optional or fixed once his early appearance is written. Try the two-slot rhythm in playtests before considering a third.
 - **Restructure** (done 2026-11-16; the plan is archived). **Old names are retired**: `car/`, `vn/` as the project folder, `MainGame`, the `Game.` autoload, `maingame_spec.md`, `vn_game_design.md`, `campaign_phone.gd`, `HANDOVER.md`, and in the runner `slice.*`, `runner.gd`, `runner_placeholder.*`. `tools/stale_names.ps1` (run by the tests) fails if one comes back in `game/` or the live docs.
@@ -41,7 +41,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - The hub's real room (3D bunker, characters possibly 2D); News/Stats is a stub.
 - Dossiers: built from `docs/dossier_spec.md` (merged 2026-11-16), four placeholder entries, no
   `@ file` in any scene yet. Next: settle its §9 story points, then write entries and file them in scenes.
-- Stealth minigame: specced in `docs/stealth_spec.md` (2026-11-15); build steps 1–3 are in (map, guards and detection, noise and concealment); its §10 points are open.
+- Stealth minigame: specced in `docs/stealth_spec.md` (2026-11-15, chase and recovery rules 2026-11-20); build steps 1–3 are in (map, guards and detection, noise and concealment); tickets 006–007 next; its §10 points are open.
 - Update `GameState` stats to match `docs/game_design.md` (the dials), and move `lane_x()` out of it.
 
 ## Character art awaiting Wesley's review

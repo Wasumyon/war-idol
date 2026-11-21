@@ -1,8 +1,9 @@
 # The stealth minigame — spec
 
-**Working design, 2026-11-19.** Build steps 1–3 are in the prototype. Q already freezes movement
-and shows the full overlay. Target selection and takedowns are the next build step (§11).
-The formation, alert and escape rules below are the design draft for review. Project: root `game/`,
+**Working design, 2026-11-20.** Build steps 1–3 are in the prototype. Q already freezes movement
+and shows the full overlay. Guard chase types, their readability, and the search and recovery
+rules were settled with the author on 2026-11-20 (§3, §4, §6). The next build work is tickets
+006 and 007 (§11), then target selection and takedowns. Numbers are still playtest values. Project: root `game/`,
 folder `game/minigames/stealth/`. Sources: the bible (Act 3, the heist), `outline.md` beats 16, 18, 27–28, 35,
 38, 39, canon 8 and 11, `game_design.md`, `main_spec.md` §3 and §5. Replaces the
 provisional note `boundarypush/heist-escape-minigame.md`.
@@ -65,26 +66,39 @@ an open path can hide a pickup and give the player a reason to look behind it.
 | Kathay | Remote hacks by default; a body you escort at beats 16 and 18; sets and disarms traps |
 | View | 3D, isometric by default, with a top-down camera on a debug toggle to compare |
 | Minimum clear | A few successful snaps clear a map; with them the player can bail out at any respawn point (§12) |
+| Guard chase types | Three: sentry (shoots), melee (chases, stops at cover), charger (dashes, then recovers). Drones reuse the same types (§6) |
+| Reading a guard's type | Body silhouette plus a visor type tag in Q; Q draws lines of fire and run paths (§3, §6) |
+| Movement noise | Only sprinting makes footstep noise; crouch is automatic in low cover (§3) |
+| Contact | −1 heart; at zero hearts, back to the checkpoint (§6) |
+| Bodies | Removed after a takedown (§4) |
+| After an alarm | Faster detection that fades over time; a woken sleeper stays awake at his post (§6) |
 
 ## 3. Moving and being seen
 
-- **Move:** WASD. In the prototype, crouch-walking is slower and makes less footstep noise.
+- **Move:** WASD. Walking is silent (below).
+- **Crouch is automatic** (decided 2026-11-20, author). There is no crouch key. Walking into
+  low cover (crates, barriers, a bush) crouches the narrator: his pose changes, he moves at
+  crouch speed, and the cover hides him from cones beyond it. Walking out stands him up.
+  Replaces the prototype's Ctrl/C crouch key.
 - **Sprint and stamina** (author, 2026-11-17: you can't run all the time). Hold Shift to run:
-  faster, louder footsteps, and it drains a stamina bar. When the bar is empty he drops to a walk
+  faster, and the only movement that makes footstep noise. It drains a stamina bar. When the bar is empty he drops to a walk
   until it refills. *(proposed)* It refills while walking, faster while crouched or still. A rest
   buff can give extra stamina for one map (`game_design.md`, REST).
 - **Sight:** an attentive guard has a vision cone drawn on the floor. Standing in it fills that guard's
   detection meter; it fills faster the closer you are and drains when you leave. Walls block it.
-  Low cover blocks it only while crouched.
+  Low cover blocks it while the narrator is crouched in it, which is automatic.
+  Cone shape is part of a guard's type: a soldier has a forward wedge, and a drone can have a
+  wide or round field (reference: Boundary Push's drones).
 - **Height:** on high ground you are hidden from guards below. A guard on high ground does not see
   the floor below unless he is already alerted.
 - **Concealment:** patches (steam vents, sulfur fog, hanging tarps) hide anyone inside them.
-- **Hearing:** Q shows hearing range as a fainter arc than sight. The prototype counts footsteps
-  inside this range and sustained footsteps can currently fill the meter to alarm. The draft
-  caps sound alone at yellow (§6). For the first formation, try giving noise only to explicit
-  actions such as a shot, snap or takedown. Check whether footstep noise adds enough tension
-  to justify making the player slow down. Sprint noise, soft soles and escort noise depend on
-  that choice.
+- **Hearing:** Q shows hearing range as a fainter arc than sight. Sound alone raises a guard
+  to yellow at most (§6), never to red.
+- **Footstep noise: sprint only** (decided 2026-11-20, author). Walking and crouching make no
+  noise. Sprinting makes a small red dashed noise outline around the narrator, so stamina and
+  noise are one choice. Deliberate actions (snap, shot, takedown) make noise as below. Soft
+  soles shrink the sprint outline. Kathay as an escort makes noise while walking (§7).
+  Replaces the prototype's walk and crouch footstep noise.
 - **Noise:** an action's noise is a **red dashed outline** on the floor with a sound symbol,
   centred on whoever makes it and shown in aim mode before you commit. On the action, a soft
   white ring travels outward from the centre and stops at that outline. A conscious guard inside
@@ -102,10 +116,18 @@ instrument" (`game_design.md`) and gives the reveal something to take away (§10
 
 **What the overlay shows when** (decided 2026-11-16, to be confirmed in play):
 
-- **In real time:** each guard's facing (a short marker on the floor) and his detection meter
-  once it starts to fill. Nothing else.
+- **In real time:** each guard's facing (a short marker on the floor) and his status mark
+  (below). While a guard chases or recovers, a stamina bar shows over him (§6). Nothing else.
+- **Status marks** (decided 2026-11-20, author; reference: Boundary Push). A suspicious
+  (yellow) guard shows a **?** over his head with a bar under it that fills as his meter
+  rises. A guard who has confirmed a sighting (red) shows a red **!** triangle. The marks
+  replace the bare meter as the main real-time read.
 - **In aim mode (Q):** the full picture — vision cones, hearing arcs, noise outlines, and which
-  guards an action would alert.
+  guards an action would alert. Each guard also carries his **type tag**, a small visor icon
+  for sentry, melee or charger. Q also draws how he would chase: a sentry's **line of fire**,
+  cut off where a solid object blocks it, and a dashed **run path** for melee guards and
+  chargers that ends where he would stop (§6). The run paths are an experiment (Boundary
+  Push doesn't have them). Keep them if playtests show they help.
 - **Before confirming a takedown:** show a warning bar above the narrator if another guard
   would react. Draw a slowly pulsing arc from each responding guard toward the narrator.
   The bar names the predicted consequence in plain words, such as “Will wake a guard” or
@@ -148,8 +170,9 @@ control and can flee on the same map. Ordinary exposure still has the §6 detect
 A guard who only hears it reacts to the noise. Taking physical cover and being watched by
 another guard are separate risks. Cover can spoil Langley's knockout shot. A witness can
 spot the narrator even when the knockout itself succeeds. Knocked-out guards stay down for
-the rest of the map. The earlier design has a discovered body raise suspicion. The reference
-game removes bodies after takedowns. The choice for War Idol is open (§10).
+the rest of the map. **Bodies are removed** after a takedown, as in the reference game
+(decided 2026-11-20, author). Nobody finds them, so the takedown's witnesses and noise are
+the whole risk. This drops the earlier design's discovered-body suspicion.
 
 ### Field tools and escape routes
 
@@ -225,8 +248,8 @@ channel.
   - **Facility names** (author, 2026-11-18): dark, mythological. The audition's target is
     **ARGUS**. *(Updated 2026-11-20, author.)* The story raids
     are ARGUS → **ANANKE** → **LETHE**, kicking off in the last third of the game (outline
-    Beats 28A, 36A); LETHE ends in the runner getaway. The repeatable job's smaller facilities
-    are **CHARON** and **NEPTUNE**, with a pool for more: CHRONOS, TITAN, CHAOS, the three
+    Beats 28A, 36A); LETHE ends in the runner getaway. The repeatable job's smaller facility
+    is **CHARON**, with a pool for more: CHRONOS, TITAN, CHAOS, the three
     Furies (ALECTO, MEGAERA, TISIPHONE). Open: PLUTO's place; whether minor raids stay a
     regular offer or become rare.
 - *(mine)* After that the buyer is most naturally the info dealer — Ottenok, then Kathay — or the
@@ -237,35 +260,85 @@ channel.
 - **Blue, relaxed.** The guard follows his ordinary routine. Entering his sight starts a
   visible charge toward full detection. The player has time to react.
 - **Yellow, attentive.** A partial sighting or an audible action can draw attention. Break
-  sight during the charge and the guard stays yellow for a while before relaxing to blue.
+  sight during the charge and the guard stays yellow for a while before relaxing to blue
+  (playtest value; start at about 6 seconds). His **?** mark shows how close he is to red.
   A lone investigator leaving a post can open a route the player can use immediately.
 - **Red, confirmed sighting.** A guard must spot the player long enough to fill the meter.
   The area alarm draws a response to the last sighting. The player keeps control and flees
   on the same map. At high alert a gap may still open, but crossing takes quick timing.
 - **Losing pursuit.** Once sight breaks, guards search the last known position. The player
   can wait them out, take another route or move through the gap they leave. When the search
-  ends, surviving guards resume their usual posts or routes. What a newly woken sleeper
-  does after a search is open.
-- **Cost of an alarm.** The prototype raises crisis for the rest of the run, making later
-  detection faster. The earlier job design also reduces the payout multiplier. Playtest
-  whether the lasting detection penalty fits the quick return to normal guard behavior.
-- **Contact.** The prototype returns a caught player to the last checkpoint and keeps crisis.
-  The picture system calls for unbanked shots to be lost on a catch. A proposed alternative
-  is for a pursuing guard to knock off a heart on contact while the player can still escape.
-  Contact damage, recovery and what happens at zero hearts are open.
+  ends, surviving guards resume their usual posts or routes.
+- **A woken sleeper stays awake at his post** (decided 2026-11-20, author). After the search
+  he goes back to the spot where he slept and stands there as a sentry, facing the way he
+  lay, with a short cone. He doesn't sleep again and doesn't start a patrol. This is the
+  default. The author leaves room for guards to behave differently by alarm level, guard
+  type or difficulty, for example a sleeper who gains a patrol on a hard map. Variants are
+  designed per map and are still open.
+- **Cost of an alarm: crisis fades** (decided 2026-11-20, author). Each alarm raises crisis,
+  which makes every detection meter fill faster. Once the search ends, crisis wears off over
+  time (playtest value; start at about one level per 45 seconds without a new alarm) until
+  it is back to zero. Guards' routes return to normal at once. This replaces the prototype's
+  crisis, which lasts for the rest of the run. Whether the job's payout multiplier also drops
+  per alarm is open.
+- **Contact: −1 heart, then checkpoint** (decided 2026-11-20, author). A melee hit, a
+  charger's hit or a sentry's round costs one heart and starts the shared invulnerability
+  period (§4), so the player can break away. At zero hearts the narrator goes back to the
+  last checkpoint, loses unbanked shots (§5), and his hearts refill. Crisis is kept, and it
+  keeps fading as usual. Story maps do the same unless the beat scripts otherwise. Starting
+  hearts: 3 (playtest value; a shop or rest buff may add one).
 - Story maps have no fail state beyond the checkpoint, unless the beat scripts one.
 
 ### How guards pursue
 
-- A ranged sentry holds position and takes a shot when the line is clear. Any solid
-  obstacle between muzzle and player stops the shot. Rounding a rock can protect the
-  player even while the sentry is still on alert.
-- A melee guard closes the distance while stamina allows. One type stops near the cover
-  where sight broke. The player can circle around for an exposed knockout shot.
-- A more aggressive guard charges past the last sighting for a short distance, then
-  takes nearby cover to recover stamina. Watch for the quick return run. Crossing
-  open ground exposes the guard to a knockout shot. Stamina limits how long a guard
-  can keep rushing. Chase distance and recovery time are playtest values.
+Every guard has one of three **chase types**. The type decides what he does at red. Blue
+and yellow behaviour (patrol, look, investigate) is the same for all three.
+
+- **Sentry (ranged).** He holds his position and shoots when his line to the narrator is
+  clear. Any solid obstacle between muzzle and narrator stops the shot, so rounding a rock
+  can protect the player even while the sentry is still on alert. He fires short bursts by
+  the rules settled for Tunnel's catwalk guard (decisions log 2026-11-17): the first round
+  always misses at the narrator's feet. Rounds are near-instant tracers, not dodgeable
+  bullets. His aim trails where the narrator was and tightens each round. Reaching cover
+  ends the burst. One burst never takes the narrator from full hearts to zero.
+- **Melee.** He runs at the narrator while his stamina lasts. When sight breaks he stops at
+  the cover nearest the spot where he lost the narrator and holds there, looking. The player
+  can circle around him for an exposed knockout shot or a takedown.
+- **Charger.** He dashes past the last sighting for a short distance, then takes the nearest
+  cover to recover stamina. Watch for the quick return run once he has recovered. Crossing
+  open ground exposes him to a knockout shot. His stamina bar is the read: the moment it
+  runs out is the moment to act.
+- Chase distance, stamina size, drain and recovery time are playtest values.
+
+**Drones reuse the types** (decided 2026-11-20, author). A drone is a body on one of the
+three behaviours: a gun drone is a sentry, and a fast drone is a charger whose stamina is
+battery and who docks or hovers to recharge. Not every guard is humanoid, so the rules
+never depend on human-only animation.
+
+**Reading the type** (decided 2026-11-20, author):
+
+- **Silhouette first.** Each type has its own body and gear: rifle and a planted stance for
+  the sentry, a baton or blade for the melee guard, a heavy runner's build for the charger,
+  and distinct drone shells. The body still reads after the EMP, when the visor's tags are
+  gone (§10, the overlay after the EMP).
+- **Visor tag in Q.** A small type icon over each guard in aim mode.
+- **Q draws the chase.** A red line of fire for sentries, cut off where it is blocked, and a
+  dashed run path for melee guards and chargers, ending where he would stop (§3). This is an
+  experiment to playtest.
+- **The stamina bar** shows over a guard in real time while he chases or recovers, then
+  hides. No body-language animation is needed for tiring, so drones and humans work alike.
+
+**Teaching the types** (decided 2026-11-20, author). A chase happens only when the player
+slips, so the game can't count on the player failing in a teaching room. Two ways:
+
+- **Watch a safe chase.** Before the player meets a type, show it chasing something else:
+  Chip's distraction drone, a rat, or a colonist. The player sees the behaviour without
+  being the target.
+- **A scripted spot** where the story earns it. A beat gets the narrator seen on purpose
+  (for example during the audition at ARGUS), and that chase is the lesson. Write it only
+  where the fiction carries it.
+
+The jam build's chase test room is a test bed for tuning, not a teaching room.
 
 ## 7. The party
 
@@ -331,13 +404,14 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 ## 10. Open points
 
 - **Executing a peel.** Should an exposed rear takedown be one immediate, reliable input?
-- **Guard type readability.** The chase draft has stationary ranged sentries, melee guards
-  who stop near cover, and stamina-limited chargers. Decide how Q and the guards' visuals
-  communicate these behaviors before the first encounter teaches them.
-- **Search and recovery.** Decide whether an awakened sleeper goes back to sleep or gains
-  a patrol, whether bodies remain discoverable, and how long yellow attention lingers.
-  Compare ordinary footstep noise with noise only from actions (§3), and review persistent
-  crisis after the search ends (§6).
+- **Guard behaviour variants** (§6). The default for a woken sleeper is set. Which maps,
+  alarm levels, types or difficulties change it, and how, is open.
+- **Run paths in Q** (§3, §6): an experiment. Keep them, or drop them, after the chase room
+  playtest.
+- **Which safe chase teaches each type**, and which beat (if any) carries a scripted spot
+  (§6, Teaching the types).
+- **The job's payout after an alarm**: whether the payout multiplier also drops (§6).
+- **Drone list**: which drones exist and which chase type each one uses.
 
 - **The job's loose ends** (§5): who the dark buyers are, what the Ministry trouble event is, and
   what "the enemy's fortified areas" look like through the visor before the reveal — a colonist
@@ -349,7 +423,8 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 - **The recruiter's standoff** (Beat 38) is a VN scene inside the map or after it.
 - **The cost of getting out** (Beat 39): whether the escape reuses the heist map alarmed.
 - **Numbers:** cone sizes, meter speeds, stamina (size, drain, refill), shots per subject, the distance multiplier, crisis
-  steps, uses per ability. Tuned on the first map, then written here.
+  steps and fade rate, yellow linger, hearts, invulnerability time, guard stamina and chase
+  distances, uses per ability. Tuned on the first map, then written here.
 - **Controller and touch** are out of scope.
 - **Minimum clear** (§12): how many snaps is "a few"; whether the spawn counts as a bail-out
   point.
@@ -359,9 +434,16 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 1. Grey-box test map, the narrator's movement, crouch, the camera rig with both presets.
 2. Guards: patrol paths, cones, detection meter, the state machine, the alarm and the checkpoint.
 3. Noise circles and concealment, cover and height.
+3a. **Ticket 006:** sprint and stamina, automatic crouch in low cover, sprint-only footstep
+   noise, the **?** and **!** marks, hearts and contact, crisis that fades, the woken
+   sleeper's default.
+3b. **Ticket 007:** the three chase types (sentry, melee, charger) with drone bodies as a
+   switch, guard stamina bars, the Q type tags, lines of fire and run paths, and a chase
+   test room.
 4. Extend the existing Q pause into aim mode, with the narrator's takedown and Chip's
-   distraction. Use the three-guard formation in §1 to check the first peel. Follow it
-   with a short chase room for comparing the §6 recovery rules and single-use tools.
+   distraction. Use the three-guard formation in §1 to check the first peel. Bodies are
+   removed after takedowns. Use Chip's distraction drone for the first "safe chase" check
+   (§6). Then try single-use tools in the chase room.
 5. Pictures as an aim-mode action: subjects, lens range, shots, distance to danger, banking.
 6. The segment root: `begin(args)`, `finished(result)`, and one job offer in `calendar_data.gd`.
    Extend `tests/first_shot_campaign` to play it headless (0 failures).

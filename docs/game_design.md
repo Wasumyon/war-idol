@@ -490,6 +490,9 @@ STEALTH AND OTHER MINIGAMES
     read a cluster of guards and spot the one whose back nobody covers. Peeling that guard
     opens the next approach. Stop when the way to the picture or objective is clear, or
     clear a flank for the trip back. If spotted, break sight and escape on the same map.
+    Guards (human or drone) come in three chase types, read by silhouette and a visor tag:
+    sentries shoot from their post, melee guards chase then hold at cover, chargers dash
+    past you then recover. Contact costs a heart; at zero, back to the checkpoint.
     Early rooms teach the rules that return in the heist. Story maps at outline beats 16, 18, 27-28,
     35, 38, 39, plus the audition, the loanshark's first map (an optional event in
     days 6-10, forced at wall 2 if refused: THE DAY, THE OPENING CYCLES). The audition
