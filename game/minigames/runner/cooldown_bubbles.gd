@@ -25,7 +25,7 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var y := size.y - 62.0
-	_draw_bubble(Vector2(62.0, y), _snap, "SNAP", "LMB")
+	_draw_bubble(Vector2(62.0, y), _snap, "SNAP", "Q")
 	_draw_bubble(Vector2(62.0 + SPACING, y), _dash, "DASH", "SHIFT")
 
 

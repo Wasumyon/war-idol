@@ -263,6 +263,7 @@ func _tint_model(model: Node) -> void:
 				m = (src as BaseMaterial3D).duplicate()
 			else:
 				m = StandardMaterial3D.new()
+			m.albedo_color = _base_albedo   # tints the texture: the body reads as its munition
 			m.emission_enabled = true
 			m.emission = _base_emission
 			mi.set_surface_override_material(i, m)
