@@ -23,8 +23,8 @@ var rng: RandomNumberGenerator:
 
 var spawn_log: Array[Dictionary] = []
 
-# Relative density per lane, DERIVED from GameState.lane_count in _ready():
-# outermost lanes densest, centre sparsest (mirrored). Never hand-edited.
+# Relative density per lane, from route_def.lane_weights when processing starts
+# (derived from GameState.lane_count if that list does not fit).
 var lane_weights: Array[float] = []
 
 var _player: Node3D
@@ -43,12 +43,18 @@ var _last_lane := -1
 func _ready() -> void:
 	_run = get_parent()
 	_player = get_tree().get_first_node_in_group("player")
-	_build_lane_weights()
+
+
+func _build_lane_weights() -> void:
+	lane_weights.clear()
+	if route_def.lane_weights.size() == GameState.lane_count:
+		lane_weights.append_array(route_def.lane_weights)
+		return
+	_derive_lane_weights()
 
 
 ## Outermost lane = 3.0, centre = 1.0, mirrored. Matches [3,2,1,2,3] for 5 lanes.
-func _build_lane_weights() -> void:
-	lane_weights.clear()
+func _derive_lane_weights() -> void:
 	var n: int = GameState.lane_count
 	if n <= 1:
 		lane_weights.append(1.0)
@@ -69,6 +75,7 @@ func _process(delta: float) -> void:
 		return
 	if not _started:
 		_next_z = _player.global_position.z - route_def.spawn_ahead
+		_build_lane_weights()
 		_started = true
 
 	# --- ground rows ---

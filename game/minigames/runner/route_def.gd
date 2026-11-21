@@ -39,6 +39,10 @@ class_name RouteDef extends Resource
 @export var emitter_chance := 0.3
 @export var emitter_min_gap := 55.0
 @export var flat_chance := 0.65
+# Relative ground-spawn density per lane, left to right (one per lane). Edge
+# lanes densest, centre sparsest, so the centre is the safest lane. If the
+# count does not match GameState.lane_count, the spawner derives this shape.
+@export var lane_weights: Array[float] = [3.0, 2.0, 1.0, 2.0, 3.0]
 
 @export_group("Air layer")
 @export var air_interval := 2.0
