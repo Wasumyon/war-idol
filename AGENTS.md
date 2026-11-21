@@ -18,6 +18,21 @@ rewrite step before it counts. What makes work count is the tests passing and We
 the next item under "Next" in `STATUS.md`. Story, canon and design decisions wait for Claude and
 Wesley; note them in `STATUS.md` under "Waiting on Wesley" or in `docs/story_inbox.md`.
 
+## Delegating build work (Claude Code)
+Claude Opus, the main Claude Code session, is the **main designer**: it designs, writes the
+ticket and reviews. Implementation goes to cheaper models, run where Wesley can see them:
+- **Linked sessions.** Start each build task as a linked session (`start_session` with `model`
+  set) so it appears as a row under the main session in the desktop app's sidebar. Never as a
+  hidden background subagent. Sonnet for most build steps; Haiku for mechanical or read-only
+  work (renames, path fixes, searches, test runs).
+- **Codex (GPT)** for tickets Wesley wants spread off Claude's tokens: Sol for mechanical work,
+  Astra for subtle work.
+- The brief carries the ticket number, the files it may touch, what done looks like, and "commit
+  nothing outside these files". Two builders never edit the same files at once.
+- When the builder finishes, Opus checks the diff, runs `tools/run_tests.ps1`, and fixes or
+  returns the work before it counts as done.
+- Opus builds a piece itself only when it is design-heavy or so small that a brief would take longer.
+
 ## What wins when files disagree
 1. A decision in the decisions log that is not yet applied (Claude Project, `claude/decisions.md`).
 2. `docs/io_story_bible.md`
