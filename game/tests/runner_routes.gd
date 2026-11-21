@@ -115,6 +115,7 @@ func _check_wiring() -> void:
 	def.far_texture = GradientTexture2D.new()
 	var run: Node = RUN.instantiate()
 	run.route_def = def
+	run.skip_rev_up = true
 	run.rng = RandomNumberGenerator.new()
 	run.rng.seed = 1234
 	add_child(run)
@@ -161,7 +162,7 @@ func _check_wiring() -> void:
 	random.free()
 	for start in [0.5, -1.0, 2.0]:
 		var seg: Node = SEGMENT.instantiate()
-		seg.begin({"zone": "perimeter", "start_t": start, "seed": 1234})
+		seg.begin({"zone": "perimeter", "start_t": start, "seed": 1234, "rev_up": false})
 		add_child(seg)
 		var expected: float = clampf(start, 0.0, 1.0) * seg._run.route_def.duration
 		_check(is_equal_approx(seg._run.elapsed, expected)
@@ -207,6 +208,7 @@ func _check_bonuses() -> void:
 		var run: Node = RUN.instantiate()
 		run.set_script(FilmingRun)
 		run.route_def = RouteDef.load_zone(zone)
+		run.skip_rev_up = true
 		run.rng = RandomNumberGenerator.new()
 		run.rng.seed = 1234
 		add_child(run)
@@ -310,7 +312,7 @@ func _replay(seed_value: int) -> Array[Dictionary]:
 	# since the existing runner finds players and battle groups through the tree.
 	await get_tree().process_frame
 	var seg: Node = SEGMENT.instantiate()
-	seg.begin({"zone": "supply_road", "seed": seed_value})
+	seg.begin({"zone": "supply_road", "seed": seed_value, "rev_up": false})
 	add_child(seg)
 	for frame in 600:
 		await get_tree().process_frame

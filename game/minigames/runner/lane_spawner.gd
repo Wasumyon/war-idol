@@ -70,6 +70,9 @@ func lane_x(index: int) -> float:
 
 
 func _process(delta: float) -> void:
+	# Held during the rev-up: nothing spawns (the harness's stand-in run has no such flag).
+	if _run.get(&"rev_up_active") == true:
+		return
 	if _player == null:
 		_player = get_tree().get_first_node_in_group("player")
 		return

@@ -44,6 +44,11 @@ const VIG_RATE := 3.5
 var route_def: RouteDef
 var rng: RandomNumberGenerator
 var start_t := 0.0
+var skip_rev_up := false # debug and tests only (the segment arg "rev_up": false)
+var restart := false # set by the segment on R: the shorter rev-up
+var rev_up_active := false
+var rev_up_t := 0.0
+var rev_up_length := 0.0
 var debug_run := false
 var elapsed := 0.0
 var _debug_label: Label
@@ -93,7 +98,12 @@ func _ready() -> void:
 	run_timer.wait_time = route_def.duration
 	run_timer.timeout.connect(_end_run)
 	elapsed = clampf(start_t, 0.0, 1.0) * route_def.duration
-	if elapsed < route_def.duration:
+	# The rev-up comes before the run. A debug start_t above 0 skips it.
+	rev_up_length = route_def.rev_up_restart if restart else route_def.rev_up_first
+	rev_up_active = elapsed <= 0.0 and rev_up_length > 0.0 and not skip_rev_up
+	if rev_up_active:
+		_begin_rev_up()
+	elif elapsed < route_def.duration:
 		run_timer.start(route_def.duration - elapsed)
 	if OS.is_debug_build() and debug_run:
 		_debug_label = Label.new()
@@ -151,10 +161,38 @@ func debug_toggle_bend() -> void:
 	_update_hud(1.0)
 
 
+## Before the run: the rig cruises and speeds up from a fraction of base speed. The timer is held
+## (it starts when this ends), the spawner is held (it reads rev_up_active), and the player can
+## only steer.
+func _begin_rev_up() -> void:
+	rev_up_t = 0.0
+	player.rev_up = true
+	player.rev_scale = route_def.rev_up_start_speed
+	player.speed = player.base_speed * player.rev_scale
+
+
+func _step_rev_up(delta: float) -> void:
+	rev_up_t = minf(rev_up_length, rev_up_t + delta)
+	var p := rev_up_t / rev_up_length
+	player.rev_scale = lerpf(route_def.rev_up_start_speed, 1.0, p * p * (3.0 - 2.0 * p))
+	if rev_up_t >= rev_up_length:
+		_finish_rev_up()
+
+
+func _finish_rev_up() -> void:
+	rev_up_active = false
+	player.rev_up = false
+	player.rev_scale = 1.0
+	run_timer.start(route_def.duration - elapsed)
+
+
 func _physics_process(delta: float) -> void:
 	if not run_active:
 		return
-	elapsed = minf(route_def.duration, elapsed + delta)
+	if rev_up_active:
+		_step_rev_up(delta)
+	else:
+		elapsed = minf(route_def.duration, elapsed + delta)
 	_iframe = max(0.0, _iframe - delta)
 
 	# --- zoom (right mouse) ---
@@ -171,7 +209,7 @@ func _physics_process(delta: float) -> void:
 
 	# --- passive filming ---
 	var target = _film_target()
-	if player.ducking:
+	if player.ducking or rev_up_active:
 		target = null   # ducking suspends filming
 	var tier := 0
 	var mult := 1.0
@@ -196,7 +234,7 @@ func _physics_process(delta: float) -> void:
 		_snap_cd = max(0.0, _snap_cd - delta)
 	var snap_down := Input.is_mouse_button_pressed(MOUSE_BUTTON_XBUTTON1) \
 		or Input.is_physical_key_pressed(KEY_Q)
-	var good_snap: bool = target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
+	var good_snap: bool = not rev_up_active and target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
 	if snap_down and not _snap_prev and good_snap:
 		followers += SNAP_BURST * mult * route_def.follower_mult
 		_snap_cd = SNAP_COOLDOWN
@@ -242,7 +280,7 @@ func _proximity_mult(target) -> float:
 
 
 func on_player_hit() -> void:
-	if not run_active or _iframe > 0.0:
+	if not run_active or rev_up_active or _iframe > 0.0:
 		return
 	_iframe = IFRAMES
 	shields -= 1
@@ -263,7 +301,8 @@ func _update_hud(mult: float) -> void:
 	money_label.text = "$%d" % int(money)
 	shields_label.text = "Shields: %d" % shields
 	speed_label.text = "%d m/s   x%.1f" % [int(player.speed), mult]
-	var t := int(ceil(run_timer.time_left))
+	# The timer is held until the rev-up ends: show the full run time meanwhile.
+	var t := int(ceil(route_def.duration if rev_up_active else run_timer.time_left))
 	time_label.text = "%02d:%02d" % [int(t / 60.0), t % 60]
 	if _debug_label != null:
 		_debug_label.text = "%s | %s | %.1f / %.1fs | intensity %.2f | bend %s" % [
@@ -273,6 +312,8 @@ func _update_hud(mult: float) -> void:
 
 func _end_run() -> void:
 	run_active = false
+	rev_up_active = false
+	player.rev_up = false
 	run_timer.stop()
 	player.alive = false
 	reticle.set_state(Vector2(-1000, -1000), 0, 1.0, RETICLE_W)

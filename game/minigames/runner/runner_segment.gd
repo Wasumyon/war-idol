@@ -1,6 +1,6 @@
 extends Node
 ## The runner as a calendar segment. Wraps run.tscn behind the segment contract:
-## begin({route, zone, seed?, start_t?, debug_run?}), then finished({outcome, followers, money}).
+## begin({route, zone, seed?, start_t?, debug_run?, rev_up?}), then finished({outcome, followers, money}).
 ## Never changes scene, advances the day or writes the save; Main applies results.
 
 signal finished(result: Dictionary)
@@ -17,6 +17,7 @@ const KEYS := {
 var _args := {}
 var _run: Node
 var _done := false
+var _restarted := false # R was pressed: the next run uses the shorter rev-up
 
 
 func _init() -> void:
@@ -45,6 +46,7 @@ func restart() -> void:
 	if _run != null:
 		_run.queue_free()
 		remove_child(_run)
+	_restarted = true
 	_start_run()
 
 
@@ -59,6 +61,8 @@ func _start_run() -> void:
 	else:
 		generator.randomize()
 	_run.rng = generator
+	_run.restart = _restarted
+	_run.skip_rev_up = OS.is_debug_build() and not bool(_args.get("rev_up", true))
 	add_child(_run)
 
 

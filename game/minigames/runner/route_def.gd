@@ -11,6 +11,18 @@ class_name RouteDef extends Resource
 @export var follow_per_sec := 10.0
 @export var donation_rate := 0.004
 
+@export_group("Rev-up")
+# Seconds of rev-up before the run: the rig cruises and speeds up, nothing hostile spawns, the
+# timer is held. A restart (R) of the same route in the same segment uses the shorter one.
+@export var rev_up_first := 8.0
+@export var rev_up_restart := 4.0
+@export var rev_up_start_speed := 0.4 # fraction of base speed the rig starts at
+# Chat lines that scroll during the rev-up (placeholders; Wesley writes the real ones).
+@export var rev_up_lines: Array[String] = []
+# The visor overlay colour (ROUTE LOCKED, the lane draw-in, the shoulder X's). Phosphor green;
+# a setpiece can use an alert colour instead.
+@export var lock_color := Color(0.45, 1.0, 0.55)
+
 @export_group("Tier")
 @export_enum("easy", "medium", "hard", "premium") var tier: String = "easy"
 @export var follower_mult := 1.0

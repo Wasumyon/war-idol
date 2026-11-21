@@ -31,7 +31,16 @@ extends Node3D
 @export var duck_height := 0.9
 @export var duck_rate := 12.0
 
+signal edge_bumped(side: int) # -1 = left edge, +1 = right edge
+
+const BUMP_COOLDOWN := 0.5
+const BUMP_SHOVE := 0.8      # metres pushed back toward the lanes
+const BUMP_SPEED_LOSS := 5.0
+
 var lane := 2
+# During the rev-up (run.gd): the rig can only steer, and cruises at rev_scale of base speed.
+var rev_up := false
+var rev_scale := 1.0
 var speed := 26.0
 var alive := true
 var ducking := false
@@ -45,6 +54,7 @@ var _dash_cd := 0.0
 var _dash_t := 0.0
 var _shift_prev := false
 var _invuln := 0.0
+var _bump_cd := 0.0
 var _bubble: MeshInstance3D
 var _lines: Node3D
 
@@ -121,6 +131,17 @@ func lane_x(index: int) -> float:
 	return GameState.lane_x(index)
 
 
+## Steering into the outer edge of the outer lane: a small shove back toward the lanes and a
+## speed dip; run.gd adds the camera shake, the flash and the sound. At most once per 0.5 s.
+func _bump(side: int) -> void:
+	if rev_up or _bump_cd > 0.0:
+		return
+	_bump_cd = BUMP_COOLDOWN
+	position.x -= float(side) * BUMP_SHOVE
+	speed = maxf(slow_speed, speed - BUMP_SPEED_LOSS)
+	edge_bumped.emit(side)
+
+
 ## Blink the car + streamer for `t` seconds (called on a hit).
 func start_invuln(t: float) -> void:
 	_invuln = t
@@ -131,16 +152,21 @@ func _physics_process(delta: float) -> void:
 		return
 	_jump_cd = max(0.0, _jump_cd - delta)
 	_dash_cd = max(0.0, _dash_cd - delta)
+	_bump_cd = max(0.0, _bump_cd - delta)
 
-	# --- lane selection (soft) ---
+	# --- lane selection (soft); steering into the outer edge bumps (not in the rev-up) ---
 	if Input.is_action_just_pressed("turnLeft"):
+		if lane == 0:
+			_bump(-1)
 		lane = max(0, lane - 1)
 	if Input.is_action_just_pressed("turnRight"):
+		if lane == GameState.lane_count - 1:
+			_bump(1)
 		lane = min(GameState.lane_count - 1, lane + 1)
 	position.x = lerp(position.x, lane_x(lane), clamp(strafe_rate * delta, 0.0, 1.0))
 
 	# --- dash (physical key: modifier actions are unreliable) ---
-	var shift_now := Input.is_physical_key_pressed(KEY_SHIFT)
+	var shift_now := Input.is_physical_key_pressed(KEY_SHIFT) and not rev_up
 	if shift_now and not _shift_prev and _dash_cd <= 0.0:
 		dashing = true
 		_dash_t = dash_time
@@ -153,7 +179,9 @@ func _physics_process(delta: float) -> void:
 
 	# --- forward speed ---
 	var target_speed := base_speed
-	if Input.is_action_pressed("accelerate"):
+	if rev_up:
+		target_speed = base_speed * rev_scale
+	elif Input.is_action_pressed("accelerate"):
 		target_speed = boost_speed
 	elif Input.is_action_pressed("brake") or Input.is_physical_key_pressed(KEY_S):
 		target_speed = slow_speed
@@ -163,7 +191,7 @@ func _physics_process(delta: float) -> void:
 	position.z -= speed * delta
 
 	# --- jump (with cooldown) ---
-	if Input.is_action_just_pressed("jump") and _grounded and _jump_cd <= 0.0:
+	if Input.is_action_just_pressed("jump") and _grounded and not rev_up and _jump_cd <= 0.0:
 		_vy = jump_speed
 		_grounded = false
 		_jump_cd = jump_cooldown

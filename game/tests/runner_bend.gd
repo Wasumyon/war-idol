@@ -42,7 +42,7 @@ func _start() -> void:
 
 func _segment() -> Node:
 	var seg := SEGMENT.instantiate()
-	seg.begin({"zone": "supply_road", "seed": 1234, "debug_run": true})
+	seg.begin({"zone": "supply_road", "seed": 1234, "debug_run": true, "rev_up": false})
 	add_child(seg)
 	return seg
 
