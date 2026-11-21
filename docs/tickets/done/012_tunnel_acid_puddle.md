@@ -1,6 +1,6 @@
 # Ticket 012 — tunnel: an acid puddle and a gentle slope into chamber 1's first pool
 
-**For:** Claude Sonnet   **Written by:** Claude, 2026-11-21   **Status:** open
+**For:** Claude Sonnet   **Written by:** Claude, 2026-11-21   **Status:** done (built 2026-11-21: df3ebf8, eea24d2, cb09e2e; checked by Claude, who kept the full surface roil in the pool; play check owed)
 
 ## Goal
 In chamber 1, before the first (shallow) acid pool, the player walks through a puddle of

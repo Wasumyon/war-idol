@@ -294,7 +294,11 @@ func _floor_y(x: float) -> float:
 ## Top of the liquid at x: the surface, or the film hugging the floor on the bank.
 func _top_y(x: float) -> float:
 	if left_slope_width > 0.0 and x < half_width:
-		return minf(_floor_y(x) - puddle_film, 0.0) + _surface_y(x) * 0.5
+		var film: float = _floor_y(x) - puddle_film
+		if film < 0.0:
+			# On the bank: a thin film with a faint shimmer. In the pool itself the full
+			# surface (and its warning roil) is kept.
+			return film + _surface_y(x) * 0.3
 	return _surface_y(x)
 
 
