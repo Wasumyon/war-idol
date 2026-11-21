@@ -104,3 +104,9 @@ static func heading(text: String) -> Label:
 	label.text = text
 	label.add_theme_font_size_override("font_size", 28)
 	return label
+
+
+## The home page is out of the tree while another page shows; free it with the menu.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(home) and home.get_parent() == null:
+		home.free()

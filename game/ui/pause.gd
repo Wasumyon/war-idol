@@ -1,42 +1,36 @@
 extends CanvasLayer
-## Esc pauses the tree. This layer keeps processing while everything else stops.
-## It sits first under Main so it sees Esc last: an open phone closes first.
+## The in-game menu. Esc opens and closes it; the tree stays paused while it is open.
+## Ren'Py's game-menu layout (ui/menu_frame.gd): History, Settings, Files, Main Menu and Quit
+## on the left, Return at the bottom. This layer keeps processing while everything else stops.
+## It sits first under Main so it sees Esc last: an open phone or file closes first.
 
-var _resume: Button
+const MENU_FRAME := preload("res://ui/menu_frame.gd")
+const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
+const HISTORY := preload("res://ui/history.gd")
+const CONFIRM := preload("res://ui/confirm.gd")
+const CALENDAR := preload("res://calendar/calendar.gd")
+
+var frame: Control
+var _status: Label
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.03, 0.04, 0.8)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.add_child(center)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12)
-	center.add_child(column)
-	var title := Label.new()
-	title.text = "PAUSED"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(title)
-	_resume = Button.new()
-	_resume.name = "Resume"
-	_resume.text = "Resume"
-	_resume.pressed.connect(close)
-	column.add_child(_resume)
-	var files := Button.new()
-	files.name = "Files"
-	files.text = "Files"
-	files.pressed.connect(func() -> void: get_parent().dossier.open())
-	column.add_child(files)
-	var quit := Button.new()
-	quit.name = "Quit"
-	quit.text = "Quit to desktop"
-	quit.pressed.connect(func() -> void: get_tree().quit())
-	column.add_child(quit)
+	frame = MENU_FRAME.new()
+	frame.name = "Menu"
+	add_child(frame)
+	frame.add_item("History", open_history)
+	frame.add_item("Settings", func() -> void: frame.show_page(SETTINGS_PANEL.new()))
+	frame.add_item("Files", func() -> void: _main().dossier.open())
+	frame.add_item("Main Menu", _to_title)
+	frame.add_item("Quit", _quit)
+	frame.set_home(_home())
+	frame.returned.connect(close)
+
+
+func _main() -> Node:
+	return get_parent()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -49,13 +43,53 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open() -> void:
-	if get_parent().transition.is_busy() or get_parent().at_title:
+	var main := _main()
+	if visible or main.transition.is_busy() or main.at_title:
 		return
+	_status.text = "Day %d, %s" % [GameState.day, CALENDAR.slot_name().to_lower()]
+	frame.show_home()
 	show()
 	get_tree().paused = true
-	_resume.grab_focus()
+	frame.buttons["History"].grab_focus()
+
+
+## Opens the menu on the History page (also the mouse wheel in a scene).
+func open_history() -> void:
+	open()
+	if visible:
+		frame.show_page(HISTORY.page())
 
 
 func close() -> void:
 	hide()
 	get_tree().paused = false
+
+
+func _home() -> Control:
+	var home := VBoxContainer.new()
+	home.name = "Paused"
+	home.add_child(MENU_FRAME.heading("Paused"))
+	_status = Label.new()
+	_status.name = "Status"
+	home.add_child(_status)
+	return home
+
+
+## Saves are made only between segments, so leaving now replays the one in play.
+func _warning() -> String:
+	if _main().current_id == "":
+		return ""
+	return "\nThe current scene or run will start again from its beginning."
+
+
+func _to_title() -> void:
+	var box := CONFIRM.ask(self, "Return to the title screen?" + _warning(), "Main Menu", "Cancel")
+	if await box.answered:
+		close()
+		_main().return_to_title()
+
+
+func _quit() -> void:
+	var box := CONFIRM.ask(self, "Quit the game?" + _warning(), "Quit", "Cancel")
+	if await box.answered:
+		get_tree().quit()
