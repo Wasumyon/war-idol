@@ -52,6 +52,15 @@ The design was written for another universe and is being re-themed to War Idols.
   highlight the darkness does not dim, or they vanish on dark rock. Red is fine for the lore: the
   worms are real bio-terraforming growths, not something the visor skins, and real tubeworm
   plumes are red with blood. Ticket 011.
+- **The pools look like acid on purpose (Wesley, 2026-11-21).** Every pool is ankle deep and the
+  acid itself never hurts; the worms do, if you linger. The acid look teaches "hurry through"
+  before the game explains why, so don't make the pools read as water. A playtest showed players
+  stalling at chamber 1's first pool, afraid to touch it (no jump: one leg). The fix is a safe
+  first encounter, not a safer look: a puddle of acid-green film lying flush on the floor near the
+  start, with no worms, then a long gentle slope down into the first pool, so the green gets
+  deeper gradually instead of the floor dropping away. The pool's entry worm stays, so it still
+  teaches "don't stand in the deep part". The sizzle and the bubbling warning were also turned
+  down 8 dB (2026-11-21). Ticket 012.
 
 
 ---
