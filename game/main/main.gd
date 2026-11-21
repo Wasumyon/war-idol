@@ -83,6 +83,7 @@ func show_title() -> void:
 	title.continue_requested.connect(_leave_title.bind(false))
 	title.new_game_requested.connect(_leave_title.bind(true))
 	title.load_requested.connect(load_restore_point)
+	title.load_manual_requested.connect(load_manual)
 	await _show(title, world)
 
 
@@ -113,18 +114,41 @@ func return_to_title() -> void:
 ## Load (title or in-game menu, after its confirm): the restore point becomes the campaign
 ## save and play resumes from it, as Continue would. What was on screen is dropped unsaved.
 func load_restore_point(index: int) -> void:
+	await _load_save(GameState.load_restore_point.bind(index), "That restore point could not be loaded.")
+
+
+## Load a manual save (same as above, from the Saves section of the Load page).
+func load_manual(number: int) -> void:
+	await _load_save(GameState.load_manual.bind(number), "That save could not be loaded.")
+
+
+func _load_save(load_it: Callable, failure: String) -> void:
 	if transition.is_busy():
 		return
 	if dossier.is_open():
 		dossier.close()
 	get_tree().paused = false
-	if GameState.load_restore_point(index) != OK:
-		_say("That restore point could not be loaded.")
+	if load_it.call() != OK:
+		_say(failure)
 		return
 	_say("")
 	at_title = false
 	current_id = ""
 	await _next()
+
+
+## The in-game menu's Save: copies the campaign save (written at the start of the segment in
+## play) into manual slot `number`. Refused while the transition is busy.
+func save_manual(number: int) -> Error:
+	if transition.is_busy():
+		return ERR_BUSY
+	var info := {}
+	if current_id != "":
+		info = CALENDAR.restore_info(CALENDAR.segment(current_id), GameState.day)
+	var error := GameState.save_manual(number, info)
+	if error != OK:
+		push_warning("Manual save not written: %s" % error_string(error))
+	return error
 
 
 ## A restore point copies the save just written: before a marked segment (from _start) or

@@ -234,7 +234,7 @@ func _check_empty() -> void:
 	var title: Node = await _boot()
 	title.buttons["Load"].pressed.emit()
 	var page: Node = title.page
-	_check(page.entries.is_empty() and page.get_node_or_null("Empty") != null, "no restore points: Load says so")
+	_check(page.entries.is_empty() and page.find_child("Empty", true, false) != null, "no restore points: Load says so")
 
 
 func _check_broken_campaign() -> void:

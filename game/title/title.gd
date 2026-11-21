@@ -6,6 +6,7 @@ extends "res://ui/menu_frame.gd"
 signal continue_requested
 signal new_game_requested
 signal load_requested(index: int)   ## a restore point was chosen and confirmed
+signal load_manual_requested(number: int)   ## a manual save was chosen and confirmed
 
 const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
 const CONFIRM := preload("res://ui/confirm.gd")
@@ -54,6 +55,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open_load() -> void:
 	var page: Node = LOAD_PAGE.make(self)
 	page.confirmed.connect(func(index: int) -> void: load_requested.emit(index))
+	page.confirmed_manual.connect(func(number: int) -> void: load_manual_requested.emit(number))
 	show_page(page)
 
 

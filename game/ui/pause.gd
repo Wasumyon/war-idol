@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## The in-game menu. Esc opens and closes it; the tree stays paused while it is open.
-## Ren'Py's game-menu layout (ui/menu_frame.gd): History, Load, Settings, Files, Main Menu and Quit
+## Ren'Py's game-menu layout (ui/menu_frame.gd): History, Save, Load, Settings, Files, Main Menu and Quit
 ## on the left, Return at the bottom. This layer keeps processing while everything else stops.
 ## It sits first under Main so it sees Esc last: an open phone or file closes first.
 
@@ -9,6 +9,7 @@ const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
 const HISTORY := preload("res://ui/history.gd")
 const CONFIRM := preload("res://ui/confirm.gd")
 const LOAD_PAGE := preload("res://ui/load_page.gd")
+const SAVE_PAGE := preload("res://ui/save_page.gd")
 const CALENDAR := preload("res://calendar/calendar.gd")
 
 var frame: Control
@@ -22,6 +23,7 @@ func _ready() -> void:
 	frame.name = "Menu"
 	add_child(frame)
 	frame.add_item("History", open_history)
+	frame.add_item("Save", _open_save)
 	frame.add_item("Load", _open_load)
 	frame.add_item("Settings", func() -> void: frame.show_page(SETTINGS_PANEL.new()))
 	frame.add_item("Files", func() -> void: _main().dossier.open())
@@ -84,12 +86,29 @@ func _warning() -> String:
 	return "\nThe current scene or run will start again from its beginning."
 
 
-## The restore points. The page asks before loading; then the menu closes and Main loads.
+## The manual slots. Choosing one (after an overwrite confirm) has Main write it; the page
+## is then rebuilt to show it. Nothing happens while the transition is busy.
+func _open_save() -> void:
+	var main := _main()
+	var page: Node = SAVE_PAGE.make(self, main.current_id != "")
+	page.chosen.connect(func(number: int) -> void:
+		if main.transition.is_busy():
+			return
+		if main.save_manual(number) == OK:
+			_open_save())
+	frame.show_page(page)
+
+
+## The manual saves and the autosaves. The page asks before loading; then the menu closes
+## and Main loads.
 func _open_load() -> void:
 	var page: Node = LOAD_PAGE.make(self)
 	page.confirmed.connect(func(index: int) -> void:
 		close()
 		_main().load_restore_point(index))
+	page.confirmed_manual.connect(func(number: int) -> void:
+		close()
+		_main().load_manual(number))
 	frame.show_page(page)
 
 
