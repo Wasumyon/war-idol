@@ -12,7 +12,7 @@ point_count = 12
 [resource]
 script = ExtResource("1_def")
 zone_id = "sulfur_pits"
-; placeholder chat lines: Wesley writes the real ones
+; placeholder chat lines: Wasu writes the real ones
 rev_up_lines = Array[String](["mothrunner: the pits. smells bad even on stream", "kessel_k: chip pls dont click to shoot, its the thumb button or Q", "dronefan88: duck the beams with left click held", "pipe_dream: pits are rough, S to brake if it gets hot", "ioglow: route locks in a sec, hang on"])
 display_name = "Sulfur pits"
 sky_texture = ExtResource("2_sky")

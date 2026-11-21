@@ -22,7 +22,7 @@ One or two sentences: what exists when this is finished.
 1. …
 
 ## Done when
-- [ ] (what Wesley can see or do in the game)
+- [ ] (what Wasu can see or do in the game)
 - [ ] `powershell -File tools/run_tests.ps1` says 0 failed
 - [ ] committed
 

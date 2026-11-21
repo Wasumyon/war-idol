@@ -49,7 +49,7 @@ happen off screen.
     That way the kill time follows the rig's distance and doesn't depend on speed. A pocket
     the rig passes before the band (a very short run, a dash) still dies, so nothing just
     hangs.
-- **Battles follow the route's intensity (proposed, Wesley agreed that lulls get more).**
+- **Battles follow the route's intensity (proposed, Wasu agreed that lulls get more).**
   Scale the time between battles by intensity, so low intensity means more battles. For
   example, `battle_interval * lerp(0.6, 1.6, intensity)`; put the two ends in `RouteDef`.
   The rule that only one cluster runs at a time stays.
@@ -57,7 +57,7 @@ happen off screen.
   colour: pale olive and orange as now, never magenta or cyan. They hover at about the same
   height and keep their tracers. Keep `Fighter`'s logic, scoring fields and groups; only the
   look changes. They never fly over the lanes.
-- **Shoulder sweeps (Wesley, 2026-11-20). This ticket builds the first stage only, the safe
+- **Shoulder sweeps (Wasu, 2026-11-20). This ticket builds the first stage only, the safe
   show.**
   - A powerful beam sweeps down one shoulder, travelling along the road towards the rig like
     the road-wide laser does. It covers from just outside the lanes, about 12 m from the
@@ -114,4 +114,4 @@ happen off screen.
 
 ## Report back
 What changed, in plain words. How to see each piece in a run (which route and roughly when).
-Any number you think needs tuning in Wesley's playtest, and any question you stopped on.
+Any number you think needs tuning in Wasu's playtest, and any question you stopped on.

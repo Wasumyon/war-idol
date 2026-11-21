@@ -17,7 +17,7 @@ result labels) sits in one table, `game/demo/demo_entries.gd`; only `tunnel` is 
 and stealth are one entry each. The shell has no minigame-specific code. Tunnel's args:
 `{"start": "intro", "ending": "sequence"}` (`docs/tunnel_port_plan.md`, section 1).
 
-The feedback URL is the constant `FEEDBACK_URL` in `demo_shell.gd`, a marked placeholder until Wesley
+The feedback URL is the constant `FEEDBACK_URL` in `demo_shell.gd`, a marked placeholder until Wasu
 supplies it; while empty the button shows "Feedback link coming soon", disabled.
 
 ## How a demo starts (settled)
@@ -73,7 +73,7 @@ pack, lists it into `build/demo/<name>/pack_contents.txt`, and fails if anything
   `python -m http.server 8000 --directory build/demo/<name>/web`, then open `http://localhost:8000`.
 - `game/tests/demo_tunnel` runs the shell with the tunnel entry to the result screen and back,
   and checks no save is written.
-- Uploading to itch.io is done by Wesley, or by an agent only when he says so for that upload.
+- Uploading to itch.io is done by Wasu, or by an agent only when he says so for that upload.
 
 ## Feedback
 Playtest feedback goes to `docs/punchlist.md` with the build stamp, as `AGENTS.md` says.

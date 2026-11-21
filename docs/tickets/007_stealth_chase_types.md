@@ -28,7 +28,7 @@ who are chasing or recovering. A new test map, the chase room, has one of each t
 - Takedowns, aim-mode actions, Chip's distraction, pictures: those are later tickets.
 
 ## Decisions you need
-Decided by Wesley on 2026-11-20 unless marked. Numbers are starting values. Make each an
+Decided by Wasu on 2026-11-20 unless marked. Numbers are starting values. Make each an
 `@export`.
 
 **The types.** `@export var chase_type` on the guard: `SENTRY`, `MELEE`, `CHARGER`. The type
@@ -86,14 +86,14 @@ only changes the alarmed (red) behaviour. Patrol, suspicious and searching work 
      where he would stop: for melee, at the narrator's position (or the cover he would stop at
      if the narrator is out of his sight); for chargers, at the overshoot point. Straight
      lines are fine for this ticket (no pathfinding preview).
-   These lines are an experiment Wesley wants to playtest. Put them behind one `@export var
+   These lines are an experiment Wasu wants to playtest. Put them behind one `@export var
    show_chase_lines := true` on the segment root and add a debug key for it in the
    segment's `KEYS` (pick a free letter and add it to the on-screen hint).
 8. **Chase room.** `maps/chase_room.tscn`: one open yard with scattered low cover and a few
    walls; a checkpoint at the start; one sentry on a raised post covering the yard; one melee
    guard and one charger on short patrols; one drone sentry with the wide cone; one drone
    charger with a dock marker. Let the segment root pick the map by an `@export var map_path`
-   (default the test map), so Wesley can switch maps in the Inspector.
+   (default the test map), so Wasu can switch maps in the Inspector.
 
 ## Steps
 Commit after each step.
@@ -110,7 +110,7 @@ Commit after each step.
    charger's stamina refills while he recovers.
 
 ## Done when
-- [ ] Wesley sets `map_path` to the chase room, runs `stealth.tscn` with F6 (Godot's Run
+- [ ] Wasu sets `map_path` to the chase room, runs `stealth.tscn` with F6 (Godot's Run
       Current Scene), gets spotted, and sees each type chase differently: the sentry shoots
       from his post and the shots stop when a crate is between them; the melee guard
       runs, then waits at cover; the charger overshoots, hides, and comes back.

@@ -31,7 +31,7 @@ the edge of the lanes gives a bump and flashes the lock.
 - Never call `change_scene_to_file`.
 
 ## Decisions you need
-- **The rev-up (Wesley, 2026-11-20).** Each run starts with the rig cruising, then speeding up
+- **The rev-up (Wasu, 2026-11-20).** Each run starts with the rig cruising, then speeding up
   to full speed. Starting value: **8 s** on a route's first run, **4 s** on a restart (R) of
   the same route in the same segment. Put both in `RouteDef`.
   - The run timer does not run during it, and nothing hostile spawns. Background scenery may.
@@ -43,8 +43,8 @@ the edge of the lanes gives a bump and flashes the lock.
   phone. Each `RouteDef` gets a `rev_up_lines` array of strings; write placeholder lines
   for the three routes (mark them `# placeholder`), including one that teaches the new
   buttons, for example "chip pls dont click to shoot, its the thumb button or Q". Story text is
-  Wesley's; keep these clearly placeholders.
-- **ROUTE LOCKED (Wesley, 2026-11-20).** In the AR visor's look: dark military sci-fi, close to
+  Wasu's; keep these clearly placeholders.
+- **ROUTE LOCKED (Wasu, 2026-11-20).** In the AR visor's look: dark military sci-fi, close to
   Alien, not neon cyberpunk. One main colour (phosphor green, about `Color(0.45, 1.0, 0.55)`),
   blocky terminal-style type. It must never cover the lanes or the aim spots.
   - Over the rev-up: the lane lines draw in from the rig forward; small X's appear on the ground

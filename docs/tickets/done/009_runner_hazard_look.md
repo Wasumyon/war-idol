@@ -1,6 +1,6 @@
 # Ticket 009 — runner: one look per hazard, fair hitboxes, new controls
 
-**For:** Codex (Sol)   **Written by:** Claude, 2026-11-20   **Status:** done 2026-11-20 (built by Claude Opus; waits on Wesley's playtest)
+**For:** Codex (Sol)   **Written by:** Claude, 2026-11-20   **Status:** done 2026-11-20 (built by Claude Opus; waits on Wasu's playtest)
 
 (The design doc's build order calls this "ticket 1".)
 
@@ -31,7 +31,7 @@ ducks, the back thumb button or Q snaps, and S brakes.
 - Never call `change_scene_to_file`.
 
 ## Decisions you need
-- **Controls (Wesley, 2026-11-20).**
+- **Controls (Wasu, 2026-11-20).**
   - A / D strafe, W boost, Space jump, Shift dash, mouse aims, right mouse zooms: as now.
   - **Left mouse, held, ducks.** The front thumb button (`MOUSE_BUTTON_XBUTTON2`) is a second
     duck input. Ducking already stops filming; keep that.
@@ -41,7 +41,7 @@ ducks, the back thumb button or Q snaps, and S brakes.
     no longer does anything.
   - The slow-time module (S slowing all time) is a later upgrade. Not in this ticket. Keep
     the automatic slow-down while aiming as it is.
-- **One look per action (provisional; Wesley left the colours to Claude).** Each look is used
+- **One look per action (provisional; Wasu left the colours to Claude).** Each look is used
   for nothing else on screen.
 
   | action | what | look |
@@ -58,7 +58,7 @@ ducks, the back thumb button or Q snaps, and S brakes.
   - Sound: each look gets its own cue later (a whine for duck threats, a whizz for overhead
     shots). Add one `AudioStreamPlayer3D` slot per look with no stream, so the sounds can be
     dropped in later; don't make sounds.
-- **The cap is split (provisional, Wesley let Claude retune).** Replace the single cap of 14:
+- **The cap is split (provisional, Wasu let Claude retune).** Replace the single cap of 14:
   - car-lethal shots (dodge look) alive at once: **5**;
   - overhead shots (ignore look): **60**, a performance ceiling only;
   - duck threats (bolts, lasers, beams, blasts) alive at once: **1**.
@@ -95,7 +95,7 @@ then `powershell -File tools/run_tests.ps1`.
 
 ## Done when
 - [x] In a run, a magenta orb means dodge, cyan means duck, a pale streak can be ignored.
-      (Checked in rendered frames of a seeded run; Wesley's playtest still to come.)
+      (Checked in rendered frames of a seeded run; Wasu's playtest still to come.)
 - [x] Left click ducks, the back thumb button and Q snap, S brakes.
 - [x] There can be lots of overhead fire, but never more than 5 car-lethal shots or 1 duck
       threat at once, and a drone's warning is always followed by a shot.

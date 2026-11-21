@@ -17,7 +17,7 @@ class_name RouteDef extends Resource
 @export var rev_up_first := 8.0
 @export var rev_up_restart := 4.0
 @export var rev_up_start_speed := 0.4 # fraction of base speed the rig starts at
-# Chat lines that scroll during the rev-up (placeholders; Wesley writes the real ones).
+# Chat lines that scroll during the rev-up (placeholders; Wasu writes the real ones).
 @export var rev_up_lines: Array[String] = []
 # The visor overlay colour (ROUTE LOCKED, the lane draw-in, the shoulder X's). Phosphor green;
 # a setpiece can use an alert colour instead.

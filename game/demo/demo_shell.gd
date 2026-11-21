@@ -12,7 +12,7 @@ extends Node
 signal shown(screen: StringName)
 
 const ENTRIES: Dictionary = preload("res://demo/demo_entries.gd").ENTRIES
-## PLACEHOLDER: Wesley supplies the feedback form's URL. While empty, the result screen
+## PLACEHOLDER: Wasu supplies the feedback form's URL. While empty, the result screen
 ## shows the button disabled with "Feedback link coming soon".
 const FEEDBACK_URL := ""
 ## Written by tools/export_demo.ps1 just before an export ("2026-11-17 c9ed6d6"); git-ignored.

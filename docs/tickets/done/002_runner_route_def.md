@@ -1,6 +1,6 @@
 # Ticket 002 — runner zone files and seeded randomness
 
-**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (20 tests, 0 failed); awaiting Wesley playtest
+**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (20 tests, 0 failed); awaiting Wasu playtest
 
 ## Goal
 The runner reads its tuning and backdrop from one data file per zone, chosen by the calendar's
@@ -33,7 +33,7 @@ it does today**: the three zone files hold today's values. This is a refactor pl
 
 ## Decisions you need
 - `zone` picks the map file; `route` (easy/medium/hard) is difficulty and is **ignored in this
-  ticket** apart from being stored. Proposed in the spec, not yet confirmed by Wesley, which is
+  ticket** apart from being stored. Proposed in the spec, not yet confirmed by Wasu, which is
   why nothing may depend on it yet.
 - Unknown or missing zone → load `supply_road` and `push_warning` once.
 - The segment contract does not change: `begin(args)` before entering the tree,

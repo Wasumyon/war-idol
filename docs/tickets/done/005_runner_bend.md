@@ -1,13 +1,13 @@
 # Ticket 005 — the runner's bend (curved-world road)
 
-**For:** GPT (Astra)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (23 tests, 0 failed; filming edge check added); awaiting Wesley window check (F7 then F8)
+**For:** GPT (Astra)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (23 tests, 0 failed; filming edge check added); awaiting Wasu window check (F7 then F8)
 
 ## Goal
 The runner's road can swing left and right and rise and dip ahead of the player, by bending
 **the picture, not the road**: gameplay keeps straight lanes in straight coordinates, and only
 what is drawn is displaced by its distance ahead of the camera. Filming aims at what the player
 sees. It is **off on every stage** (`bend_scale = 0`); a debug key turns on a test bend so
-Wesley can judge it in a window. With it off, the runner plays and looks exactly as today.
+Wasu can judge it in a window. With it off, the runner plays and looks exactly as today.
 
 ## Read first
 - `AGENTS.md`, `CLAUDE.md`
@@ -97,7 +97,7 @@ Wesley can judge it in a window. With it off, the runner plays and looks exactly
 7. Run `powershell -File tools/run_tests.ps1`. Commit. Do not push.
 
 ## Done when
-- [ ] bend off: the runner looks and plays as before (Wesley checks); all old tests pass
+- [ ] bend off: the runner looks and plays as before (Wasu checks); all old tests pass
 - [ ] F8 shows the road swing, rise and dip; entities, ground and lane lines stay together
       (no hazard floating off its lane, no seam where the ground ends)
 - [ ] filming hits what is drawn, with the bend on
@@ -108,4 +108,4 @@ Wesley can judge it in a window. With it off, the runner plays and looks exactly
 ## Report back
 Questions at the top. What changed, in plain words. How the ground and lane lines are built now.
 Anything you had to change in an entity script, and why. The visibility numbers per stretch.
-What you could not check headless (say so; Wesley checks it with F7 then F8).
+What you could not check headless (say so; Wasu checks it with F7 then F8).

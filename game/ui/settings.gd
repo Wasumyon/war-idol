@@ -17,7 +17,7 @@ static var volume := {"master": 1.0, "music": 1.0, "sfx": 1.0}
 static var fullscreen := false
 ## Multiplies the VN typewriter: 1 is the written speed, 2 twice as fast.
 static var text_speed := 1.0
-## How many restore points are kept (ticket 008 step 7). Wesley: 3 by default, 1 to 6.
+## How many restore points are kept (ticket 008 step 7). Wasu: 3 by default, 1 to 6.
 static var restore_points := 3
 
 

@@ -73,7 +73,7 @@ way). The demo passes `intro` and `sequence`. The story may still change which i
 
 | # | step | who | done when |
 |---|---|---|---|
-| 0 | Commit tunnel's pending work (done 2026-11-16, `cbe5a99` in tunnel's own repo, not pushed); the three open points are answered (see section 1); close Godot. Before step 9: the nested repo is pushed and tagged `jam-build` (see "Two repos"), and Wesley gives a keep-list for the git-ignored files in `tunnel/` (`mainguy.glb`, `mainguy_diffuse.png`, `mainguy_MR.png`, `_tools/`, `build/`) | you | `git status` clean |
+| 0 | Commit tunnel's pending work (done 2026-11-16, `cbe5a99` in tunnel's own repo, not pushed); the three open points are answered (see section 1); close Godot. Before step 9: the nested repo is pushed and tagged `jam-build` (see "Two repos"), and Wasu gives a keep-list for the git-ignored files in `tunnel/` (`mainguy.glb`, `mainguy_diffuse.png`, `mainguy_MR.png`, `_tools/`, `build/`) | you | `git status` clean |
 | 1 | **Inventory.** Classify every tracked file in `tunnel/` (shipped / source art / tool / doc / test / drop) by checking what scenes and scripts reference. Append the table to this file | Sonnet | every file has a row; unreferenced art listed for your OK |
 | 2 | **Move.** `git mv` per the layout table, each shipped file with its `.import` and `.uid` so UIDs survive; source art drops its `.import`; tools archived as they are. Godot stays closed and is not run until step 3 | Sonnet | `tunnel/` holds only what is not ported; commit |
 | 3 | **Repoint paths.** Replace `res://scripts/`, `res://scenes/`, `res://art/`, `res://player.tscn`, `res://tests/` in `.gd` / `.tscn` / `.tres`; run `godot --headless --path game --import` | Sonnet | import reports no missing dependencies; commit |

@@ -1,6 +1,6 @@
 ---
 name: war-idol-image-gen
-description: Generate War Idol art (characters, sheets, vehicles, emblems, backgrounds) with the gpt-image tools, using the designated reference sheets in source_art/REFERENCES.md. Use whenever Wesley asks for any image, sheet, concept or study for this project.
+description: Generate War Idol art (characters, sheets, vehicles, emblems, backgrounds) with the gpt-image tools, using the designated reference sheets in source_art/REFERENCES.md. Use whenever Wasu asks for any image, sheet, concept or study for this project.
 ---
 
 # War Idol image generation
@@ -10,13 +10,13 @@ copy descriptions or paths in here.
 
 1. **Look up.** Read `source_art/REFERENCES.md`. Find every subject in the request (a
    character, the insignia, the Cheiro, Io…). If a subject has no entry, or the request
-   contradicts its entry, stop and ask Wesley. Don't guess a design.
+   contradicts its entry, stop and ask Wasu. Don't guess a design.
 2. **Write the prompt** for GPT Image, complete and in this order:
    - the aspect ratio in words, from the Sizes line;
    - the house style line (for sheets);
    - for each reference image, one sentence on what to take from it ("use the attached sheet
      for Tank's design: face, hair, outfit, palette");
-   - each subject's Prompt line, then what Wesley asked for (pose, scene, mood);
+   - each subject's Prompt line, then what Wasu asked for (pose, scene, mood);
    - any text that must appear, in quotes, spelled exactly;
    - `Avoid:` followed by the subjects' Never lines.
    No file paths in the prompt.
@@ -28,8 +28,8 @@ copy descriptions or paths in here.
    - `prompt_mode: "exact"` (never "enhance": a rewrite can drop canon details);
    - `output_path`: an absolute path to the subject's **Save to** folder plus a short
      kebab-case file name, e.g. `E:/Work/AI/war-idols/source_art/characters/tank-garage-welding.png`;
-   - `count` 1 unless Wesley asks for options; `background: true` for more than one image.
-4. **Show Wesley** the result, the saved path, and anything the tool reports changing in
+   - `count` 1 unless Wasu asks for options; `background: true` for more than one image.
+4. **Show Wasu** the result, the saved path, and anything the tool reports changing in
    the prompt. Check it against the Never lines and say plainly where it drifted.
-5. **Only on Wesley's say-so**, add or swap the file in the subject's REFERENCES.md entry.
+5. **Only on Wasu's say-so**, add or swap the file in the subject's REFERENCES.md entry.
    A generated image is a candidate until then. Commit the image (and any index change).

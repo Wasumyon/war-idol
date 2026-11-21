@@ -1,6 +1,6 @@
 # Ticket 008 — title screen, in-game menu, settings, history, skip, restore points
 
-**For:** Claude Code   **Written by:** Claude, 2026-11-20   **Status:** built 2026-11-20, waiting on Wesley's playtest
+**For:** Claude Code   **Written by:** Claude, 2026-11-20   **Status:** built 2026-11-20, waiting on Wasu's playtest
 
 (Handed over as "ticket 003"; saved as 008 because `003_runner_spawn_sim.md` already has that number.)
 
@@ -34,11 +34,11 @@ and three rotating autosave "restore points" so players can backtrack.
 - Never call `change_scene_to_file`. The title screen is shown by Main, like the hub.
 
 ## Decisions you need
-- **Saving stays segment-based (Wesley, 2026-11-20).** No Ren'Py-style save-on-any-line and no
+- **Saving stays segment-based (Wasu, 2026-11-20).** No Ren'Py-style save-on-any-line and no
   manual save slots for now. The one live campaign save works as it does today (written when a
   segment starts and when it ends).
 - **Plus three rotating autosaves ("restore points") at major moments,** so players who regret a
-  choice can backtrack. The details come from Wesley's answers below.
+  choice can backtrack. The details come from Wasu's answers below.
 - **Layout reference:** Ren'Py's default menus. The title has a column of buttons on the left
   and art on the right (a placeholder for now). The in-game menu has a left column of items
   with the content on the right and Return at the bottom.
@@ -62,10 +62,10 @@ and three rotating autosave "restore points" so players can backtrack.
    all saves, keyed by the scene file plus the line's text so edits don't break it. A Skip toggle
    (and holding Ctrl) fast-forwards through read lines only, and stops at choices and at the
    first unread line. Minigames are never skipped.
-7. **Restore points.** Ask Wesley the questions below first, then build to his answers. Then
+7. **Restore points.** Ask Wasu the questions below first, then build to his answers. Then
    enable Load on the title screen.
 
-## Questions for Wesley (ask before step 7, one at a time, in plain words)
+## Questions for Wasu (ask before step 7, one at a time, in plain words)
 Start by explaining the key point: saves can only be made *between* segments, so a restore point
 "before a big choice" means before the scene that contains it. Restoring replays that scene from
 its first line, with Skip making the read part quick.
@@ -77,32 +77,32 @@ its first line, with Skip making the read part quick.
    real-world date?
 4. Restoring throws away everything after that point. Should it say so and ask to confirm?
 
-### Wesley's answers
+### Wasu's answers
 (recorded before step 7 is built)
 1. All four (2026-11-20): every 5-day checkpoint, before big-choice scenes, before each debt
    wall, and before the finale. The calendar has no marks yet for big choices, debt walls or the
    finale: step 7 adds an optional per-segment mark in `calendar_data.gd` and the code that makes a
    restore point when it sees one; only the 5-day checkpoint fires until scenes are marked.
-2. Three by default. Settings gets a choice of 1 to 6 (Wesley: down to 1 for less clutter). Lowering it
+2. Three by default. Settings gets a choice of 1 to 6 (Wasu: down to 1 for less clutter). Lowering it
    keeps the newest.
 3. Each entry shows: location, day, time slot, days to the next debt wall and the debt left, plus
    the real-world save date and time small in the corner. Fields with no data yet (no location or
    debt walls in the calendar so far) are left off, not shown as blanks. Location for now is the
    next segment's place or title from the calendar. The ticking debt (usury) idea goes to
    `docs/story_inbox.md`, not this ticket: the Load screen shows the debt as it stood at that save.
-   Wesley (2026-11-20): "build what needs to be built", so step 7 also adds the data the entries
+   Wasu (2026-11-20): "build what needs to be built", so step 7 also adds the data the entries
    need where it is missing (a place per segment, debt-wall days, the big-choice/wall/finale
    marks), as optional fields in `calendar_data.gd`, with no story placement invented: entries
    leave a field off until the calendar fills it in. A loading animation is welcome later (art to
    come); restoring is quick, so it is not part of this step.
-4. Yes: "Go back to Day N? Your current progress will be lost." with Load / Cancel. Loading keeps the other restore points (they are autosaves; Wesley, 2026-11-21: "I dont think they should be deleted").
+4. Yes: "Go back to Day N? Your current progress will be lost." with Load / Cancel. Loading keeps the other restore points (they are autosaves; Wasu, 2026-11-21: "I dont think they should be deleted").
 
 ## Done when
 - [ ] Launch shows the title; Continue resumes; New Game starts fresh.
 - [ ] Esc in the hub, a scene or a minigame opens the in-game menu and pauses the game.
 - [ ] The volume sliders work separately for music and effects, and settings survive a relaunch.
 - [ ] History shows earlier lines; Skip passes read lines and stops at new ones and at choices.
-- [ ] Restore points are made as Wesley decided, and Load restores one.
+- [ ] Restore points are made as Wasu decided, and Load restores one.
 - [x] `powershell -File tools/run_tests.ps1` says 0 failed
 - [x] committed; STATUS.md updated
 

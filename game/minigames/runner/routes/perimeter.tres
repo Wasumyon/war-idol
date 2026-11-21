@@ -12,7 +12,7 @@ point_count = 12
 [resource]
 script = ExtResource("1_def")
 zone_id = "perimeter"
-; placeholder chat lines: Wesley writes the real ones
+; placeholder chat lines: Wasu writes the real ones
 rev_up_lines = Array[String](["mothrunner: perimeter. patrols everywhere tonight", "kessel_k: chip the snap is the thumb button or Q, not click", "dronefan88: left click held = duck, dont stand in the beam", "pipe_dream: stay off the edge lanes, they bump", "ioglow: we are so live right now"])
 display_name = "Perimeter"
 sky_texture = ExtResource("2_sky")

@@ -1,6 +1,6 @@
 # Ticket 004 — runner stage tier, pacing curve and F7 launcher
 
-**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (22 tests, 0 failed); awaiting Wesley playtest (F7)
+**For:** GPT (Sol)   **Written by:** Claude, 2026-11-19   **Status:** reviewed by Claude 2026-11-19 (22 tests, 0 failed); awaiting Wasu playtest (F7)
 
 ## Goal
 Each runner stage file gets its tier (easy / medium / hard), its follower and pay bonus, and
@@ -104,5 +104,5 @@ debug entry starts any stage with a chosen seed and start time. **This ticket ch
 ## Report back
 Questions at the top. What changed, in plain words. The curve points you chose per stage. The
 sim's printed numbers in full, per stage. The grounded-rig result, including the jump timing that
-hits. Every check you could not make pass (say so; do not weaken it silently). How Wesley tries
+hits. Every check you could not make pass (say so; do not weaken it silently). How Wasu tries
 it: the F7 steps.

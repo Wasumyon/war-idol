@@ -36,7 +36,7 @@ worm inside is dormant, and tubeworm clusters drip from their plumes while grown
 - Never call `change_scene_to_file`.
 
 ## Decisions you need
-- **Guards walk behind the cover (Wesley, 2026-11-21).** Draw order, back to front:
+- **Guards walk behind the cover (Wasu, 2026-11-21).** Draw order, back to front:
   backdrop → guard (body and both beam glows) → pillars and crates → player, hidden or not.
   - The guard's "?"/"!" label stays above the pillars, so a catch is always readable.
   - The guard's lamps (`LanternLight`, `BeamLight`) must not light the front of a pillar. Chamber
@@ -57,7 +57,7 @@ worm inside is dormant, and tubeworm clusters drip from their plumes while grown
     player, and pillars are not sight blockers. Don't add one.
   - Don't resize the pillars: chamber 3's `shadow_spans` match them. How long he is out of view
     gets tuned at the play check.
-- **Vent worms drip blood (Wesley, 2026-11-21).**
+- **Vent worms drip blood (Wasu, 2026-11-21).**
   - Colour: dark arterial red near `Color(0.45, 0.02, 0.04)`, with a small bright wet highlight
     on each drop. The highlight (and only it) ignores the room's darkness (`LIGHT_MODE_UNSHADED`
     or equivalent), or the drops vanish on dark rock. The drops must not cast light or count as

@@ -31,7 +31,7 @@ instead of the floor dropping away. Players learn the acid is walkable before th
 - Never call `change_scene_to_file`.
 
 ## Decisions you need
-- **The pools look like acid on purpose (Wesley, 2026-11-21).** Every pool is ankle deep; the acid
+- **The pools look like acid on purpose (Wasu, 2026-11-21).** Every pool is ankle deep; the acid
   never hurts, only the worms do, if you linger. Keep the acid look (green, glow, bubbles): don't
   make any of it read as water.
 - **Today's geometry** (chamber 1): the player starts at x 0. The floor is flat to x 335, drops to

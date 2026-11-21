@@ -178,7 +178,7 @@ func _check_triggers() -> void:
 	GameState.jump_to_day(6)
 	for seg in CALENDAR.DATA.SEGMENTS.values():
 		if seg.has("restore"):
-			_check(false, "no real segment is marked yet (story placement is Wesley's)")
+			_check(false, "no real segment is marked yet (story placement is Wasu's)")
 
 
 func _check_load_from_title() -> void:

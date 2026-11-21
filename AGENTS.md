@@ -6,21 +6,21 @@ project (engine, folders, code rules). `STATUS.md` says what is being worked on 
 ## Who does what
 | who | role |
 |---|---|
-| **Wesley** | Director. Writes the story, decides canon, playtests. Nothing is "done" until he has played or read it. He knows little code: explain in plain words, say what changed and how to check it. |
+| **Wasu** | Director. Writes the story, decides canon, playtests. Nothing is "done" until he has played or read it. He knows little code: explain in plain words, say what changed and how to check it. |
 | **Claude** | Lead. Story discussion, canon and outline work, design, specs, architecture, review. Writes tickets for the builders, checks their work, keeps `STATUS.md` and the decisions log. |
-| **GPT, DeepSeek** | Builders. Do one ticket at a time: building from a spec, file moves, path fixes, converting script text, tool scripts, mechanical punchlist items. Wesley starts them (Codex or opencode) with "do ticket NNN". |
-| **GPT, Grok (images)** | Image generation from a written brief. Output goes to `source_art/` first; Wesley picks what goes into `game/`. |
+| **GPT, DeepSeek** | Builders. Do one ticket at a time: building from a spec, file moves, path fixes, converting script text, tool scripts, mechanical punchlist items. Wasu starts them (Codex or opencode) with "do ticket NNN". |
+| **GPT, Grok (images)** | Image generation from a written brief. Output goes to `source_art/` first; Wasu picks what goes into `game/`. |
 
 **All work is built directly in `game/`.** There is no separate area for AI-written code and no
-rewrite step before it counts. What makes work count is the tests passing and Wesley playtesting it.
+rewrite step before it counts. What makes work count is the tests passing and Wasu playtesting it.
 
 **When Claude is out of tokens,** GPT may carry on with build work: take the next open ticket, or
 the next item under "Next" in `STATUS.md`. Story, canon and design decisions wait for Claude and
-Wesley; note them in `STATUS.md` under "Waiting on Wesley" or in `docs/story_inbox.md`.
+Wasu; note them in `STATUS.md` under "Waiting on Wasu" or in `docs/story_inbox.md`.
 
 ## Delegating build work (Claude Code)
 Claude Opus, the main Claude Code session, is the **main designer**: it designs, writes the
-ticket and reviews. Implementation goes to cheaper models, run where Wesley can see them:
+ticket and reviews. Implementation goes to cheaper models, run where Wasu can see them:
 - **Linked sessions.** Start each build task as a linked session (`start_session` with `model`
   set) so it appears as a row under the main session in the desktop app's sidebar. Never as a
   hidden background subagent. Break a big task or design into stages, one linked session per
@@ -30,7 +30,7 @@ ticket and reviews. Implementation goes to cheaper models, run where Wesley can 
   - Sonnet: most build steps.
   - Opus, Fable or a higher model: the hard stages (subtle logic, changes that cross several
     systems, save formats, anything where a wrong guess is costly to undo).
-- **Codex (GPT)** for tickets Wesley wants spread off Claude's tokens: Sol for mechanical work,
+- **Codex (GPT)** for tickets Wasu wants spread off Claude's tokens: Sol for mechanical work,
   Astra for subtle work.
 - The brief carries the ticket number, the files it may touch, what done looks like, and "commit
   nothing outside these files". Two builders never edit the same files at once.
@@ -46,7 +46,7 @@ ticket and reviews. Implementation goes to cheaper models, run where Wesley can 
 5. The written scenes.
 
 **The writing is provisional until whole chunks are written out.** Do not "fix" canon to match a
-draft, or a draft to match canon, without asking Wesley.
+draft, or a draft to match canon, without asking Wasu.
 
 ## Every session
 1. Read this file, `CLAUDE.md` and `STATUS.md`. Claude also reads the decisions log.
@@ -57,7 +57,7 @@ draft, or a draft to match canon, without asking Wesley.
 5. Hand off (see below).
 
 ## Stop and ask
-Stop and ask Wesley; do not guess and carry on. This applies when:
+Stop and ask Wasu; do not guess and carry on. This applies when:
 - a story or character question comes up that the docs do not answer;
 - the task would change the bible, canon or the outline;
 - the ticket and the code disagree, or the ticket is unclear;
@@ -66,13 +66,13 @@ Stop and ask Wesley; do not guess and carry on. This applies when:
 A builder who cannot ask directly writes the question at the top of its report and stops there.
 
 ## Story ideas that turn up mid-build
-Wesley gets story ideas while working on the minigames. When he mentions one, add it to
+Wasu gets story ideas while working on the minigames. When he mentions one, add it to
 `docs/story_inbox.md` in his own words with the date, then go back to the task. Do not act on it
 and do not edit canon. Claude sorts the inbox into the decisions log in a story chat.
 
 ## How a feature moves
 idea → decision (log) → written into its home doc → spec in `docs/` → ticket → built in `game/`
-→ tests say 0 failed → Wesley playtests → done.
+→ tests say 0 failed → Wasu playtests → done.
 
 The runner and stealth are playtested through game jams. Jam feedback goes into
 `docs/punchlist.md`, not straight into code.
@@ -101,13 +101,13 @@ Builders:
 - Commit without asking: one step, one commit, with a message that says what changed.
 - Commit before any risky step (moves, renames, bulk edits).
 - Push when a whole chunk is finished and the tests pass. Remote: `https://github.com/Wasumyon/war-idol`.
-- Canon, bible and outline edits are committed only after Wesley has said yes to them.
+- Canon, bible and outline edits are committed only after Wasu has said yes to them.
 
 ## Hand-off (end of every session)
 - Commit.
-- Update `STATUS.md`: what is done, what is next, what is blocked or waiting on Wesley.
+- Update `STATUS.md`: what is done, what is next, what is blocked or waiting on Wasu.
 - Claude: log any decision made in the chat; mark the ticket done after checking the work.
-- Tell Wesley in plain words: what changed, how to see it in the game, what he needs to decide.
+- Tell Wasu in plain words: what changed, how to see it in the game, what he needs to decide.
 
 ## Art work
 

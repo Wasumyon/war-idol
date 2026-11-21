@@ -16,7 +16,7 @@ calendar day, a route's place in the story or a payout final: those stay provisi
   `drone.gd`, `fighter.gd`, `hazard_emitter.gd` and `run.gd` (donations). Runs cannot be replayed.
 - The road is flat and straight.
 
-## 2. Zone and route (decided by Wesley, 2026-11-19)
+## 2. Zone and route (decided by Wasu, 2026-11-19)
 - A route is a choice on the map the player picks from, and leads into the stage they play.
   **One data file per stage** (`zone`) holds all of its tuning: look, roster, pacing, road shape,
   run length, and its tier.
@@ -78,7 +78,7 @@ bend curves sampled at the distance travelled, pushed each frame as global shade
 - `bend_scale = 0` turns it off (and is the default until a zone sets it).
 
 ## 6a. What the design asks of a route
-From `game_design.md`, "What a good run feels like" and "Building the routes" (Wesley,
+From `game_design.md`, "What a good run feels like" and "Building the routes" (Wasu,
 2026-11-19). These are the rules the tickets build and test against.
 - **Rhythm with lulls.** The intensity curve is not a ramp: it has calm stretches where the
   road asks little, so the player can follow a distant fight. Ticket 004's default curve
@@ -115,7 +115,7 @@ like the tunnel tests.
 5. **Bend** (ticket 005): offset is 0 at the camera; `RunnerBend.visual` matches the shader
    formula; a target far ahead on a bent stretch can still be filmed.
 6. **By eye**: F3 panel entry (F7 is free) to start a run with a chosen zone, route and seed,
-   jump to time t, toggle the bend, show the current intensity. Wesley checks the bend in a window.
+   jump to time t, toggle the bend, show the current intensity. Wasu checks the bend in a window.
 7. **Later, optional**: a bot that dodges naively, 20 seeds per route at high `time_scale`, logs
    survival time and followers: a balance canary, not pass/fail. A per-run log to `user://`
    (hits, grazes, followers over time) for jam playtests.
@@ -126,7 +126,7 @@ like the tunnel tests.
 | 002 | `RouteDef` + three zone files holding today's values; segment loads by zone; seeded RNG; tests 1–3 | none |
 | 003 | spawn simulation test (test 4, without the intensity and difficulty checks) | none |
 | 004 | tier, pay bonus and intensity curve per stage; test 4 in full; F3 entry | yes |
-| 005 | the bend (§6), test 5 | yes, Wesley checks in a window |
+| 005 | the bend (§6), test 5 | yes, Wasu checks in a window |
 
-After 005: give each zone its own look and roster (art and tuning, with Wesley), then the
+After 005: give each zone its own look and roster (art and tuning, with Wasu), then the
 timeline format for hand-made routes.

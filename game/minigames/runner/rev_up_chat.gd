@@ -2,7 +2,7 @@ class_name RevUpChat extends Control
 ## Chat lines that scroll during the rev-up, in the top-left corner over the sky, clear of the
 ## lanes and the aim spots. They double as the briefing for the route and the controls.
 ## Amounts never show in the run (they are only on the phone). The lines are placeholders
-## from RouteDef.rev_up_lines; Wesley writes the real ones.
+## from RouteDef.rev_up_lines; Wasu writes the real ones.
 
 const SIZE := Vector2(320.0, 136.0)
 const POS := Vector2(16.0, 100.0)

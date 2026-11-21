@@ -17,7 +17,7 @@ extends RefCounted
 ##   restore   optional: "big_choice" | "debt_wall" | "finale". A restore point is made
 ##             when the segment starts, so loading it replays the segment from its start.
 ##             (A restore point is also made at the start of every CHECKPOINT_EVERY-th day.)
-##             Ticket 008 step 7. No real segment is marked yet: story placement is Wesley's.
+##             Ticket 008 step 7. No real segment is marked yet: story placement is Wasu's.
 ##
 ## DAYS  day -> {skip_hub, slots: {"day": [ids], "evening": [ids]}}.
 ##   A slot with a list is scripted and plays the list in order.

@@ -199,7 +199,7 @@ THE DAY
     [OPEN] Whether rest also nudges a dial or plays a character scene.
 
     The scene that explains Hype (the MC wins the argument for rest with Chip's own
-    analytics) is in Wesley's words in docs/story_inbox.md, 2026-11-17.
+    analytics) is in Wasu's words in docs/story_inbox.md, 2026-11-17.
 
     REST, REPAIR, RECON
       Until the scene above plays, the hub shows a single option: Rest. After it, the same
@@ -323,7 +323,7 @@ THE RUNNER
     The VN half has no walls. The runner should make the player feel the thrill of danger
     (Chip, the adrenaline junkie) and the competence of keeping someone alive (the MC).
     Danger is sold through presentation and close calls, not a high failure rate. (Tunnel
-    playtesters found the minigames harder than Wesley does.)
+    playtesters found the minigames harder than Wasu does.)
 
     -  Grazes stay: the more dangerous the situation, the more dangerous the footage, the
        higher the points. Close grazing is the skill layer, Touhou-style.
@@ -335,7 +335,7 @@ THE RUNNER
   FAILURE: NO RESTARTS, THE MC PULLS CHIP OUT
     Grazes pay and hits cost health. When the player would die, the run does not restart;
     it shortens. The MC calls it, and a last few seconds remain to grab points before they
-    shuttle back home. Wesley's example:
+    shuttle back home. Wasu's example:
       MC   :  "Alright! That's as much as she can take."
       Chip :  "No! Just a little more!"
       MC   :  "You ain't gonna take me along with your death wish, we're turning around!"

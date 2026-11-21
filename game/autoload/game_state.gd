@@ -97,7 +97,7 @@ func _ready() -> void:
 	_fresh = _snapshot()
 	get_tree().node_added.connect(_route_sound)
 	SETTINGS.load_and_apply()
-	# A headless test run must not mark Wesley's own lines read: tests get a scratch file.
+	# A headless test run must not mark Wasu's own lines read: tests get a scratch file.
 	if Array(OS.get_cmdline_args()).any(func(a: String) -> bool: return a.begins_with("res://tests/")):
 		_read_path = OS.get_temp_dir().path_join("war-idol-read-lines-test-%d.save" % OS.get_process_id())
 		_restore_base = OS.get_temp_dir().path_join("war-idol-restore-test-%d" % OS.get_process_id())

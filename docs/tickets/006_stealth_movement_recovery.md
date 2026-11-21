@@ -27,7 +27,7 @@ Ticket 007 (chase types) builds on this one. Don't start it here.
   and anything not listed above.
 
 ## Decisions you need
-All decided by Wesley on 2026-11-20. Numbers are starting values. Make each one an
+All decided by Wasu on 2026-11-20. Numbers are starting values. Make each one an
 `@export` so it can be tuned.
 
 1. **Sprint and stamina.** Hold Shift to sprint: faster than walking, and it drains a stamina
@@ -91,7 +91,7 @@ Commit after each step.
    stationary guard at his sleeping spot.
 
 ## Done when
-- [ ] Wesley can open `game/minigames/stealth/stealth.tscn` in Godot, press F6 (Run Current
+- [ ] Wasu can open `game/minigames/stealth/stealth.tscn` in Godot, press F6 (Run Current
       Scene, Godot's own key, not the game's debug F6), sprint with Shift and see the stamina
       bar, walk past a guard without being heard, crouch by walking into a crate row, see
       **?** and **!** over guards, lose a heart when caught and keep running, and see crisis
