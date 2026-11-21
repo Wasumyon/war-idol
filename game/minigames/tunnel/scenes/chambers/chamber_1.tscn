@@ -174,16 +174,16 @@ texture_scale = 1.55
 collision_mask = 0
 
 [node name="FloorCollider" type="CollisionPolygon2D" parent="EnvironmentWalls"]
-polygon = PackedVector2Array(-700, 0, 335, 0, 375, 31, 625, 31, 665, 0, 1876, 0, 1951, 60, 2505, 60, 2580, 0, 3700, 0, 3700, 420, -700, 420)
+polygon = PackedVector2Array(-700, 0, 200, 0, 375, 31, 625, 31, 665, 0, 1876, 0, 1951, 60, 2505, 60, 2580, 0, 3700, 0, 3700, 420, -700, 420)
 
 [node name="FloorBand" type="Polygon2D" parent="EnvironmentWalls"]
 z_index = 2
 color = Color(0.065, 0.06, 0.065, 1)
-polygon = PackedVector2Array(-700, 0, 335, 0, 375, 31, 625, 31, 665, 0, 1876, 0, 1951, 60, 2505, 60, 2580, 0, 3700, 0, 3700, 420, -700, 420)
+polygon = PackedVector2Array(-700, 0, 200, 0, 375, 31, 625, 31, 665, 0, 1876, 0, 1951, 60, 2505, 60, 2580, 0, 3700, 0, 3700, 420, -700, 420)
 
 [node name="FloorLip" type="Line2D" parent="EnvironmentWalls"]
 z_index = 2
-points = PackedVector2Array(-700, 0, 335, 0, 375, 31, 625, 31, 665, 0, 1876, 0, 1951, 60, 2505, 60, 2580, 0, 3700, 0)
+points = PackedVector2Array(-700, 0, 200, 0, 375, 31, 625, 31, 665, 0, 1876, 0, 1951, 60, 2505, 60, 2580, 0, 3700, 0)
 width = 4.0
 default_color = Color(0.4, 0.39, 0.37, 1)
 
