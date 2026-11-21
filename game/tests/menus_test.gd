@@ -26,6 +26,7 @@ func _run() -> void:
 	await _check_title()
 	await _check_menu()
 	await _check_history()
+	await _check_skip()
 	await _finish()
 
 
@@ -245,6 +246,50 @@ func _check_history() -> void:
 	vn._quick.get_node("History").pressed.emit()
 	_check(pause.visible and pause.frame.page.name == &"History", "the quick menu's History opens it")
 	pause.close()
+
+
+func _play(file: String) -> Node:
+	var vn: Node = VN_SCENE.instantiate()
+	vn.begin({"file": file})
+	add_child(vn)
+	return vn
+
+
+## Runs the VN's frames until skipping settles.
+func _run_skip(vn: Node) -> void:
+	for i in 200:
+		vn._process(0.016)
+		if not vn.skip_on:
+			return
+
+
+func _check_skip() -> void:
+	const FILE := "res://tests/skip_scene.txt"
+	var vn := _play(FILE)
+	vn.set_skip(true)
+	_run_skip(vn)
+	_check(not vn.skip_on and vn.narration_label.text.contains("First line"), "Skip stops at once on an unread line")
+	for i in 20:
+		if vn.choices.get_child_count() > 0:
+			break
+		vn._advance()
+	vn.choices.get_child(0).pressed.emit()
+	_check(vn.text_label.text == "After left.", "first time through: chose Left")
+	vn.free()
+	GameState.flush_read_lines()
+	GameState._read = {}
+	GameState._load_read_lines()
+
+	vn = _play(FILE)
+	vn.set_skip(true)
+	_run_skip(vn)
+	_check(not vn.skip_on and vn.choices.get_child_count() == 2 and vn.text_label.text == "Pick one.",
+		"Skip passes read lines (kept in the file) and stops at the choice")
+	vn.choices.get_child(1).pressed.emit()
+	vn.set_skip(true)
+	_run_skip(vn)
+	_check(not vn.skip_on and vn.text_label.text == "After right.", "Skip stops at the first unread line")
+	vn.free()
 
 
 func _check(condition: bool, message: String) -> bool:

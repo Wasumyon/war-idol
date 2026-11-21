@@ -155,6 +155,10 @@ var _continue_after_phone := false
 var _ended := false
 var _link_hover := 0               # labels with the mouse over a dossier link
 var _quick: HBoxContainer          # the quick menu: History, Skip, Menu
+var _path := ""                    # the scene file playing (read-line keys)
+## The Skip toggle. Holding Ctrl skips too. Either way only read lines are skipped.
+var skip_on := false
+var _handed_off := false           # "@ call first_shot" sent: nothing more to skip here
 
 @onready var box: ColorRect = $Box
 @onready var portrait: TextureRect = $Portrait
@@ -228,6 +232,58 @@ func _build_quick_menu() -> void:
 		_quick.add_child(b)
 	_quick.get_node("History").pressed.connect(func() -> void: history_requested.emit())
 	_quick.get_node("Menu").pressed.connect(func() -> void: menu_requested.emit())
+	var skip: Button = _quick.get_node("Skip")
+	skip.toggle_mode = true
+	skip.toggled.connect(func(on: bool) -> void: skip_on = on)
+
+
+func set_skip(on: bool) -> void:
+	skip_on = on
+	if is_instance_valid(_quick):
+		(_quick.get_node("Skip") as Button).set_pressed_no_signal(on)
+
+
+# ---------------------------------------------------------------------------
+# Read lines and Skip
+# ---------------------------------------------------------------------------
+func _read_key(node: Dictionary) -> String:
+	return "%s
+%s
+%s" % [_path, str(node.get("speaker", "")), str(node.get("text", ""))]
+
+
+## A line counts as read once the player moves past it.
+func _mark_read() -> void:
+	if _nodes.get("nodes", {}).has(_node_id):
+		GameState.mark_read(_read_key(_nodes["nodes"][_node_id]))
+
+
+func _fully_shown() -> bool:
+	if narration_label.visible:
+		return not _narr_typing and _narr_shown >= _narr_units.size()
+	return not _revealing and _dlg_seg + 1 >= _dlg_stops.size()
+
+
+## One step of skipping per frame: through read lines only. The toggle turns itself off
+## at a choice, at the first unread line, and at anything that waits on the player.
+func _skip_step() -> void:
+	if not (skip_on or Input.is_key_pressed(KEY_CTRL)) or _ended or _handed_off:
+		return
+	if name_panel.visible or _phone.visible:
+		set_skip(false)
+		return
+	if not _nodes.get("nodes", {}).has(_node_id):
+		return
+	var node: Dictionary = _nodes["nodes"][_node_id]
+	var waits: bool = not node.get("choices", []).is_empty() and _fully_shown()
+	if waits or not GameState.is_read(_read_key(node)):
+		set_skip(false)
+		return
+	_advance()
+
+
+func _exit_tree() -> void:
+	GameState.flush_read_lines()
 
 
 ## Segment contract: called by Main before the node enters the tree.
@@ -244,6 +300,7 @@ func _open_chapter() -> void:
 		portrait.hide()
 		_end_story()
 		return
+	_path = path
 	_load(path)
 	var start := str(_nodes.get("start", ""))
 	if path == GameState.chapters[GameState.AFTERMATH_CHAPTER]:
@@ -1057,6 +1114,7 @@ func _clear_choices() -> void:
 
 func _process(delta: float) -> void:
 	_tick_auto(delta)
+	_skip_step()
 	if _narr_typing and narration_label.visible:
 		_narr_pos += _narr_speed * SETTINGS.text_speed * delta
 		if _narr_pos >= float(_narr_target):
@@ -1092,6 +1150,7 @@ func _present_choices() -> void:
 
 
 func _choose(option: Dictionary) -> void:
+	_mark_read()
 	HISTORY.record("", str(option.get("text", "")), true)
 	_apply_effects(option.get("effects", {}))
 	_goto(str(option.get("goto", "")))
@@ -1197,7 +1256,9 @@ func _advance() -> void:
 			"first_shot":
 				if GameState.start_first_shot() != OK:
 					hint.text = "Progress could not be saved. Click to retry."
-				else:
+				elif not _handed_off:
+					_mark_read()
+					_handed_off = true
 					call_requested.emit("first_shot")
 				return
 			"phone":
@@ -1206,6 +1267,7 @@ func _advance() -> void:
 					_continue_after_phone = true
 					_open_phone()
 					return
+	_mark_read()
 	var nxt := str(node.get("next", ""))
 	if nxt == "":
 		_finish()

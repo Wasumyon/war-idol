@@ -1,0 +1,15 @@
+# Test script for menus_test (Skip). Not story text.
+First line.
+Second line.
+Chip: Third line.
+Chip: Pick one.
+? Left
+-> left
+? Right
+-> right
+== left
+Chip: After left.
+->
+== right
+Chip: After right.
+->

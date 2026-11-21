@@ -14,6 +14,11 @@ const OPENER_SEGMENT := "d01_opener"
 const SETTINGS := preload("res://ui/settings.gd")
 
 var _save_path := "user://campaign.save"
+## Every VN line ever shown, shared by all saves (ticket 008 step 6). Keys are md5 hashes of
+## "scene file + speaker + text", so editing a line makes only that line unread again.
+var _read_path := "user://read_lines.save"
+var _read := {}
+var _read_dirty := false
 var has_checkpoint := false
 var load_error := OK
 var debug_first_shot := false
@@ -85,6 +90,11 @@ func _ready() -> void:
 	_fresh = _snapshot()
 	get_tree().node_added.connect(_route_sound)
 	SETTINGS.load_and_apply()
+	# A headless test run must not mark Wesley's own lines read: tests get a scratch file.
+	if Array(OS.get_cmdline_args()).any(func(a: String) -> bool: return a.begins_with("res://tests/")):
+		_read_path = OS.get_temp_dir().path_join("war-idol-read-lines-test-%d.save" % OS.get_process_id())
+	else:
+		_load_read_lines()
 	var args := OS.get_cmdline_user_args()
 	var fresh_debug := OS.is_debug_build() and "--debug-first-shot-fresh" in args
 	debug_first_shot = fresh_debug or (OS.is_debug_build() and "--debug-first-shot" in args)
@@ -103,6 +113,50 @@ func _route_sound(node: Node) -> void:
 	if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
 		if node.bus == &"Master":
 			node.bus = &"SFX"
+
+
+func mark_read(key: String) -> void:
+	var h := key.md5_text()
+	if not _read.has(h):
+		_read[h] = true
+		_read_dirty = true
+
+
+func is_read(key: String) -> bool:
+	return _read.has(key.md5_text())
+
+
+## Written when a VN leaves the screen and at quit, not on every click.
+func flush_read_lines() -> Error:
+	if not _read_dirty:
+		return OK
+	var temporary := _read_path + ".tmp"
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_var(_read)
+	file.close()
+	var error := DirAccess.rename_absolute(temporary, _read_path)
+	if error == OK:
+		_read_dirty = false
+	return error
+
+
+func _load_read_lines() -> void:
+	if not FileAccess.file_exists(_read_path):
+		return
+	var file := FileAccess.open(_read_path, FileAccess.READ)
+	if file == null:
+		return
+	var data: Variant = file.get_var()
+	if data is Dictionary:
+		_read = data
+
+
+func _exit_tree() -> void:
+	flush_read_lines()
+	if _read_path.contains("read-lines-test-"):
+		DirAccess.remove_absolute(_read_path)
 
 
 func advance_chapter() -> Error:
