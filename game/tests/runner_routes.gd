@@ -226,7 +226,7 @@ func _check_bonuses() -> void:
 		_check(is_equal_approx(run.followers, expected_followers) and is_equal_approx(run.money, expected_money),
 			zone + " filming and donations accrue with the stage bonuses")
 		var click := InputEventMouseButton.new()
-		click.button_index = MOUSE_BUTTON_LEFT
+		click.button_index = MOUSE_BUTTON_XBUTTON1
 		click.pressed = true
 		Input.parse_input_event(click)
 		Input.flush_buffered_events()

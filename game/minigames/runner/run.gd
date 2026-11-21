@@ -5,9 +5,11 @@ extends Node3D
 ##
 ## CONTROLS
 ##   A / D            strafe            W       boost
-##   CTRL / DOWN      slow
+##   S / DOWN         brake (the vehicle only)
 ##   SPACE            jump (cooldown)
-##   S, thumb buttons duck / cover (avoids filmer attacks; suspends filming)
+##   LEFT MOUSE held, duck / cover (avoids filmer attacks; suspends filming)
+##   or front thumb
+##   BACK THUMB, or Q snap (on the press; cooldown)
 ##   SHIFT            dash
 ##   RIGHT MOUSE      zoom (slower, tighter viewfinder)
 ##   mouse            aim the viewfinder
@@ -60,7 +62,7 @@ var _vig := VIG_BASE
 var _reticle_pos := Vector2.ZERO
 var _zoom := false
 var _snap_cd := 0.0
-var _lmb_prev := false
+var _snap_prev := false
 
 @onready var player = $Player
 @onready var cam: Camera3D = $Player/Camera3D
@@ -189,16 +191,17 @@ func _physics_process(delta: float) -> void:
 	_vig = lerp(_vig, vig_target, clamp(VIG_RATE * delta, 0.0, 1.0))
 	vignette.material.set_shader_parameter("intensity", _vig)
 
-	# --- camera snap (left mouse): big follower burst on a good target ---
+	# --- camera snap (back thumb button, or Q): big follower burst on a good target ---
 	if _snap_cd > 0.0:
 		_snap_cd = max(0.0, _snap_cd - delta)
-	var lmb := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	var snap_down := Input.is_mouse_button_pressed(MOUSE_BUTTON_XBUTTON1) \
+		or Input.is_physical_key_pressed(KEY_Q)
 	var good_snap: bool = target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
-	if lmb and not _lmb_prev and good_snap:
+	if snap_down and not _snap_prev and good_snap:
 		followers += SNAP_BURST * mult * route_def.follower_mult
 		_snap_cd = SNAP_COOLDOWN
 		snap_toast.modulate.a = 1.0
-	_lmb_prev = lmb
+	_snap_prev = snap_down
 	snap_toast.modulate.a = lerp(snap_toast.modulate.a, (1.0 if good_snap else 0.0), clamp(6.0 * delta, 0.0, 1.0))
 	cooldowns.set_cooldowns(_snap_cd, SNAP_COOLDOWN, player._dash_cd, player.dash_cooldown)
 

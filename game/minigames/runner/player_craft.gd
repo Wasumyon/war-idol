@@ -1,15 +1,18 @@
 extends Node3D
 ## Soft-lane runner.
-##   A / D            strafe
-##   W                boost
-##   S                duck / cover  (avoids filmer-targeting attacks; suspends filming)
-##   SPACE            jump         (0.5s cooldown between jumps)
-##   CTRL             slow
-##   SHIFT            dash         (bubble + speedlines; super armour; smashes obstacles)
+##   A / D                     strafe
+##   W                         boost
+##   S / DOWN                  brake (the vehicle only)
+##   LEFT MOUSE (held), or
+##   FRONT THUMB BUTTON        duck / cover (avoids filmer-targeting attacks; suspends filming)
+##   SPACE                     jump (0.5s cooldown between jumps)
+##   SHIFT                     dash (bubble + speedlines; super armour; smashes obstacles)
+## The snap (back thumb button or Q) and the zoom (right mouse) are read in run.gd.
 ##
-## NOTE: Shift and Ctrl are read from the physical key, not the InputMap.
-## Modifier keys bound as actions frequently fail to match, because the event
-## arrives with its own modifier flag set (shift_pressed / ctrl_pressed).
+## NOTE: Shift is read from the physical key, not the InputMap. Modifier keys
+## bound as actions frequently fail to match, because the event arrives with its
+## own modifier flag set (shift_pressed). S is read the same way so it brakes
+## even when the "brake" action was made elsewhere with Down only.
 
 @export var base_speed := 26.0
 @export var boost_speed := 44.0
@@ -142,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	var target_speed := base_speed
 	if Input.is_action_pressed("accelerate"):
 		target_speed = boost_speed
-	elif Input.is_action_pressed("brake") or Input.is_physical_key_pressed(KEY_CTRL):
+	elif Input.is_action_pressed("brake") or Input.is_physical_key_pressed(KEY_S):
 		target_speed = slow_speed
 	if dashing:
 		target_speed = dash_speed
@@ -162,9 +165,8 @@ func _physics_process(delta: float) -> void:
 		_grounded = true
 	position.y = _height
 
-	# --- duck: S, or either side mouse button (top/rear thumb) ---
-	ducking = Input.is_physical_key_pressed(KEY_S) \
-		or Input.is_mouse_button_pressed(MOUSE_BUTTON_XBUTTON1) \
+	# --- duck: left mouse held, or the front thumb button ---
+	ducking = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) \
 		or Input.is_mouse_button_pressed(MOUSE_BUTTON_XBUTTON2)
 	var target_y: float = duck_height if ducking else stand_height
 	streamer.position.y = lerp(streamer.position.y, target_y, clamp(duck_rate * delta, 0.0, 1.0))
