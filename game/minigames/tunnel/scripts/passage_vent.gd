@@ -104,6 +104,11 @@ func _physics_process(delta: float) -> void:
 			phase = Phase.DORMANT
 
 
+## Drips only while it sleeps; it stops when it warns, strikes and cools down.
+func _drips_allowed() -> bool:
+	return phase == Phase.DORMANT and super._drips_allowed()
+
+
 func _illuminated() -> bool:
 	for area: Area2D in _light_probe.get_overlapping_areas():
 		if area.is_in_group("light_source") and area.monitorable:

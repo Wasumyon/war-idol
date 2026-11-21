@@ -18,6 +18,11 @@ extends Node2D
 ## Brightness of the nearest part of the body (it isn't under the room's darkness).
 @export var near_brightness: float = 0.5
 @export var random_seed: int = 3
+## Blood drips from the grate's lower lip while the worm is not lunging (ticket 011).
+@export var drip_enabled: bool = true
+## Seconds between drops at this grate: (min, max), picked once from random_seed.
+@export var drip_interval: Vector2 = Vector2(1.0, 2.5)
+@export var drip_color: Color = Color(0.45, 0.02, 0.04)
 
 ## 0 = inside the wall, 1 = fully lunged at the camera.
 var extension: float = 0.0
@@ -31,7 +36,16 @@ var _layer: CanvasLayer
 var _body: Node2D
 var _tween: Tween
 var _phase: float = 0.0
+var _stain: float = 0.0  # 0..1, the dark stain below the hole
+var _drip_hl: Node2D
+var _lip_x: PackedFloat32Array = PackedFloat32Array()
+var _drip_period: float = 1.8
+var _drip_offset: float = 0.0
 
+const DRIP_SWELL: float = 0.55
+const DRIP_FALL: float = 34.0
+const DRIP_GRAVITY: float = 520.0
+const DRIP_HIGHLIGHT: Color = Color(1.0, 0.5, 0.45, 0.9)
 const BONE: Color = Color(0.90, 0.87, 0.80)
 const PLUME: Color = Color(0.72, 0.07, 0.10)
 const MAW: Color = Color(0.12, 0.02, 0.03)
@@ -47,13 +61,17 @@ func _ready() -> void:
 	_body = Node2D.new()
 	_body.draw.connect(_draw_lunge)
 	_layer.add_child(_body)
+	_setup_drips()
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	rattle = move_toward(rattle, 0.0, delta * 2.5)
+	_stain = move_toward(_stain, 1.0 if is_dripping() else 0.0, delta * (0.12 if is_dripping() else 0.25))
 	queue_redraw()
 	_body.queue_redraw()
+	if _drip_hl:
+		_drip_hl.queue_redraw()
 
 
 ## Thumping behind the grate; the plumes peek out of the hole.
@@ -89,6 +107,85 @@ func _go(steps: Array) -> void:
 		_tween.tween_property(self, "extension", s[0], s[1])
 
 
+# ---- blood drips (ticket 011). Stateless: a drop's place is a function of time.
+func _setup_drips() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = random_seed * 31 + 5
+	var n: int = rng.randi_range(1, 3)  # 1-3 places on the lip where a drop forms
+	_lip_x.clear()
+	for i: int in n:
+		_lip_x.append(rng.randf_range(-0.55, 0.55) * hole_radius)
+	_drip_period = rng.randf_range(minf(drip_interval.x, drip_interval.y), maxf(drip_interval.x, drip_interval.y))
+	_drip_period = maxf(_drip_period, 0.2)
+	_drip_offset = rng.randf() * _drip_period
+	if not drip_enabled:
+		return
+	# Only the highlight ignores the room's darkness; the drop itself stays lit like the grate.
+	_drip_hl = Node2D.new()
+	var mat: CanvasItemMaterial = CanvasItemMaterial.new()
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_drip_hl.material = mat
+	_drip_hl.draw.connect(_draw_drip_highlight)
+	add_child(_drip_hl)
+
+
+## Subclasses gate the dripping (a passage vent only drips while dormant).
+func _drips_allowed() -> bool:
+	return extension < 0.02 and (_tween == null or not _tween.is_running())
+
+
+func is_dripping() -> bool:
+	return drip_enabled and _drips_allowed()
+
+
+## 1 if a drop is hanging or falling at time t (read-only, for tests).
+func drip_count_at(t: float) -> int:
+	if not is_dripping():
+		return 0
+	return 1 if _lip_drop(t).z > 0.0 else 0
+
+
+## (x, y, radius) of the current drop, radius 0 = none.
+func _lip_drop(t: float) -> Vector3:
+	var s: float = t + _drip_offset
+	var cyc: int = int(floor(s / _drip_period))
+	var u: float = s - float(cyc) * _drip_period
+	var x: float = _lip_x[cyc % _lip_x.size()]
+	var y0: float = sqrt(maxf(pow(hole_radius + 4.0, 2.0) - x * x, 0.0)) + 1.0
+	if u < DRIP_SWELL:
+		var k: float = u / DRIP_SWELL
+		return Vector3(x, y0 + 0.8 * k, 0.6 + 1.9 * k)
+	var f: float = u - DRIP_SWELL
+	var dist: float = 0.5 * DRIP_GRAVITY * f * f
+	if dist < DRIP_FALL:
+		return Vector3(x, y0 + 0.8 + dist, 2.3)
+	return Vector3(x, 0.0, 0.0)
+
+
+func _draw_drips() -> void:
+	if not drip_enabled:
+		return
+	if _stain > 0.02:
+		var stain: Color = drip_color.darkened(0.3)
+		stain.a = _stain * 0.85
+		for x: float in _lip_x:
+			draw_set_transform(Vector2(x, hole_radius + 4.0 + DRIP_FALL + 2.0), 0.0, Vector2(1.0, 0.32))
+			draw_circle(Vector2.ZERO, 5.0 + 3.0 * _stain, stain)
+		draw_set_transform(Vector2.ZERO)
+	if is_dripping():
+		var d: Vector3 = _lip_drop(_time)
+		if d.z > 0.0:
+			draw_circle(Vector2(d.x, d.y), d.z, drip_color)
+
+
+func _draw_drip_highlight() -> void:
+	if not is_dripping():
+		return
+	var d: Vector3 = _lip_drop(_time)
+	if d.z > 1.1:
+		_drip_hl.draw_circle(Vector2(d.x - d.z * 0.3, d.y - d.z * 0.3), 0.8, DRIP_HIGHLIGHT)
+
+
 # ---- the hole in the back wall (in the world, lit like the room)
 func _draw() -> void:
 	var shake: Vector2 = Vector2(sin(_time * 70.0), cos(_time * 63.0)) * rattle * 4.0
@@ -103,6 +200,7 @@ func _draw() -> void:
 		draw_polyline(PackedVector2Array([shake + Vector2(-half, y), mid, shake + Vector2(half, y)]),
 				Color(0.32, 0.32, 0.34), 3.0, true)
 	draw_arc(shake, hole_radius + 4.0, 0.0, TAU, 28, Color(0.36, 0.36, 0.38), 3.0, true)
+	_draw_drips()
 
 
 # ---- the lunge (on its own layer, so it reads as in front of the back wall)
