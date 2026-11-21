@@ -23,8 +23,13 @@ Claude Opus, the main Claude Code session, is the **main designer**: it designs,
 ticket and reviews. Implementation goes to cheaper models, run where Wesley can see them:
 - **Linked sessions.** Start each build task as a linked session (`start_session` with `model`
   set) so it appears as a row under the main session in the desktop app's sidebar. Never as a
-  hidden background subagent. Sonnet for most build steps; Haiku for mechanical or read-only
-  work (renames, path fixes, searches, test runs).
+  hidden background subagent. Break a big task or design into stages, one linked session per
+  stage, so each stage can be watched, steered and checked on its own.
+- **Pick the model by difficulty:**
+  - Haiku: mechanical or read-only work (renames, path fixes, searches, test runs).
+  - Sonnet: most build steps.
+  - Opus, Fable or a higher model: the hard stages (subtle logic, changes that cross several
+    systems, save formats, anything where a wrong guess is costly to undo).
 - **Codex (GPT)** for tickets Wesley wants spread off Claude's tokens: Sol for mechanical work,
   Astra for subtle work.
 - The brief carries the ticket number, the files it may touch, what done looks like, and "commit
