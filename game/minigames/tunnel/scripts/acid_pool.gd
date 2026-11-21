@@ -13,6 +13,17 @@ signal struck
 @export var bottom_half_width: float = 130.0
 ## Extra length on the left bank, applied to the surface and the bottom.
 @export var entry_extension: float = 0.0
+## A long gentle left bank (ticket 012). 0 keeps the shared slope (half_width - bottom_half_width).
+## Otherwise: horizontal run from the surface edge down to the pool bottom, and the left edge of
+## the bottom is unchanged, so half_width no longer sets the left edge.
+@export var left_slope_width: float = 0.0
+## A harmless film of acid on the dry floor, this long, ending at the surface edge. 0 = none.
+## Only a squelch and splashes; no worms, no warning. Needs left_slope_width > 0.
+@export var puddle_length: float = 0.0
+## How far the dry floor beside the pool sits above the surface level (pool origin minus floor y).
+@export var bank_height: float = 7.0
+## Thickness of the film.
+@export var puddle_film: float = 2.5
 ## Depth from the surface to the pool bottom.
 @export var depth: float = 30.0
 @export var has_dense_bed: bool = true
@@ -103,10 +114,12 @@ func _ready() -> void:
 	monitorable = false
 	_rng.seed = 11
 	var rect: RectangleShape2D = RectangleShape2D.new()
-	rect.size = Vector2(half_width * 2.0 + entry_extension + 40.0, 260.0)
+	var area_left: float = _left_edge() - puddle_length - 20.0
+	var area_right: float = half_width + 20.0
+	rect.size = Vector2(area_right - area_left, 260.0)
 	var shape: CollisionShape2D = CollisionShape2D.new()
 	shape.shape = rect
-	shape.position = Vector2(-entry_extension * 0.5, -100.0)
+	shape.position = Vector2((area_left + area_right) * 0.5, -100.0)
 	add_child(shape)
 
 	_sizzle = AudioStreamPlayer2D.new()
@@ -253,12 +266,40 @@ func _find_player() -> void:
 ## The actor's feet are in the acid, past the shallow edge.
 func _feet_in_acid(feet: Vector2) -> bool:
 	var local: Vector2 = to_local(feet)
-	return local.x > -half_width - entry_extension + reach_margin \
+	return local.x > _left_edge() + reach_margin \
 			and local.x < half_width - reach_margin and local.y > 2.0
 
 
+## Local x where the acid surface meets the left bank.
+func _left_edge() -> float:
+	if left_slope_width > 0.0:
+		return -bottom_half_width - entry_extension - left_slope_width
+	return -half_width - entry_extension
+
+
+## The harmless film on the dry floor, left of the surface edge.
+func _in_puddle(feet: Vector2) -> bool:
+	if puddle_length <= 0.0 or left_slope_width <= 0.0:
+		return false
+	var x: float = to_local(feet).x
+	return x > _left_edge() - puddle_length and x <= _left_edge() + reach_margin
+
+
+## Local y of the dry floor on the left bank (flat at -bank_height, then the gentle slope).
+func _floor_y(x: float) -> float:
+	var pitch: float = depth / left_slope_width
+	return maxf(depth - (-bottom_half_width - entry_extension - x) * pitch, -bank_height)
+
+
+## Top of the liquid at x: the surface, or the film hugging the floor on the bank.
+func _top_y(x: float) -> float:
+	if left_slope_width > 0.0 and x < half_width:
+		return minf(_floor_y(x) - puddle_film, 0.0) + _surface_y(x) * 0.5
+	return _surface_y(x)
+
+
 func _landing_x() -> float:
-	var left_bank: float = -half_width - entry_extension - 25.0
+	var left_bank: float = _left_edge() - 25.0
 	var right_bank: float = half_width + 25.0
 	var landing: float = left_bank if _entered_from_left else right_bank
 	# Once on the exit slope, recover onto that bank.
@@ -293,6 +334,10 @@ func _update_wading(p: Player, delta: float) -> void:
 		return
 	if _wading:
 		p.acid_pool = self
+	elif p.acid_pool == self:
+		p.acid_pool = null
+	# The film gets the same squelch but none of the drag or danger.
+	if _wading or _in_puddle(p.global_position):
 		if absf(p.velocity.x) > 20.0:
 			_step_t += delta
 			if _step_t >= 0.42:
@@ -302,8 +347,6 @@ func _update_wading(p: Player, delta: float) -> void:
 		else:
 			_step_t = 0.3
 	else:
-		if p.acid_pool == self:
-			p.acid_pool = null
 		_step_t = 0.3
 
 
@@ -420,13 +463,20 @@ func _surface_y(x: float) -> float:
 func _draw() -> void:
 	# Liquid body: the surface follows a gentle wave; deeper part darker.
 	var surface: PackedVector2Array = PackedVector2Array()
-	var steps: int = 32
+	var steps: int = 32 if left_slope_width <= 0.0 else 64
+	var x_start: float = _left_edge() - puddle_length
 	for k: int in steps + 1:
-		var x: float = lerpf(-half_width - entry_extension, half_width, float(k) / steps)
-		surface.append(Vector2(x, _surface_y(x)))
+		var x: float = lerpf(x_start, half_width, float(k) / steps)
+		surface.append(Vector2(x, _top_y(x)))
 	var body: PackedVector2Array = surface.duplicate()
 	body.append(Vector2(bottom_half_width, depth))
 	body.append(Vector2(-bottom_half_width - entry_extension, depth))
+	if left_slope_width > 0.0:
+		# Back up the long bank to the dry floor, under the film.
+		var x_knee: float = -bottom_half_width - entry_extension - (depth + bank_height) * left_slope_width / depth
+		if x_knee > x_start:
+			body.append(Vector2(x_knee, -bank_height))
+		body.append(Vector2(x_start, _floor_y(x_start)))
 	draw_colored_polygon(body, ACID)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(-bottom_half_width - entry_extension + 6.0, depth * 0.55),
@@ -475,7 +525,7 @@ func _draw() -> void:
 		var c: Color = ACID_FOAM
 		c.a = 1.0 - t
 		var x: float = pop["x"] as float
-		draw_arc(Vector2(x, _surface_y(x) - 1.0), (pop["r"] as float) * (1.0 + 1.6 * t), PI, TAU, 10, c, 1.3, true)
+		draw_arc(Vector2(x, _top_y(x) - 1.0), (pop["r"] as float) * (1.0 + 1.6 * t), PI, TAU, 10, c, 1.3, true)
 
 	draw_polyline(surface, Color(ACID_FOAM, 0.65), 2.0, true)
 

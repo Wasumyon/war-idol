@@ -164,11 +164,11 @@ texture = ExtResource("t_light")
 texture_scale = 2.6
 
 [node name="ShallowAcidGlow" type="PointLight2D" parent="PuzzlesAndHazards"]
-position = Vector2(500, -6)
+position = Vector2(420, -6)
 color = Color(0.55, 0.95, 0.2, 1)
 energy = 0.5
 texture = ExtResource("t_light")
-texture_scale = 1.55
+texture_scale = 1.7
 
 [node name="EnvironmentWalls" type="StaticBody2D" parent="."]
 collision_mask = 0
@@ -241,6 +241,8 @@ position = Vector2(500, 7)
 script = ExtResource("s_acid")
 half_width = 156.0
 bottom_half_width = 125.0
+left_slope_width = 136.0
+puddle_length = 90.0
 depth = 24.0
 has_dense_bed = false
 entry_stalk_x = 89.0
