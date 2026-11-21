@@ -21,6 +21,9 @@ var rng: RandomNumberGenerator:
 	get:
 		return _run.rng
 
+## A shoulder sweep is coming: the visor shows a marker on that side (side is -1 or +1).
+signal sweep_warned(side: float, seconds: float)
+
 var spawn_log: Array[Dictionary] = []
 
 # Relative density per lane, from route_def.lane_weights when processing starts
@@ -34,6 +37,9 @@ var _cleanup := 0.0
 var _air_cool := 0.0
 var _battle_cool := 0.0
 var _laser_cool := 0.0
+var _sweep_cool := -1.0
+var _sweep_warning := 0.0   # seconds left until a warned sweep appears (0 = none warned)
+var _sweep_side := 1.0
 var _laser_pending := false
 var _laser_ahead := 0.0
 var _last_emitter_z := 100000.0
@@ -118,6 +124,9 @@ func _process(delta: float) -> void:
 		_laser_pending = false
 		_spawn_laser(_laser_ahead)
 
+	# --- shoulder sweeps: spectacle on the shoulders, never on the lanes ---
+	_tick_sweeps(delta)
+
 	# --- recycle what the player has passed ---
 	_cleanup -= delta
 	if _cleanup <= 0.0:
@@ -130,6 +139,41 @@ func _process(delta: float) -> void:
 ## Lulls get more going on off the road: the battle interval stretches as intensity rises.
 func battle_scale() -> float:
 	return lerpf(route_def.battle_scale_calm, route_def.battle_scale_busy, clampf(_run.intensity(), 0.0, 1.0))
+
+
+func _tick_sweeps(delta: float) -> void:
+	if route_def.sweep_interval <= 0.0:
+		return
+	if _sweep_cool < 0.0:
+		_sweep_cool = route_def.sweep_interval * 0.5 * rng.randf_range(0.8, 1.2)
+	if _sweep_warning > 0.0:
+		_sweep_warning -= delta
+		if _sweep_warning <= 0.0:
+			_sweep_warning = 0.0
+			_spawn_sweep(_sweep_side)
+		return
+	_sweep_cool -= delta / battle_scale()
+	if _sweep_cool <= 0.0:
+		_sweep_cool = route_def.sweep_interval * rng.randf_range(0.8, 1.2)
+		start_sweep(1.0 if rng.randf() < 0.5 else -1.0)
+
+
+## Announce a sweep down the given shoulder; the beam appears sweep_warn seconds later.
+func start_sweep(side: float) -> void:
+	_sweep_side = side
+	_sweep_warning = maxf(route_def.sweep_warn, 0.01)
+	sweep_warned.emit(side, route_def.sweep_warn)
+
+
+## A beam down one shoulder. Build it so a later stage can aim it at a lane (x_min, x_max).
+func _spawn_sweep(side: float) -> void:
+	var s := ShoulderSweep.new()
+	s.side = side
+	s.x_min = route_def.sweep_x_min
+	s.x_max = route_def.sweep_x_max
+	add_child(s)
+	s.global_position = Vector3(_player.global_position.x, 0.0, _player.global_position.z - route_def.sweep_start_ahead)
+	_log_spawn("sweep", -1, s.global_position.z)
 
 
 func _spawn_row(z: float) -> void:

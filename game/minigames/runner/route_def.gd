@@ -87,6 +87,16 @@ class_name RouteDef extends Resource
 @export var laser_interval := 7.0 # 0 disables road-wide laser spawns.
 
 
+@export_group("Shoulder sweeps")
+# Seconds between sweeps (about 20-30); 0 turns them off. Lulls bring them sooner (the same lull
+# scale as the battles). A sweep is announced sweep_warn seconds before it appears.
+@export var sweep_interval := 25.0
+@export var sweep_warn := 2.0
+@export var sweep_x_min := 12.0 # from the centre line; the five lanes end at about 10
+@export var sweep_x_max := 80.0
+@export var sweep_start_ahead := 190.0 # beyond the battle pockets, so they are caught as it comes
+
+
 static func load_zone(zone: String) -> RouteDef:
 	var path := "res://minigames/runner/routes/%s.tres" % zone
 	if not zone.is_empty() and ResourceLoader.exists(path):

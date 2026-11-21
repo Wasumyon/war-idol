@@ -81,7 +81,10 @@ func _physics_process(delta: float) -> void:
 	if kill_fired:
 		_wind_down(delta)
 		return
-	if _player == null or not is_instance_valid(_loser):
+	if _player == null:
+		return
+	if not is_instance_valid(_loser):
+		kill_fired = true # a shoulder sweep got there first: nothing left to decide
 		return
 	var angle := angle_off_axis(_player.global_position, _loser.global_position)
 	var rate := 0.0

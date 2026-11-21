@@ -56,6 +56,7 @@ var rev_up_t := 0.0
 var rev_up_length := 0.0
 var _chat: RevUpChat
 var _lock: RouteLock
+var alerts: VisorAlerts
 var _shake := 0.0
 var _bump_player: AudioStreamPlayer
 var debug_run := false
@@ -106,6 +107,9 @@ func _ready() -> void:
 	_lock = RouteLock.new()
 	add_child(_lock)
 	_lock.setup(player, $LaneLines.material, route_def.lock_color)
+	alerts = VisorAlerts.new()
+	$HUD.add_child(alerts)
+	$Spawner.sweep_warned.connect(alerts.warn_sweep)
 	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration

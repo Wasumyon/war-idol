@@ -35,6 +35,7 @@ var _cool := 0.0
 
 func _ready() -> void:
 	add_to_group("interest")
+	add_to_group("fighter")
 	_build()
 	_cool = rng.randf_range(0.1, fire_interval) if rng != null else randf_range(0.1, fire_interval)
 
