@@ -34,8 +34,9 @@ and three rotating autosave "restore points" so players can backtrack.
 - Never call `change_scene_to_file`. The title screen is shown by Main, like the hub.
 
 ## Decisions you need
-- **Saving stays segment-based (Wasu, 2026-11-20).** No Ren'Py-style save-on-any-line and no
-  manual save slots for now. The one live campaign save works as it does today (written when a
+- **Saving stays segment-based.** No Ren'Py-style save-on-any-line for now. ("No manual save
+  slots" was Claude's recommendation, written in as Wasu's decision by mistake; Wasu opened manual
+  saves on 2026-11-21, ticket 013.) The one live campaign save works as it does today (written when a
   segment starts and when it ends).
 - **Plus three rotating autosaves ("restore points") at major moments,** so players who regret a
   choice can backtrack. The details come from Wasu's answers below.
