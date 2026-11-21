@@ -23,7 +23,7 @@ it does today**: the three zone files hold today's values. This is a refactor pl
 - new: `game/tests/runner_routes.gd` + `runner_routes.tscn`
 - `game/tests/runner_smoke.gd` only if it must follow a rename
 - `tools/run_tests.ps1`: only the line that adds `--fixed-fps 60`, so it also applies to `runner_*`
-- `docs/tickets/002_runner_route_def.md`: the Status line
+- `docs/tickets/done/002_runner_route_def.md`: the Status line
 
 ## Do not touch
 - Story docs, canon, scene text, `calendar_data.gd`, `GameState`, `sandbox/`, art files,

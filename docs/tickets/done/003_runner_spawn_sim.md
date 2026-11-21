@@ -23,7 +23,7 @@ harness must be easy to reuse.
 - new, if you want the harness in its own file: `game/tests/runner_sim_harness.gd`
 - `game/minigames/runner/lane_spawner.gd`: **only** if the harness cannot drive it otherwise,
   and only in a way that changes nothing in play (say exactly what and why in the report)
-- `docs/tickets/003_runner_spawn_sim.md`: the Status line
+- `docs/tickets/done/003_runner_spawn_sim.md`: the Status line
 
 ## Do not touch
 - Story docs, canon, scene text, `calendar_data.gd`, `GameState`, `run.tscn`, the other runner

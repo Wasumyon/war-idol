@@ -27,7 +27,7 @@ debug entry starts any stage with a chosen seed and start time. **This ticket ch
 - new: `game/tests/runner_rules.gd` + `runner_rules.tscn`
 - `game/ui/debug.gd`: one F7 hotkey and its panel row
 - `game/main/main.gd`: one new `debug_runner(zone, seed, start_t)` function, nothing else
-- `docs/tickets/004_runner_stage_pacing.md`: the Status line
+- `docs/tickets/done/004_runner_stage_pacing.md`: the Status line
 
 ## Do not touch
 - `calendar_data.gd`, `GameState`, story docs, canon, scene text, `sandbox/`, art, the other

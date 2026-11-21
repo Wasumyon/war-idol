@@ -80,6 +80,14 @@ The runner and stealth are playtested through game jams. Jam feedback goes into
 ## Tickets (Claude → builders)
 One file per job in `docs/tickets/`, from `docs/tickets/TEMPLATE.md`. A ticket carries everything
 the builder needs, including any decision from the log, because builders cannot see the log.
+Tickets stay tracked in git: builders read them from the checkout (a fresh worktree has only
+tracked files), and commit messages cite them. Once Claude has checked a ticket's work and marked
+it done, `git mv` it into `docs/tickets/done/`; any playtest still owed is listed in `STATUS.md`.
+
+**Where notes go.** If a builder or a later session must read it, it is tracked (`docs/tickets/`,
+`STATUS.md`, a spec). If it is only for the next reader (a hand-off note, a scratch plan, a brief
+pasted to a builder), it goes in `scratch/` at the root, which git ignores. Nothing tracked may
+point into `scratch/`.
 
 Builders:
 - do only what the ticket says and touch only the files it lists;

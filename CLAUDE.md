@@ -41,7 +41,8 @@ Godot **4.7.x**, GDScript, Forward Plus, 960×540. **The game is the root `game/
 | `docs/stealth_spec.md` | the stealth minigame (story beats and the on-foot job): rules, party, segment contract, build steps |
 | `docs/chaac_run_spec.md` | Day 1's opening run (replaces the opener): beats, mechanics, build order, title menu and name entry |
 | `docs/demo_spec.md` | itch.io browser demos of the minigames: shell, export presets, tooling (approved; tunnel demo built) |
-| `docs/tickets/` | jobs Claude hands to the builders, one file each (`TEMPLATE.md`) |
+| `docs/tickets/` | jobs Claude hands to the builders, one file each (`TEMPLATE.md`); checked ones move to `done/` |
+| `scratch/` | git-ignored throwaway notes (hand-offs, scratch plans, pasted briefs); see `AGENTS.md`, Tickets |
 | `docs/story_inbox.md` | story ideas noted mid-build, waiting to be sorted |
 | `docs/` | every design doc: bible, canon, outline, specs, punchlists, `game_design.md`, the design-doc `.docx`, `stories/`, `boundarypush/` |
 | `source_art/` | unshipped art and prompts (characters, backgrounds, enemy models, concept art, UI base, raw sources, review thumbnails, source music). Not part of any Godot project. `source_art/REFERENCES.md` says which sheets count for image generation |

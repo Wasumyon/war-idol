@@ -454,7 +454,7 @@ THE RUNNER
        Story place: the LETHE getaway (outline Beat 36A), where Kathay hacks the nav
        module and a new lane opens onto the shoulder.
 
-  BUILD ORDER (2026-11-20; tickets in docs/tickets/: 1 is 009, 5 is 010)
+  BUILD ORDER (2026-11-20; tickets in docs/tickets/ (done ones in done/): 1 is 009, 5 is 010)
     1. Hazard look and fairness (HAZARDS, the new controls).
     2. Off-lane spectacle (OFF THE LANES, the cue).
     3. Route sections.

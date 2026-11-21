@@ -30,7 +30,7 @@ Wesley can judge it in a window. With it off, the runner plays and looks exactly
   outside (say which and why)
 - new: `game/tests/runner_bend.gd` + `runner_bend.tscn`
 - `game/ui/debug.gd`: one F8 hotkey; `game/main/main.gd`: one `debug_toggle_bend()` function
-- `docs/tickets/005_runner_bend.md`: the Status line
+- `docs/tickets/done/005_runner_bend.md`: the Status line
 
 ## Do not touch
 - The stage `.tres` files (they stay at `bend_scale = 0`), `calendar_data.gd`, `GameState`,

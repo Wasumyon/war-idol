@@ -22,3 +22,6 @@ export_presets.cfg
 # Demo builds (tools/export_demo.ps1) and the stamp it writes during an export
 /build/
 /game/demo/build_stamp.txt
+
+# Throwaway notes for the next reader only: hand-off notes, scratch plans, pasted briefs (AGENTS.md, Tickets)
+/scratch/
