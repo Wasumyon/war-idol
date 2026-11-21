@@ -130,8 +130,9 @@ The campaign runs **40 in-game days**, with checkpoints every five. Loop and eco
 * The MC and Chip push too deep into a combat zone for views and get cornered. **Albrecht personally
   intervenes to rescue them**, earning loyalty and dropping cryptic, double-meaning hints.
 * **Mid-game climax (70–75%):** Aysel springs an EMP trap on them and is caught in it herself.
-  The AR filter crashes mid-combat, and the MC is in a raw physical struggle with an ordinary human
-  miner wielding industrial tools. **They are captured** at once by Albrecht's elite forces to
+  It is an EMP, not a virus: everything electronic dies at once. The AR filter crashes mid-combat
+  and the MC's prosthetic leg goes dead with it, so he is in a raw physical struggle, on one leg,
+  with an ordinary human miner wielding industrial tools. **They are captured** at once by Albrecht's elite forces to
   contain the leak.
 
 ### Act 3: The interrogation, the heist and the finale concert (75–100%)

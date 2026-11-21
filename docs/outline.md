@@ -235,8 +235,8 @@ money, pamphlets and soundbites (bible, Act 1).
 
 ### Beat 32: The Visor Falls — The Lie Exposed
 - **Setting:** The ruined industrial corridor, shrouded in emergency amber lighting.
-- **Action:** The filter crashes mid-combat. Narrator's visor dies and slides off. Chip's broadcast rig flatlines.
-- **The Struggle:** The narrator is in a raw physical fight with an ordinary human miner swinging industrial tools — no hitbox, no render, a man his own size (bible).
+- **Action:** The filter crashes mid-combat. Narrator's visor dies and slides off. Chip's broadcast rig flatlines. His prosthetic leg goes dead in the same pulse (bible).
+- **The Struggle:** The narrator is in a raw physical fight, on one leg, with an ordinary human miner swinging industrial tools — no hitbox, no render, a man his own size (bible).
 - **The Truth:** For the first time, they look at the "bugs" with bare, unassisted human eyes.
 - **The Horror:** There are no aliens. There are no Nephilim. The grotesque, lumbering silhouettes shrink into ordinary human colonists and mine workers in industrial exosuits, cheap prosthetics and patched hazard gear, breathing sulfur through jury-rigged scrubbers. Nothing was ever fused or grown. The monster was the render. The roars were screams. (Canon §2.)
 - **Aysel:** She sees it with them. What Ottenok was chasing was real. She will not believe it was Albrecht (canon §8).
