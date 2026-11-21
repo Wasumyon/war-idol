@@ -1,6 +1,6 @@
 # War Idol — status
 
-Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-20 (ticket 008).
+Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-21 (ticket 011 written).
 
 ## Focus
 - **The runner and the stealth minigame.** Both will be playtested through upcoming game jams.
@@ -10,6 +10,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Ticket 009 built 2026-11-20 (new controls, one look per hazard action, split cap 5/60/1 in `Hazard.CAPS`, emitter box and blast hitboxes, `RouteDef.lane_weights`; test `runner_hazard_rules`). Next: ticket 010 (rev-up and ROUTE LOCKED), then playtest in a window; then hook followers and money into the payouts.
 - Story: loanshark raids ANANKE (Beat 28A) and LETHE (36A) added as proposed beats; Kathay is crew. Open questions are in the beats.
 - Stealth: ticket 006 (sprint and stamina, automatic crouch, sprint-only noise, ? and ! marks, hearts, fading crisis, sleepers), then ticket 007 (the three chase types, drones, Q chase lines, chase room). Then build step 4 (aim mode, takedown, Chip's distraction) in `docs/stealth_spec.md` §11.
+- Tunnel: ticket 011 (open), from a playtest: guards walk behind the pillars and crates in chambers 2–3, and vent worms drip blood (`docs/tunnel/design.md` §0, 2026-11-21). Fold both into the step 8 play check.
 - Tunnel port: step 8 next (Wesley's play check in a window), per `docs/tunnel_port_plan.md`. Step 7 done: F3 panel / F6 launches the tunnel from the hub (`debug_tunnel` on Main); not in the calendar; `tunnel_from_main` test covers the round trip.
 - Demo builds: the shell (`game/demo/`) and the tunnel web demo are built (2026-11-17); `tools/export_demo.ps1 tunnel` makes the zip. Next: Wesley tries it in a browser (below), then the runner demo, then stealth (`docs/demo_spec.md`, build order).
 - Ticket 001 (open): the default player name in code becomes Phoroneus.

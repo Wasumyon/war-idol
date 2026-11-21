@@ -36,6 +36,22 @@ The design was written for another universe and is being re-themed to War Idols.
   panel 9 (warm room, furnace, bed) → Chamber 5, with the furnace replacing the campfire.
   The mockups are in 3/4 perspective; the game is a side-scroller, so each room needs a flat side view.
 - **Still open:** how much more of the AR twist the jam piece shows beyond the corpse.
+- **Guards walk behind the cover (Wesley, from a playtest, 2026-11-21).** In chambers 2 and 3
+  the pillars and the crates stand between the guard and the player: the guard walks on the far
+  side, so he drops out of view for a moment as he passes the pillar you are hiding at. You still
+  track him by his light, which shows behind the pillar and around its edges, never in front of
+  it. Draw order, back to front: backdrop → guard (body, beam) → pillars and crates → player
+  (hidden or not). The "?"/"!" over his head stays on top so a catch is always readable. The
+  alcove in chamber 2 stays recessed: the guard walks in front of it. Gameplay is unchanged
+  (hiding is a state, not line of sight). Ticket 011.
+- **Vent worms drip blood (Wesley, from a playtest, 2026-11-21).** The worms look dangerous before
+  they move. Vent grates (`passage_vent.gd`, and the harmless lungers in chamber 0's shaft) drip
+  dark red from the grate's lower lip while the worm inside is dormant, with a small stain below,
+  so a grate reads as a threat before your footsteps wake it. Tubeworm clusters drip from their
+  plumes while grown (dark, dangerous) and stop when light drives them back. The drops carry a
+  highlight the darkness does not dim, or they vanish on dark rock. Red is fine for the lore: the
+  worms are real bio-terraforming growths, not something the visor skins, and real tubeworm
+  plumes are red with blood. Ticket 011.
 
 
 ---
