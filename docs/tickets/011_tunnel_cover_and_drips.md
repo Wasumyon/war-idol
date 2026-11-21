@@ -27,7 +27,6 @@ worm inside is dormant, and tubeworm clusters drip from their plumes while grown
   `passage_vent.gd`
 - `game/minigames/tunnel/scenes/chambers/chamber_2.tscn`, `chamber_3.tscn`
 - `game/tests/tunnel_*` (update, and add the test below)
-- `STATUS.md`, this ticket
 
 ## Do not touch
 - Story docs, canon, `docs/tunnel/design.md`, scene text.
@@ -86,12 +85,17 @@ worm inside is dormant, and tubeworm clusters drip from their plumes while grown
    guard's lights skip them.
 3. **Grate drips** in `vent_lunger.gd`, gated by phase in `passage_vent.gd`.
 4. **Cluster drips** in `tubeworm_cluster.gd`.
-5. **Test.** Add `game/tests/tunnel_cover_drips.gd` (+ `.tscn`): in chambers 2 and 3 every
-   guard's sprite and glows draw behind every cover polygon and the player draws in front of
-   them, hidden and not hidden (compare effective `z_index`, including `z_as_relative`), and
-   the label draws above the cover; a passage vent reports drips only while dormant; a cluster
-   reports drips only while grown, none while lit. Expose a small read-only drip count or flag
-   for the test.
+5. **Tests**, one per part, each added with its part. Part A (after step 2):
+   `game/tests/tunnel_cover_order.gd` (+ `.tscn`): in chambers 2 and 3 every guard's sprite and
+   glows draw behind every cover polygon and the player draws in front of them, hidden and not
+   hidden (compare effective `z_index`, including `z_as_relative`), and the label draws above the
+   cover. Part B (after step 4): `game/tests/tunnel_drips.gd` (+ `.tscn`): a passage vent reports
+   drips only while dormant; a cluster reports drips only while grown, none while lit. Expose a
+   small read-only drip count or flag for the test.
+
+**Two builders.** Part A (steps 1, 2 and its test) and part B (steps 3, 4 and its test) run as
+separate builds, one after the other. Each touches only its own part's files. Claude updates
+`STATUS.md` and this ticket's status after review; builders leave both alone.
 
 ## Running tests
 Codex's sandbox can't write `%APPDATA%`. Before running tests:
