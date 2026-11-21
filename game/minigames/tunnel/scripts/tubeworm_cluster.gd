@@ -47,6 +47,11 @@ var _entry_side: float = 0.0
 ## Sends the whole cluster to the GPU as one mesh (one draw call) instead of
 ## ~23 separate draw calls per stalk. Off restores the original drawing.
 @export var batched_drawing: bool = true
+## Blood drips from a few plume tips while the worms are grown (ticket 011).
+@export var drip_enabled: bool = true
+## Seconds between drops per dripping plume: (min, max), picked per plume from random_seed.
+@export var drip_interval: Vector2 = Vector2(1.0, 2.5)
+@export var drip_color: Color = Color(0.45, 0.02, 0.04)
 var _mv: PackedVector2Array = PackedVector2Array()
 var _mc: PackedColorArray = PackedColorArray()
 var _mi: PackedInt32Array = PackedInt32Array()
@@ -54,7 +59,16 @@ var _circle: PackedVector2Array = PackedVector2Array()
 var _draw_timer: float = 0.0
 var _visibility: VisibleOnScreenNotifier2D
 var _time: float = 0.0
+var _drippers: Array[Dictionary] = []  # small fixed pool: {period, offset}
+var _stain: float = 0.0  # 0..1, stain on the rubble under the dripping plumes
+var _drip_hl: Node2D
+var _hl_pos: PackedVector2Array = PackedVector2Array()
+var _hl_r: PackedFloat32Array = PackedFloat32Array()
 
+const DRIP_MIN_GROWTH: float = 0.8
+const DRIP_SWELL: float = 0.6
+const DRIP_GRAVITY: float = 700.0
+const DRIP_HIGHLIGHT: Color = Color(1.0, 0.5, 0.45, 0.9)
 const BONE: Color = Color(0.90, 0.87, 0.80)
 const BONE_EDGE: Color = Color(0.48, 0.45, 0.42)
 const PLUME: Color = Color(0.72, 0.07, 0.10)
@@ -77,6 +91,13 @@ func _ready() -> void:
 	var top: float = -30.0 if from_ceiling else -max_height - 40.0
 	_visibility.rect = Rect2(-width * 0.6 - 40.0, top, width * 1.2 + 80.0, max_height + 80.0)
 	add_child(_visibility)
+	if drip_enabled:
+		_drip_hl = Node2D.new()
+		var mat: CanvasItemMaterial = CanvasItemMaterial.new()
+		mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED  # only the highlight ignores the dark
+		_drip_hl.material = mat
+		_drip_hl.draw.connect(_draw_drip_highlights)
+		add_child(_drip_hl)
 
 
 func _physics_process(delta: float) -> void:
@@ -94,6 +115,9 @@ func _physics_process(delta: float) -> void:
 			is_lit = false
 			_regrow()
 
+	if drip_enabled:
+		var on: bool = is_dripping()
+		_stain = move_toward(_stain, 1.0 if on else 0.0, delta * (0.12 if on else 0.3))
 	_update_blocker()
 	if deadly or kill_if_caught:
 		var player_in_reach: bool = false
@@ -222,9 +246,85 @@ func _build_stalks() -> void:
 		})
 	# Draw thin ones last so they sit in front.
 	_stalks.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["thickness"] > b["thickness"])
+	# A few plume tips drip (not every stalk): up to 3, chosen from the seed.
+	var drng: RandomNumberGenerator = RandomNumberGenerator.new()
+	drng.seed = random_seed + 7
+	var order: Array[int] = []
+	for i: int in _stalks.size():
+		order.append(i)
+		_stalks[i]["drip"] = -1
+	_drippers.clear()
+	var lo: float = minf(drip_interval.x, drip_interval.y)
+	var hi: float = maxf(drip_interval.x, drip_interval.y)
+	for k: int in mini(3, _stalks.size()):
+		var pick: int = drng.randi_range(k, order.size() - 1)
+		var tmp: int = order[k]
+		order[k] = order[pick]
+		order[pick] = tmp
+		_stalks[order[k]]["drip"] = k
+		var period: float = maxf(drng.randf_range(lo, hi), 0.2)
+		_drippers.append({"period": period, "offset": drng.randf() * period})
+
+
+func is_dripping() -> bool:
+	return drip_enabled and growth > DRIP_MIN_GROWTH and not is_lit
+
+
+## Number of drops hanging or falling at time t (read-only, for tests).
+func drip_count_at(t: float) -> int:
+	if not is_dripping():
+		return 0
+	var n: int = 0
+	for i: int in _drippers.size():
+		if _drop_at(i, t, 90.0).y > 0.0:
+			n += 1
+	return n
+
+
+## (distance below the plume tip, radius) of dripper i's drop at time t; radius 0 = none.
+func _drop_at(i: int, t: float, fall: float) -> Vector2:
+	var d: Dictionary = _drippers[i]
+	var fall_time: float = sqrt(2.0 * fall / DRIP_GRAVITY)
+	var period: float = maxf(d["period"] as float, DRIP_SWELL + fall_time + 0.2)
+	var u: float = fposmod(t + (d["offset"] as float), period)
+	if u < DRIP_SWELL:
+		return Vector2(0.8 * u / DRIP_SWELL, 0.6 + 1.9 * u / DRIP_SWELL)
+	var f: float = u - DRIP_SWELL
+	var dist: float = 0.5 * DRIP_GRAVITY * f * f
+	if dist < fall:
+		return Vector2(0.8 + dist, 2.3)
+	return Vector2.ZERO
+
+
+## Called per stalk while drawing: records this stalk's drop (if it is a dripper) and its stain.
+## Returns the stain centre in local coordinates, or Vector2.INF when there is no stain.
+func _collect_drip(s: Dictionary, tip: Vector2, forward: Vector2, plume_len: float) -> Vector2:
+	var slot: int = s["drip"] as int
+	if slot < 0 or not is_dripping():
+		return Vector2.INF
+	var down: Vector2 = global_transform.basis_xform_inv(Vector2.DOWN).normalized()
+	var origin: Vector2 = tip + forward * plume_len * 0.9
+	var lands: bool = not from_ceiling and down.y > 0.5 and origin.y < -2.0
+	var fall: float = -origin.y / down.y if lands else 90.0
+	var drop: Vector2 = _drop_at(slot, _time, fall)
+	if drop.y > 0.0:
+		_hl_pos.append(origin + down * drop.x)
+		_hl_r.append(drop.y)
+	if lands:
+		return Vector2(origin.x + down.x * fall, origin.y + down.y * fall)
+	return Vector2.INF
+
+
+func _draw_drip_highlights() -> void:
+	for i: int in _hl_pos.size():
+		var r: float = _hl_r[i]
+		if r > 1.1:
+			_drip_hl.draw_circle(_hl_pos[i] + Vector2(-0.3, -0.3) * r, 0.8, DRIP_HIGHLIGHT)
 
 
 func _draw() -> void:
+	_hl_pos.clear()
+	_hl_r.clear()
 	if not batched_drawing:
 		_draw_unbatched()
 		return
@@ -237,6 +337,7 @@ func _draw() -> void:
 	var segments: int = curve_segments
 	var points: PackedVector2Array = PackedVector2Array()
 	points.resize(segments + 1)
+	var stains: PackedVector2Array = PackedVector2Array()
 	for s: Dictionary in _stalks:
 		var h: float = (s["height"] as float) * growth
 		if h < 2.0:
@@ -254,6 +355,10 @@ func _draw() -> void:
 		_add_strip(points, thick * 0.5, BONE, false)
 		_add_disc(points[0], thick * 0.5 + 1.5, BONE_EDGE)
 		_add_plume(points[segments], points[segments] - points[segments - 1], s, thick)
+		var stain_at: Vector2 = _collect_drip(s, points[segments], points[segments] - points[segments - 1],
+				(s["plume"] as float) * (0.4 + 0.6 * growth))
+		if stain_at != Vector2.INF:
+			stains.append(stain_at)
 
 	# Rubble mound the worms withdraw into.
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -272,6 +377,16 @@ func _draw() -> void:
 			_mi.append(base)
 			_mi.append(base + j + 1)
 			_mi.append(base + j + 2)
+	# Blood: a stain on the rubble that fades in, then the drops, all in the same mesh.
+	if _stain > 0.02:
+		var stain_col: Color = drip_color.darkened(0.3)
+		stain_col.a = _stain * 0.8
+		for c: Vector2 in stains:
+			_add_disc(c, 6.0 + 4.0 * _stain, stain_col, 0.32)
+	for k: int in _hl_pos.size():
+		_add_disc(_hl_pos[k], _hl_r[k], drip_color)
+	if _drip_hl:
+		_drip_hl.queue_redraw()
 	if _mi.is_empty():
 		return
 	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _mi, _mv, _mc)
@@ -312,13 +427,13 @@ func _add_quad(a: int, b: int, c: int, d: int) -> void:
 	_mi.append(c)
 
 
-func _add_disc(center: Vector2, radius: float, color: Color) -> void:
+func _add_disc(center: Vector2, radius: float, color: Color, squash: float = 1.0) -> void:
 	var base: int = _mv.size()
 	var n: int = _circle.size()
 	_mv.append(center)
 	_mc.append(color)
 	for j: int in n:
-		_mv.append(center + _circle[j] * radius)
+		_mv.append(center + Vector2(_circle[j].x, _circle[j].y * squash) * radius)
 		_mc.append(color)
 	for j: int in n:
 		_mi.append(base)
@@ -360,6 +475,7 @@ func _add_plume(tip: Vector2, heading: Vector2, s: Dictionary, thick: float) -> 
 
 func _draw_unbatched() -> void:
 	var dir: float = 1.0 if from_ceiling else -1.0
+	var stains: PackedVector2Array = PackedVector2Array()
 	var squirm: float = 1.0 - growth  # writhe harder while moving
 	for s: Dictionary in _stalks:
 		var h: float = (s["height"] as float) * growth
@@ -378,6 +494,10 @@ func _draw_unbatched() -> void:
 		draw_polyline(points, BONE, thick, true)
 		draw_circle(points[0], thick * 0.5 + 1.5, BONE_EDGE)
 		_draw_plume(points[segments], points[segments] - points[segments - 1], s, thick)
+		var stain_at: Vector2 = _collect_drip(s, points[segments], points[segments] - points[segments - 1],
+				(s["plume"] as float) * (0.4 + 0.6 * growth))
+		if stain_at != Vector2.INF:
+			stains.append(stain_at)
 
 	# Rubble mound the worms withdraw into.
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -390,6 +510,18 @@ func _draw_unbatched() -> void:
 			var a: float = TAU * float(j) / 5.0 + rng.randf_range(-0.3, 0.3)
 			rock.append(Vector2(cx + cos(a) * r, sin(a) * r * 0.55 + dir * r * 0.2))
 		draw_colored_polygon(rock, RUBBLE.darkened(rng.randf_range(0.0, 0.35)))
+	# Plain version of the blood: stain, then drops.
+	if _stain > 0.02:
+		var stain_col: Color = drip_color.darkened(0.3)
+		stain_col.a = _stain * 0.8
+		for c: Vector2 in stains:
+			draw_set_transform(c, 0.0, Vector2(1.0, 0.32))
+			draw_circle(Vector2.ZERO, 6.0 + 4.0 * _stain, stain_col)
+		draw_set_transform(Vector2.ZERO)
+	for k: int in _hl_pos.size():
+		draw_circle(_hl_pos[k], _hl_r[k], drip_color)
+	if _drip_hl:
+		_drip_hl.queue_redraw()
 
 
 func _draw_plume(tip: Vector2, heading: Vector2, s: Dictionary, thick: float) -> void:

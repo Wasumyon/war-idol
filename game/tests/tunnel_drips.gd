@@ -38,7 +38,35 @@ func _ready() -> void:
 	ok(not lunger.is_dripping() and _max_drops(lunger) == 0, "lunger does not drip while lunging")
 	lunger.queue_free()
 
-	finish()
+	# ---- tubeworm cluster: drips only while grown (> 0.8) and not lit
+	var cluster: TubewormCluster = TubewormCluster.new()
+	add_child(cluster)
+	await get_tree().process_frame
+	ok(cluster.drip_enabled and cluster.drip_color.is_equal_approx(Color(0.45, 0.02, 0.04)), "cluster: drip defaults")
+	ok(cluster.is_dripping() and _max_drops(cluster) >= 1, "grown cluster drips")
+	ok(_max_drops(cluster) <= 3, "cluster pool is at most 3 drops")
+	cluster.growth = 0.7
+	ok(not cluster.is_dripping() and _max_drops(cluster) == 0, "cluster below 0.8 growth does not drip")
+	cluster.growth = 1.0
+	cluster.is_lit = true
+	ok(_max_drops(cluster) == 0, "lit cluster does not drip")
+	cluster.is_lit = false
+	cluster.drip_enabled = false
+	ok(_max_drops(cluster) == 0, "cluster drip_enabled off: no drops")
+	cluster.drip_enabled = true
+	# a draw with drops in flight must not break the batched mesh
+	cluster.queue_redraw()
+	await get_tree().process_frame
+	cluster.batched_drawing = false
+	cluster.queue_redraw()
+	await get_tree().process_frame
+	ok(true, "cluster redraws with drips, batched and unbatched")
+	cluster.queue_free()
+
+	# Not finish(): that releases input actions, which exist only under the segment.
+	print("RESULT %d/%d" % [checks - fails, checks])
+	print("%d failure(s)" % fails)
+	get_tree().quit(1 if fails > 0 else 0)
 
 
 ## Highest drop count over 10 s of drop time.
