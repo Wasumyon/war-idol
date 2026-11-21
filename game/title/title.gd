@@ -5,9 +5,11 @@ extends "res://ui/menu_frame.gd"
 
 signal continue_requested
 signal new_game_requested
+signal load_requested(index: int)   ## a restore point was chosen and confirmed
 
 const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
 const CONFIRM := preload("res://ui/confirm.gd")
+const LOAD_PAGE := preload("res://ui/load_page.gd")
 
 var has_save := false
 
@@ -22,8 +24,7 @@ func _ready() -> void:
 	if has_save:
 		add_item("Continue", func() -> void: continue_requested.emit())
 	add_item("New Game", _new_game)
-	var load_button := add_item("Load", func() -> void: pass)
-	load_button.disabled = true   # the restore points come with ticket 008 step 7
+	add_item("Load", _open_load)
 	add_item("Settings", func() -> void: show_page(SETTINGS_PANEL.new()))
 	add_item("Quit", func() -> void: get_tree().quit())
 	set_home(_art())
@@ -48,6 +49,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not at_home():
 		get_viewport().set_input_as_handled()
 		show_home()
+
+
+func _open_load() -> void:
+	var page: Node = LOAD_PAGE.make(self)
+	page.confirmed.connect(func(index: int) -> void: load_requested.emit(index))
+	show_page(page)
 
 
 func _new_game() -> void:

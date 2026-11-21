@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## The in-game menu. Esc opens and closes it; the tree stays paused while it is open.
-## Ren'Py's game-menu layout (ui/menu_frame.gd): History, Settings, Files, Main Menu and Quit
+## Ren'Py's game-menu layout (ui/menu_frame.gd): History, Load, Settings, Files, Main Menu and Quit
 ## on the left, Return at the bottom. This layer keeps processing while everything else stops.
 ## It sits first under Main so it sees Esc last: an open phone or file closes first.
 
@@ -8,6 +8,7 @@ const MENU_FRAME := preload("res://ui/menu_frame.gd")
 const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
 const HISTORY := preload("res://ui/history.gd")
 const CONFIRM := preload("res://ui/confirm.gd")
+const LOAD_PAGE := preload("res://ui/load_page.gd")
 const CALENDAR := preload("res://calendar/calendar.gd")
 
 var frame: Control
@@ -21,6 +22,7 @@ func _ready() -> void:
 	frame.name = "Menu"
 	add_child(frame)
 	frame.add_item("History", open_history)
+	frame.add_item("Load", _open_load)
 	frame.add_item("Settings", func() -> void: frame.show_page(SETTINGS_PANEL.new()))
 	frame.add_item("Files", func() -> void: _main().dossier.open())
 	frame.add_item("Main Menu", _to_title)
@@ -80,6 +82,15 @@ func _warning() -> String:
 	if _main().current_id == "":
 		return ""
 	return "\nThe current scene or run will start again from its beginning."
+
+
+## The restore points. The page asks before loading; then the menu closes and Main loads.
+func _open_load() -> void:
+	var page: Node = LOAD_PAGE.make(self)
+	page.confirmed.connect(func(index: int) -> void:
+		close()
+		_main().load_restore_point(index))
+	frame.show_page(page)
 
 
 func _to_title() -> void:

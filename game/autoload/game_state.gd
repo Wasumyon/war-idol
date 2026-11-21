@@ -19,6 +19,13 @@ var _save_path := "user://campaign.save"
 var _read_path := "user://read_lines.save"
 var _read := {}
 var _read_dirty := false
+## Restore points (ticket 008 step 7): rotating copies of the campaign save, made at the
+## start of every 5th day and before segments the calendar marks. File N is
+## <base>.restore_N.save, the base being the campaign save's path without ".save" (so the
+## debug first-shot save keeps its own set) unless a test run sets a scratch one.
+const RESTORE_VERSION := 1
+const RESTORE_SLOTS := 6   ## files on disk at most; the setting picks how many are kept
+var _restore_base := ""
 var has_checkpoint := false
 var load_error := OK
 var debug_first_shot := false
@@ -93,6 +100,7 @@ func _ready() -> void:
 	# A headless test run must not mark Wesley's own lines read: tests get a scratch file.
 	if Array(OS.get_cmdline_args()).any(func(a: String) -> bool: return a.begins_with("res://tests/")):
 		_read_path = OS.get_temp_dir().path_join("war-idol-read-lines-test-%d.save" % OS.get_process_id())
+		_restore_base = OS.get_temp_dir().path_join("war-idol-restore-test-%d" % OS.get_process_id())
 	else:
 		_load_read_lines()
 	var args := OS.get_cmdline_user_args()
@@ -157,6 +165,8 @@ func _exit_tree() -> void:
 	flush_read_lines()
 	if _read_path.contains("read-lines-test-"):
 		DirAccess.remove_absolute(_read_path)
+	if _restore_base.contains("restore-test-"):
+		clear_restore_points()
 
 
 func advance_chapter() -> Error:
@@ -270,23 +280,146 @@ func load_campaign() -> Error:
 	var file := FileAccess.open(_save_path, FileAccess.READ)
 	if file == null:
 		return FileAccess.get_open_error()
-	var state: Variant = file.get_var()
-	if not state is Dictionary:
+	var state := _checked(file.get_var())
+	if state.is_empty():
 		return ERR_FILE_CORRUPT
+	_restore(state)
+	has_checkpoint = true
+	return OK
+
+
+## A saved state brought up to SAVE_VERSION, or {} if it is not one this version can use.
+func _checked(state: Variant) -> Dictionary:
+	if not state is Dictionary:
+		return {}
 	if state.get("version") == 1:
 		state.version = SAVE_VERSION
 		state.slot = 0
 		state.active_segment = ""
 		state.done_segments = {OPENER_SEGMENT: 1}
 	if state.get("version") != SAVE_VERSION:
-		return ERR_FILE_CORRUPT
+		return {}
 	var expected := _snapshot()
 	for key in expected:
 		if not state.has(key) or typeof(state[key]) != typeof(expected[key]):
-			return ERR_FILE_CORRUPT
-	_restore(state)
-	has_checkpoint = true
+			return {}
+	return state
+
+
+# ---------------------------------------------------------------------------
+# Restore points
+# ---------------------------------------------------------------------------
+func _restore_file(index: int) -> String:
+	var base := _restore_base if _restore_base != "" else _save_path.trim_suffix(".save")
+	return "%s.restore_%d.save" % [base, index]
+
+
+## Copies the campaign as it stands now (it must be saved: call this right after a commit).
+## `reason`: "checkpoint" | "big_choice" | "debt_wall" | "finale". `info`: what the calendar
+## knows ("location", "wall_in"); see calendar.gd restore_info(). Keeps the newest
+## SETTINGS.restore_points and deletes the rest.
+func make_restore_point(reason: String, info := {}) -> Error:
+	if load_error != OK or not has_checkpoint:
+		return ERR_UNAVAILABLE
+	var points := restore_points()
+	var serial := 1 if points.is_empty() else int(points[0].serial) + 1
+	var index := _free_restore_slot(points)
+	var meta := info.duplicate()
+	meta.merge({
+		"serial": serial,
+		"reason": reason,
+		"day": day,
+		"slot": slot,
+		"debt": rig_debt,
+		"saved_at": Time.get_datetime_string_from_system(false, true),
+	}, true)
+	var path := _restore_file(index)
+	var temporary := path + ".tmp"
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	var written := file.store_var({"version": RESTORE_VERSION, "meta": meta, "state": _snapshot()})
+	file.flush()
+	var error := file.get_error()
+	file.close()
+	if not written or error != OK:
+		DirAccess.remove_absolute(temporary)
+		return ERR_FILE_CANT_WRITE
+	error = DirAccess.rename_absolute(temporary, path)
+	if error != OK:
+		return error
+	trim_restore_points()
 	return OK
+
+
+## A file number not in use; when all are, the oldest one's.
+func _free_restore_slot(points: Array) -> int:
+	var used := {}
+	for point in points:
+		used[point.index] = true
+	for index in range(1, RESTORE_SLOTS + 1):
+		if not used.has(index):
+			return index
+	return points[-1].index
+
+
+## Every restore point on disk, newest first: its metadata plus "index" (the file number).
+## Unreadable files are left out.
+func restore_points() -> Array:
+	var out := []
+	for index in range(1, RESTORE_SLOTS + 1):
+		var data := _read_restore(index)
+		if not data.is_empty():
+			var meta: Dictionary = data.meta.duplicate()
+			meta["index"] = index
+			out.append(meta)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.serial) > int(b.serial))
+	return out
+
+
+func _read_restore(index: int) -> Dictionary:
+	var path := _restore_file(index)
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var data: Variant = file.get_var()
+	if not data is Dictionary or data.get("version") != RESTORE_VERSION 			or not data.get("meta") is Dictionary or not data.get("state") is Dictionary 			or not data.meta.has("serial"):
+		return {}
+	return data
+
+
+## Keeps the newest `keep` restore points (the setting, by default) and deletes the rest.
+func trim_restore_points(keep := -1) -> void:
+	if keep < 0:
+		keep = SETTINGS.restore_points
+	var points := restore_points()
+	for i in range(keep, points.size()):
+		DirAccess.remove_absolute(_restore_file(points[i].index))
+
+
+func clear_restore_points() -> void:
+	for index in range(1, RESTORE_SLOTS + 1):
+		DirAccess.remove_absolute(_restore_file(index))
+		DirAccess.remove_absolute(_restore_file(index) + ".tmp")
+
+
+## Replaces the campaign save with restore point file `index` and loads it. Everything
+## played since is gone; the other restore points stay. A broken campaign save is replaced too.
+func load_restore_point(index: int) -> Error:
+	var data := _read_restore(index)
+	if data.is_empty():
+		return ERR_FILE_NOT_FOUND
+	var state := _checked(data.state.duplicate(true))
+	if state.is_empty():
+		return ERR_FILE_CORRUPT
+	var previous := load_error
+	load_error = OK
+	var error := _commit(state)
+	if error != OK:
+		load_error = previous
+	return error
 
 
 func _snapshot() -> Dictionary:

@@ -123,7 +123,7 @@ func _check_title() -> void:
 	var title: Node = await _boot()
 	_check(title.name == &"Title" and _main.at_title, "a launch shows the title")
 	_check(not title.buttons.has("Continue"), "no save: no Continue")
-	_check(title.buttons["Load"].disabled, "Load is greyed out until the restore points")
+	_check(not title.buttons["Load"].disabled, "Load is open (restore points: restore_points_test)")
 	_check(not _main._phone_button.visible, "the title shows no phone")
 	title.buttons["Settings"].pressed.emit()
 	_check(title.page.name == &"Settings" and title.return_button.visible, "Settings opens on the right, with Return")

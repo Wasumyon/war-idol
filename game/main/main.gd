@@ -82,6 +82,7 @@ func show_title() -> void:
 	title.setup(GameState.has_checkpoint or GameState.load_error != OK)
 	title.continue_requested.connect(_leave_title.bind(false))
 	title.new_game_requested.connect(_leave_title.bind(true))
+	title.load_requested.connect(load_restore_point)
 	await _show(title, world)
 
 
@@ -107,6 +108,32 @@ func return_to_title() -> void:
 	get_tree().paused = false
 	GameState.reload_campaign()
 	await show_title()
+
+
+## Load (title or in-game menu, after its confirm): the restore point becomes the campaign
+## save and play resumes from it, as Continue would. What was on screen is dropped unsaved.
+func load_restore_point(index: int) -> void:
+	if transition.is_busy():
+		return
+	if dossier.is_open():
+		dossier.close()
+	get_tree().paused = false
+	if GameState.load_restore_point(index) != OK:
+		_say("That restore point could not be loaded.")
+		return
+	_say("")
+	at_title = false
+	current_id = ""
+	await _next()
+
+
+## A restore point copies the save just written: before a marked segment (from _start) or
+## at the start of every CHECKPOINT_EVERY-th day (from _complete). A failed write never
+## stops the game.
+func _make_restore_point(reason: String, seg: Dictionary) -> void:
+	var error := GameState.make_restore_point(reason, CALENDAR.restore_info(seg, GameState.day))
+	if error != OK:
+		push_warning("Restore point (%s) not written: %s" % [reason, error_string(error)])
 
 
 # ---------------------------------------------------------------------------
@@ -146,9 +173,13 @@ func _start(id: String) -> void:
 	if GameState.debug_first_shot and id == GameState.OPENER_SEGMENT:
 		await _complete(id, {})
 		return
-	await _save(func() -> Error: return GameState.begin_segment(id))
-	current_id = id
 	var seg := CALENDAR.segment(id)
+	var mark := CALENDAR.restore_mark(seg)
+	var fresh_start := GameState.active_segment != id
+	await _save(func() -> Error: return GameState.begin_segment(id))
+	if mark != "" and fresh_start:
+		_make_restore_point(mark, seg)
+	current_id = id
 	match str(seg.get("type", "")):
 		"skip":
 			await _complete(id, {})
@@ -168,8 +199,12 @@ func _start(id: String) -> void:
 func _complete(id: String, result: Dictionary) -> void:
 	var outputs := CALENDAR.outputs_for(id, result)
 	var used := CALENDAR.slots_used(id)
+	var day_before := GameState.day
 	await _save(func() -> Error: return GameState.complete_segment(id, outputs, used))
 	current_id = ""
+	if GameState.day != day_before and CALENDAR.is_checkpoint(GameState.day):
+		var fixed := CALENDAR.scripted_pending()
+		_make_restore_point("checkpoint", CALENDAR.segment(fixed) if fixed != "" else {})
 	await _next()
 
 

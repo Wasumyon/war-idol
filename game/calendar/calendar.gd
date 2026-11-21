@@ -86,6 +86,34 @@ static func is_checkpoint(day: int) -> bool:
 	return day % DATA.CHECKPOINT_EVERY == 0
 
 
+## A segment's restore mark (calendar_data.gd "restore"), or "" when it has none.
+static func restore_mark(seg: Dictionary) -> String:
+	var mark := str(seg.get("restore", ""))
+	return mark if mark in DATA.RESTORE_MARKS else ""
+
+
+## Days from `from_day` to the next debt wall (0 on the wall's day), or -1 if none is placed.
+static func days_to_wall(from_day: int, walls: Array = DATA.DEBT_WALLS) -> int:
+	for wall in walls:
+		if int(wall) >= from_day:
+			return int(wall) - from_day
+	return -1
+
+
+## What a restore point made before `seg` (or {} for none, in the hub) records about the
+## calendar: "location" (its place, else its title) and "wall_in" (days to the next wall).
+## A key is left out when the calendar has no data for it.
+static func restore_info(seg: Dictionary, from_day: int, walls: Array = DATA.DEBT_WALLS) -> Dictionary:
+	var info := {}
+	var where := str(seg.get("place", seg.get("title", "")))
+	if where != "":
+		info["location"] = where
+	var wall_in := days_to_wall(from_day, walls)
+	if wall_in >= 0:
+		info["wall_in"] = wall_in
+	return info
+
+
 static func slot_name() -> String:
 	return DATA.SLOT_NAMES[GameState.slot]
 
@@ -103,6 +131,8 @@ static func validate() -> PackedStringArray:
 			problems.append("%s: no scene at '%s'" % [id, source])
 		if type == "vn" and source != "" and not FileAccess.file_exists(source):
 			problems.append("%s: no script at '%s'" % [id, source])
+		if seg.has("restore") and restore_mark(seg) == "":
+			problems.append("%s: unknown restore mark '%s'" % [id, str(seg.restore)])
 	var seen := {}
 	for day in DATA.DAYS:
 		var slots: Dictionary = DATA.DAYS[day].get("slots", {})
@@ -120,4 +150,9 @@ static func validate() -> PackedStringArray:
 			problems.append("offers: unknown segment '%s'" % id)
 		elif seen.has(id):
 			problems.append("offers: '%s' is also scripted" % id)
+	var last := 0
+	for wall in DATA.DEBT_WALLS:
+		if wall <= last or wall > DATA.LAST_DAY:
+			problems.append("debt walls: day %d is out of order or past the last day" % wall)
+		last = wall
 	return problems

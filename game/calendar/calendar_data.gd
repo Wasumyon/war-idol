@@ -13,10 +13,19 @@ extends RefCounted
 ##   once      an offer that disappears after it is played
 ##   outputs   {flags, stats, followers, money} applied on completion
 ##   outcomes  result.outcome -> a further outputs dictionary
+##   place     optional: where it happens, for the Load screen (falls back to title)
+##   restore   optional: "big_choice" | "debt_wall" | "finale". A restore point is made
+##             when the segment starts, so loading it replays the segment from its start.
+##             (A restore point is also made at the start of every CHECKPOINT_EVERY-th day.)
+##             Ticket 008 step 7. No real segment is marked yet: story placement is Wesley's.
 ##
 ## DAYS  day -> {skip_hub, slots: {"day": [ids], "evening": [ids]}}.
 ##   A slot with a list is scripted and plays the list in order.
 ##   A slot with no list, and any day with no entry, is free: the player picks from OFFERS.
+##
+## DEBT_WALLS  optional: the days a debt wall falls on, in order. The Load screen shows the
+##   days to the next one. Empty until the calendar places the walls; the segment that plays
+##   a wall carries "restore": "debt_wall".
 ##
 ## Everything from Day 2 on is PLACEHOLDER content that proves the loop.
 
@@ -24,6 +33,8 @@ const LAST_DAY := 40
 const CHECKPOINT_EVERY := 5
 const SLOT_NAMES := ["Day", "Evening"]
 const SLOT_KEYS := ["day", "evening"]
+const RESTORE_MARKS := ["big_choice", "debt_wall", "finale"]
+const DEBT_WALLS: Array[int] = []
 
 const SEGMENTS := {
 	"d01_opener": {
