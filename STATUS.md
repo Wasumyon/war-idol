@@ -10,7 +10,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Ticket 009 built 2026-11-20 (new controls, one look per hazard action, split cap 5/60/1 in `Hazard.CAPS`, emitter box and blast hitboxes, `RouteDef.lane_weights`; test `runner_hazard_rules`). Next: ticket 010 (rev-up and ROUTE LOCKED), then playtest in a window; then hook followers and money into the payouts.
 - Story: loanshark raids ANANKE (Beat 28A) and LETHE (36A) added as proposed beats; Kathay is crew. Open questions are in the beats.
 - Stealth: ticket 006 (sprint and stamina, automatic crouch, sprint-only noise, ? and ! marks, hearts, fading crisis, sleepers), then ticket 007 (the three chase types, drones, Q chase lines, chase room). Then build step 4 (aim mode, takedown, Chip's distraction) in `docs/stealth_spec.md` §11.
-- Tunnel: ticket 011 (open), from a playtest: guards walk behind the pillars and crates in chambers 2–3, and vent worms drip blood (`docs/tunnel/design.md` §0, 2026-11-21). Fold both into the step 8 play check.
+- Tunnel: ticket 011 done 2026-11-21 (guards draw behind the pillars and crates in chambers 2–3; vent grates and worm clusters drip blood). Part of the step 8 play check below.
 - Tunnel port: step 8 next (Wesley's play check in a window), per `docs/tunnel_port_plan.md`. Step 7 done: F3 panel / F6 launches the tunnel from the hub (`debug_tunnel` on Main); not in the calendar; `tunnel_from_main` test covers the round trip.
 - Demo builds: the shell (`game/demo/`) and the tunnel web demo are built (2026-11-17); `tools/export_demo.ps1 tunnel` makes the zip. Next: Wesley tries it in a browser (below), then the runner demo, then stealth (`docs/demo_spec.md`, build order).
 - Ticket 001 (open): the default player name in code becomes Phoroneus.
@@ -26,6 +26,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Try the tunnel demo in a browser and compare it with the live itch.io page: run `powershell -File tools/export_demo.ps1 tunnel`, then `python -m http.server 8000 --directory build/demo/tunnel/web` (a web build will not run by double-clicking `index.html`), open http://localhost:8000, play to the end. Upload it yourself when happy (steps in the session report; itch.io: new page, HTML5, upload the zip from `build/demo/tunnel/`).
 - The feedback link for the demos' result screen: put the URL in `FEEDBACK_URL` in `game/demo/demo_shell.gd` (or give it to Claude).
 - Play the tunnel from F3 (or F6) in a window and sign off on the look (tunnel port step 8).
+  Also check ticket 011: a guard passing a pillar drops out of view and his light shows around it, not over it (say if he is hidden too long behind chamber 3's wide pillars); the player's own torch no longer lights chamber 2's pillars (chamber 3 already worked that way; one line in `player.tscn` if it looks wrong); the blood drops are small (about 2–5 px at zoom 1), so say whether they read in the dark (drop size is a constant in `vent_lunger.gd` / `tubeworm_cluster.gd`).
 - A yes or no on the outline's proposed beats and punchlist B10–B14.
 - Dossier spec §9 story points; stealth spec §10 points.
 - The open story items in the decisions log ("Still open").

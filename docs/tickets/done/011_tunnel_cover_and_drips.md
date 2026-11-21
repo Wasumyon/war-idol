@@ -1,6 +1,6 @@
 # Ticket 011 — tunnel: guards behind the cover, blood drips on the worms
 
-**For:** Codex (Astra)   **Written by:** Claude, 2026-11-21   **Status:** open
+**For:** Codex (Astra)   **Written by:** Claude, 2026-11-21   **Status:** done (built 2026-11-21: A 0868185, 46d1d61; B 56fb3c5, ee3d510; checked by Claude; play check owed)
 
 Two visual changes from a playtest. Neither changes gameplay: no rule, timing, collider or
 detection check moves. Build part A, commit, then part B.
