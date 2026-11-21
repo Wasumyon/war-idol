@@ -708,7 +708,7 @@ position = Vector2(2200, -1600)
 shape = SubResource("R_ceil")
 
 [node name="BridgeGuard" type="CharacterBody2D" parent="."]
-z_index = 1
+z_index = -2
 position = Vector2(2300, 0)
 script = ExtResource("s_guard")
 patrol_left = 950.0
@@ -719,7 +719,7 @@ chase_margin_left = 150.0
 chase_margin_right = 200.0
 
 [node name="BridgeGuard2" type="CharacterBody2D" parent="."]
-z_index = 1
+z_index = -2
 position = Vector2(3650, 0)
 script = ExtResource("s_guard")
 patrol_left = 2800.0

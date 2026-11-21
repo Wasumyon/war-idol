@@ -505,13 +505,13 @@ func _build() -> void:
 	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_outer_glow = Polygon2D.new()
 	_outer_glow.name = "OuterGlow"
+	# The glows share the guard's own z_index (no offset), so they draw behind the
+	# cover with him and never over the face of a pillar or crate.
 	_outer_glow.material = mat
-	_outer_glow.z_index = 2
 	add_child(_outer_glow)
 	_inner_glow = Polygon2D.new()
 	_inner_glow.name = "InnerGlow"
 	_inner_glow.material = mat
-	_inner_glow.z_index = 2
 	add_child(_inner_glow)
 
 	_lantern_light = PointLight2D.new()
@@ -552,7 +552,9 @@ func _build() -> void:
 	_alert_label.add_theme_constant_override("outline_size", 6)
 	_alert_label.position = Vector2(-8, -175)
 	_alert_label.pivot_offset = Vector2(8, 24)
-	_alert_label.z_index = 5
+	# Absolute z: the "?"/"!" stays above the cover and the player wherever the guard sits.
+	_alert_label.z_as_relative = false
+	_alert_label.z_index = 6
 	_alert_label.visible = false
 	var lmat: CanvasItemMaterial = CanvasItemMaterial.new()
 	lmat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
