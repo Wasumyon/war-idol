@@ -4,6 +4,11 @@ class_name HazardEmitter
 ## (tier 2 -> orange reticle), and fires a single dodge shot (magenta orb)
 ## straight down its lane at car height.
 
+## The hitbox is a box a little narrower than a lane and than the tower's art,
+## so a car centred in the next lane never touches it.
+const HIT_MARGIN := 1.0   # metres narrower than a lane
+const HIT_MAX_WIDTH := 3.0   # never wider than this (the art is 3.2)
+
 @export var type_name: String = "emitter"
 @export var tier: int = 2
 @export var value: float = 2.0
@@ -50,10 +55,15 @@ func _build() -> void:
 	add_child(muzzle)
 
 	var cs := CollisionShape3D.new()
-	var sh := SphereShape3D.new()
-	sh.radius = 3.0
+	var sh := BoxShape3D.new()
+	var w := hit_width()
+	sh.size = Vector3(w, 7.0, w)
 	cs.shape = sh
 	add_child(cs)
+
+
+func hit_width() -> float:
+	return minf(GameState.lane_width - HIT_MARGIN, HIT_MAX_WIDTH)
 
 
 func _process(delta: float) -> void:
