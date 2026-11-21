@@ -37,9 +37,9 @@ backgrounds, CGs and mission maps **16:9 landscape**; emblems **square 1:1**.
 - **Save to:** `characters/`
 
 ### Kathay — conspiracy broadcaster (working design, not final)
-- **Attach:** `characters/kathay_slate_blue_character_sheet.png`
-- **Prompt:** A small, bombastic young woman with messy slate-blue hair and an ahoge, amber eyes and a fanged grin; an oversized mustard-yellow jacket with spikes down the back over a black crop top; baggy plum harem trousers; chunky cream lace-up boots.
-- **Never:** the old green hair from the four-streamer lineup; mauve hair (a rejected study).
+- **Attach:** `characters/kathay-pearl-silver.png` (hair colour, decided 2026-11-21), `characters/kathay_slate_blue_character_sheet.png` (views, expressions and outfit only; its hair colour is retired, so say in the prompt to ignore it)
+- **Prompt:** A small, bombastic young woman with messy pearl-silver hair (cool and ashy, not blonde) and an ahoge, amber eyes and a fanged grin; an oversized mustard-yellow jacket with spikes down the back over a black crop top; baggy plum harem trousers; chunky cream lace-up boots.
+- **Never:** slate-blue hair (retired 2026-11-21: too close to Langley's navy); warm blonde hair (reads as Aysel); the cobalt-jacket / grey-trousers variant (rejected); the old green hair from the four-streamer lineup; mauve hair (a rejected study).
 - **Save to:** `characters/`
 
 ### Langley — mercenary streamer
