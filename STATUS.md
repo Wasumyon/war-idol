@@ -7,7 +7,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Story is written as it comes; ideas that turn up mid-build go to `docs/story_inbox.md`.
 
 ## Next
-- Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Next: build tickets 009 (hazard look, fairness, new controls) and 010 (rev-up and ROUTE LOCKED), then playtest in a window; then hook followers and money into the payouts.
+- Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Ticket 009 built 2026-11-20 (new controls, one look per hazard action, split cap 5/60/1 in `Hazard.CAPS`, emitter box and blast hitboxes, `RouteDef.lane_weights`; test `runner_hazard_rules`). Next: ticket 010 (rev-up and ROUTE LOCKED), then playtest in a window; then hook followers and money into the payouts.
 - Story: loanshark raids ANANKE (Beat 28A) and LETHE (36A) added as proposed beats; Kathay is crew. Open questions are in the beats.
 - Stealth: ticket 006 (sprint and stamina, automatic crouch, sprint-only noise, ? and ! marks, hearts, fading crisis, sleepers), then ticket 007 (the three chase types, drones, Q chase lines, chase room). Then build step 4 (aim mode, takedown, Chip's distraction) in `docs/stealth_spec.md` §11.
 - Tunnel port: step 8 next (Wesley's play check in a window), per `docs/tunnel_port_plan.md`. Step 7 done: F3 panel / F6 launches the tunnel from the hub (`debug_tunnel` on Main); not in the calendar; `tunnel_from_main` test covers the round trip.
@@ -17,6 +17,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Day 1 opening run: build order in `docs/chaac_run_spec.md` §10.
 
 ## Waiting on Wesley
+- Ticket 009: play a runner run (F3 panel, or a runner day) and check the controls (hold left click to duck, Q or the back thumb button to snap, S to brake) and the looks (magenta orb = dodge, cyan = duck, pale streak = ignore, rust = obstacle). The player's own things (streamer, hover glow, dash bubble, HUD rings) are now green, to keep them off magenta and cyan: say if that's wrong. The caps (5/60/1) and colours are provisional.
 - Ticket 008: play the menus in a window (launch → title; Esc in a scene; Settings sliders; mouse wheel up for History; Skip or hold Ctrl on a replayed scene), and Load: finish Day 4 (Rest twice), play on, then Esc → Load → the Day 5 entry; Settings → Restore points. Story-side, mark which segments get a `restore` mark and place the debt walls when the calendar locks. Note: the Tunnel still has its own Esc menu, and its volume slider moves the Master volume.
 - Review the three-view buggy concept sheet in `source_art/buggy-concept-sheet.png`.
 - Review the porcelain prop finish and two alternate colors in source_art/porcelain-prop-study.svg.

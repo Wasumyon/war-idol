@@ -1,6 +1,6 @@
 # Ticket 009 — runner: one look per hazard, fair hitboxes, new controls
 
-**For:** Codex (Sol)   **Written by:** Claude, 2026-11-20   **Status:** open
+**For:** Codex (Sol)   **Written by:** Claude, 2026-11-20   **Status:** done 2026-11-20 (built by Claude Opus; waits on Wesley's playtest)
 
 (The design doc's build order calls this "ticket 1".)
 
@@ -94,13 +94,14 @@ Codex's sandbox can't write `%APPDATA%`. Before running tests:
 then `powershell -File tools/run_tests.ps1`.
 
 ## Done when
-- [ ] In a run, a magenta orb means dodge, cyan means duck, a pale streak can be ignored.
-- [ ] Left click ducks, the back thumb button and Q snap, S brakes.
-- [ ] There can be lots of overhead fire, but never more than 5 car-lethal shots or 1 duck
+- [x] In a run, a magenta orb means dodge, cyan means duck, a pale streak can be ignored.
+      (Checked in rendered frames of a seeded run; Wesley's playtest still to come.)
+- [x] Left click ducks, the back thumb button and Q snap, S brakes.
+- [x] There can be lots of overhead fire, but never more than 5 car-lethal shots or 1 duck
       threat at once, and a drone's warning is always followed by a shot.
-- [ ] An emitter in the next lane never hits the car; a blast takes about one lane.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed; STATUS.md updated
+- [x] An emitter in the next lane never hits the car; a blast takes about one lane.
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed (26 tests)
+- [x] committed; STATUS.md updated
 
 ## Report back
 What changed, in plain words. How to check it in a run. Any number you think needs tuning,
