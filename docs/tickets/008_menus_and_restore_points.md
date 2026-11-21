@@ -1,6 +1,6 @@
 # Ticket 008 — title screen, in-game menu, settings, history, skip, restore points
 
-**For:** Claude Code   **Written by:** Claude, 2026-11-20   **Status:** open
+**For:** Claude Code   **Written by:** Claude, 2026-11-20   **Status:** built 2026-11-20, waiting on Wesley's playtest
 
 (Handed over as "ticket 003"; saved as 008 because `003_runner_spawn_sim.md` already has that number.)
 
@@ -103,8 +103,8 @@ its first line, with Skip making the read part quick.
 - [ ] The volume sliders work separately for music and effects, and settings survive a relaunch.
 - [ ] History shows earlier lines; Skip passes read lines and stops at new ones and at choices.
 - [ ] Restore points are made as Wesley decided, and Load restores one.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed; STATUS.md updated
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed; STATUS.md updated
 
 ## Report back
 What changed, in plain words, and how to try each piece in the game. Any question you stopped on.

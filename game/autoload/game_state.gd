@@ -385,7 +385,11 @@ func _read_restore(index: int) -> Dictionary:
 	if file == null:
 		return {}
 	var data: Variant = file.get_var()
-	if not data is Dictionary or data.get("version") != RESTORE_VERSION 			or not data.get("meta") is Dictionary or not data.get("state") is Dictionary 			or not data.meta.has("serial"):
+	if not data is Dictionary or data.get("version") != RESTORE_VERSION:
+		return {}
+	if not data.get("meta") is Dictionary or not data.get("state") is Dictionary:
+		return {}
+	if not data.meta.has("serial"):
 		return {}
 	return data
 
