@@ -6,6 +6,7 @@ class_name Tracer
 var target: Fighter
 var speed := 40.0
 var team_color := Color(1, 1, 1)
+var lethal := false # the deciding shot of a fight (see BattlePocket)
 var _life := 3.0
 
 
@@ -29,7 +30,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var to := target.global_position - global_position
 	if to.length() < 0.7:
-		target.take_hit()
+		target.take_hit(lethal)
 		queue_free()
 		return
 	global_position += to.normalized() * speed * delta

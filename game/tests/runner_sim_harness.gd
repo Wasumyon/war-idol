@@ -42,7 +42,9 @@ class ObservedSpawner extends LaneSpawner:
 				pocket_clusters[child.get_instance_id()] = cluster_count
 
 
-func simulate(def: RouteDef, seed: int, seconds: float) -> Dictionary:
+## speed is the fake rig's speed; on_frame (optional) is called each physics frame with the
+## FakePlayer, the spawner and the run, for tests that watch the world.
+func simulate(def: RouteDef, seed: int, seconds: float, speed := SPEED, on_frame := Callable()) -> Dictionary:
 	# Start between frames so every seed gets the same initial frame ordering.
 	await get_tree().process_frame
 	var run := SimRun.new()
@@ -51,6 +53,7 @@ func simulate(def: RouteDef, seed: int, seconds: float) -> Dictionary:
 	run.rng.seed = seed
 	add_child(run)
 	var player := FakePlayer.new()
+	player.speed = speed
 	run.add_child(player)
 	player.add_to_group("player")
 	var spawner := ObservedSpawner.new()
@@ -63,6 +66,8 @@ func simulate(def: RouteDef, seed: int, seconds: float) -> Dictionary:
 	var busy_frames := 0
 	for frame in frames:
 		await get_tree().physics_frame
+		if on_frame.is_valid():
+			on_frame.call(player, spawner, run)
 		# physics_frame precedes this tick's physics callbacks. It sees the previous
 		# idle frame's completed spawn calls, including anything queued for deletion.
 		var pockets := get_tree().get_nodes_in_group("pocket")

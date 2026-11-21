@@ -23,6 +23,13 @@ enum Behavior { HOLD, APPROACH }
 var rng: RandomNumberGenerator
 var target: Fighter
 var tier := 2
+## A fight is decided by one deciding shot, timed by its BattlePocket so the kill lands in frame.
+## Until then ordinary hits wear a fighter down to 1 HP and no further.
+var spared := false
+## The loser of its fight: its death is held for the deciding shot. kill_eta is the pocket's
+## estimate, in seconds, of when that shot lands (INF when unknown).
+var doomed := false
+var kill_eta := INF
 var _cool := 0.0
 
 
@@ -76,8 +83,17 @@ func _fire() -> void:
 	t.team_color = team_color
 
 
-func take_hit() -> void:
-	hp -= 1
+## Fighters whose death is coming soon: the off-screen cue points at these.
+func kill_coming() -> bool:
+	return doomed and hp <= 2
+
+
+func take_hit(lethal := false) -> void:
+	if spared and not lethal and hp <= 1:
+		return
+	hp = 0 if lethal else hp - 1
+	if spared and not lethal:
+		hp = maxi(hp, 1)
 	if hp <= 2:
 		tier = 3
 		value = 3.0
