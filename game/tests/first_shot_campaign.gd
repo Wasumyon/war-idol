@@ -246,6 +246,7 @@ func _boot() -> Node:
 	if is_instance_valid(_main):
 		_main.free()
 	_main = MAIN.instantiate()
+	_main.skip_title = true
 	get_tree().root.add_child(_main)
 	return await _main.shown
 

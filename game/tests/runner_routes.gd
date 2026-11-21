@@ -260,6 +260,7 @@ func _check_debug_runner() -> void:
 	GameState.debug_first_shot = false
 	GameState.jump_to_day(2)
 	var main: Node = load("res://main/main.tscn").instantiate()
+	main.skip_title = true
 	get_tree().root.add_child.call_deferred(main)
 	var hub: Node = await main.shown
 	_check(hub.name == &"Hub", "debug runner begins from the hub")

@@ -28,6 +28,7 @@ func _run() -> void:
 	GameState.debug_first_shot = false
 	GameState.jump_to_day(2)
 	var main: Node = MAIN.instantiate()
+	main.skip_title = true
 	get_tree().root.add_child(main)
 	var hub: Node = await main.shown
 	_check(hub.name == &"Hub", "Main opens on the hub")

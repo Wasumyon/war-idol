@@ -17,6 +17,8 @@ var _save_path := "user://campaign.save"
 var has_checkpoint := false
 var load_error := OK
 var debug_first_shot := false
+## The state a new game starts from, taken at launch before the save is read.
+var _fresh := {}
 
 var stats := {
 	"hype": 0,
@@ -80,6 +82,7 @@ func current_chapter() -> String:
 
 
 func _ready() -> void:
+	_fresh = _snapshot()
 	get_tree().node_added.connect(_route_sound)
 	SETTINGS.load_and_apply()
 	var args := OS.get_cmdline_user_args()
@@ -148,6 +151,20 @@ func repay_first_installment() -> Error:
 	state.rig_debt = rig_debt - FIRST_INSTALLMENT
 	state.first_installment_paid = true
 	return _commit(state)
+
+
+## New Game: the fresh state, written over the old campaign (a broken one included).
+func new_campaign() -> Error:
+	load_error = OK
+	return _commit(_fresh.duplicate(true))
+
+
+## Forgets what is in memory and reads the save again. Main Menu does this, so the
+## effects of a half-played scene never reach the save; Continue replays that scene.
+func reload_campaign() -> void:
+	_restore(_fresh.duplicate(true))
+	has_checkpoint = false
+	load_error = load_campaign()
 
 
 func begin_segment(id: String) -> Error:

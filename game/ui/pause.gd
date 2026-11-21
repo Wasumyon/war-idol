@@ -49,7 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open() -> void:
-	if get_parent().transition.is_busy():
+	if get_parent().transition.is_busy() or get_parent().at_title:
 		return
 	show()
 	get_tree().paused = true

@@ -18,6 +18,7 @@ const HUB_SCENE := preload("res://hub/hub.tscn")
 const PHONE := preload("res://ui/phone.gd")
 const DOSSIER_DATA := preload("res://dossier/dossier_data.gd")
 const OPENING_SEGMENT := "d01_opening"
+const TITLE := preload("res://title/title.gd")
 
 @onready var world: Node = $World
 @onready var story: CanvasLayer = $Story
@@ -28,6 +29,9 @@ const OPENING_SEGMENT := "d01_opening"
 
 var current: Node          ## the hub or the segment on screen
 var current_id := ""       ## the segment in play; "" in the hub
+var at_title := false      ## the title screen is up (or fading in)
+## --skip-title (after "--" on the command line) goes straight to the calendar. Tests set it.
+var skip_title := "--skip-title" in OS.get_cmdline_user_args()
 
 var _notice: Label
 var _phone: Control
@@ -57,12 +61,52 @@ func _ready() -> void:
 			push_error("Dossier: " + problem)
 		for warning in DOSSIER_DATA.warnings():
 			push_warning("Dossier: " + warning)
-	_next.call_deferred()
+	if skip_title:
+		_next.call_deferred()
+	else:
+		show_title.call_deferred()
 
 
 func _input(event: InputEvent) -> void:
 	if _notice.visible and event is InputEventMouseButton and event.pressed:
 		_clicked.emit()
+
+
+# ---------------------------------------------------------------------------
+# The title screen
+# ---------------------------------------------------------------------------
+func show_title() -> void:
+	at_title = true
+	current_id = ""
+	var title := TITLE.new()
+	title.setup(GameState.has_checkpoint or GameState.load_error != OK)
+	title.continue_requested.connect(_leave_title.bind(false))
+	title.new_game_requested.connect(_leave_title.bind(true))
+	await _show(title, world)
+
+
+func _leave_title(new_game: bool) -> void:
+	if not at_title or transition.is_busy():
+		return
+	if new_game:
+		await _save(GameState.new_campaign)
+	elif GameState.load_error != OK:
+		_say("The campaign save could not be loaded. New Game starts over.")
+		return
+	at_title = false
+	await _next()
+
+
+## The in-game menu's Main Menu. The save still names the segment in play, so Continue
+## replays it from its start; whatever it changed in memory is thrown away.
+func return_to_title() -> void:
+	if at_title:
+		return
+	if dossier.is_open():
+		dossier.close()
+	get_tree().paused = false
+	GameState.reload_campaign()
+	await show_title()
 
 
 # ---------------------------------------------------------------------------
@@ -164,7 +208,7 @@ func _show(node: Node, parent: Node) -> void:
 			current.get_parent().remove_child(current)
 			current.queue_free()
 		current = node
-		_refresh_phone(parent == world and current_id == "")
+		_refresh_phone(parent == world and current_id == "" and not at_title)
 		parent.add_child(node))
 	shown.emit(node)
 
@@ -213,7 +257,7 @@ func debug_skip() -> void:
 ## used and no outputs are paid. Only from the hub. When it finishes, Main asks the calendar
 ## again, which (the slot being untouched) shows the hub.
 func debug_tunnel() -> void:
-	if current_id != "" or transition.is_busy():
+	if current_id != "" or transition.is_busy() or at_title:
 		return
 	current_id = "debug:tunnel"
 	var node: Node = load("res://minigames/tunnel/tunnel_segment.tscn").instantiate()
@@ -254,7 +298,7 @@ func debug_toggle_bend() -> void:
 
 
 func debug_jump(day: int) -> void:
-	if transition.is_busy():
+	if transition.is_busy() or at_title:
 		return
 	await _save(func() -> Error: return GameState.jump_to_day(day))
 	current_id = ""
@@ -266,7 +310,7 @@ func debug_toggle_flag(flag: String) -> void:
 		return
 	GameState.set_flag(flag, not GameState.has_flag(flag))
 	await _save(GameState.save_campaign)
-	if current_id == "":
+	if current_id == "" and not at_title:
 		_next()
 
 

@@ -7,8 +7,12 @@ extends Node
 const VN_SCENE := preload("res://story/vn.tscn")
 const SETTINGS := preload("res://ui/settings.gd")
 const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
+const MAIN := preload("res://main/main.tscn")
 
 var _failures := 0
+var _main: Node
+var _fresh: Dictionary
+var _save_path := ""
 
 
 func _ready() -> void:
@@ -18,10 +22,17 @@ func _ready() -> void:
 func _run() -> void:
 	await _check_buses()
 	_check_settings()
-	_finish()
+	_use_temp_save()
+	await _check_title()
+	await _finish()
 
 
 func _finish() -> void:
+	await get_tree().process_frame
+	if is_instance_valid(_main):
+		_main.free()
+	get_tree().paused = false
+	DirAccess.remove_absolute(_save_path)
 	print("Menus test: %d failure(s)" % _failures)
 	get_tree().quit(int(_failures > 0))
 
@@ -80,6 +91,68 @@ func _check_settings() -> void:
 	SETTINGS.path = real_path
 	SETTINGS.volume = {"master": 1.0, "music": 1.0, "sfx": 1.0}
 	SETTINGS.load_and_apply()
+
+
+func _use_temp_save() -> void:
+	var defaults: Node = GameState.get_script().new()
+	_fresh = defaults._snapshot()
+	defaults.free()
+	_save_path = OS.get_temp_dir().path_join("war-idol-menus-test-%d.save" % OS.get_process_id())
+	DirAccess.remove_absolute(_save_path)
+	GameState._save_path = _save_path
+	GameState.debug_first_shot = false
+	GameState.reload_campaign()
+
+
+## A relaunch (without --skip-title): a new Main over whatever the save holds.
+func _boot(skip_title := false) -> Node:
+	await get_tree().process_frame
+	if is_instance_valid(_main):
+		_main.free()
+	GameState.reload_campaign()
+	_main = MAIN.instantiate()
+	_main.skip_title = skip_title
+	get_tree().root.add_child(_main)
+	return await _main.shown
+
+
+func _check_title() -> void:
+	var title: Node = await _boot()
+	_check(title.name == &"Title" and _main.at_title, "a launch shows the title")
+	_check(not title.buttons.has("Continue"), "no save: no Continue")
+	_check(title.buttons["Load"].disabled, "Load is greyed out until the restore points")
+	_check(not _main._phone_button.visible, "the title shows no phone")
+	title.buttons["Settings"].pressed.emit()
+	_check(title.page.name == &"Settings" and title.return_button.visible, "Settings opens on the right, with Return")
+	title.return_button.pressed.emit()
+	_check(title.at_home() and not title.return_button.visible, "Return goes back to the title art")
+	title.buttons["New Game"].pressed.emit()
+	var opener: Node = await _main.shown
+	_check(opener.name == &"Opener" and not _main.at_title, "New Game with no save starts at the cold open")
+	_check(FileAccess.file_exists(_save_path), "New Game writes the save")
+
+	# A save that has moved on: Day 2.
+	_check(GameState.jump_to_day(2) == OK, "move the save to Day 2")
+	title = await _boot()
+	_check(title.buttons.has("Continue"), "a save: Continue shows")
+	title.buttons["Continue"].pressed.emit()
+	var hub: Node = await _main.shown
+	_check(hub.name == &"Hub" and GameState.day == 2, "Continue resumes the save")
+
+	title = await _boot()
+	title.buttons["New Game"].pressed.emit()
+	var box: Node = title.get_node_or_null("Confirm")
+	if _check(box != null, "New Game over a save asks first"):
+		box.no_button.pressed.emit()
+		await get_tree().process_frame
+		_check(GameState.day == 2 and _main.current == title, "saying no keeps the save")
+		title.buttons["New Game"].pressed.emit()
+		title.get_node("Confirm").yes_button.pressed.emit()
+		opener = await _main.shown
+		_check(opener.name == &"Opener" and GameState.day == 1 and GameState.segment_done("d01_opener") == false,
+			"saying yes starts fresh")
+	var skipped: Node = await _boot(true)
+	_check(skipped.name == &"Opener", "--skip-title goes straight to the calendar")
 
 
 func _check(condition: bool, message: String) -> bool:
