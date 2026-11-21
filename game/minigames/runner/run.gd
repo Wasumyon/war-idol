@@ -41,6 +41,11 @@ const VIG_BASE := 0.22
 const VIG_LOCK := 0.60
 const VIG_RATE := 3.5
 
+# Edge bump (player_craft.gd emits edge_bumped): a short camera shake, the lock flash, a sound.
+const SHAKE_TIME := 0.25
+const SHAKE_AMOUNT := 0.35
+const BUMP_SFX := "res://assets/sfx/bump_thunk.ogg" # sound slot: no file yet, so it stays silent
+
 var route_def: RouteDef
 var rng: RandomNumberGenerator
 var start_t := 0.0
@@ -49,6 +54,10 @@ var restart := false # set by the segment on R: the shorter rev-up
 var rev_up_active := false
 var rev_up_t := 0.0
 var rev_up_length := 0.0
+var _chat: RevUpChat
+var _lock: RouteLock
+var _shake := 0.0
+var _bump_player: AudioStreamPlayer
 var debug_run := false
 var elapsed := 0.0
 var _debug_label: Label
@@ -92,7 +101,11 @@ func _ready() -> void:
 	shields = route_def.start_shields
 	_stage_def = route_def
 	_start_z = player.global_position.z
+	player.edge_bumped.connect(_on_edge_bumped)
 	_apply_look()
+	_lock = RouteLock.new()
+	add_child(_lock)
+	_lock.setup(player, $LaneLines.material, route_def.lock_color)
 	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
@@ -150,6 +163,8 @@ func update_bend_visuals() -> void:
 	bend.apply_material($LaneLines.material)
 	$BendVisuals.apply($Spawner, bend)
 	$Backdrop.apply_bend(bend)
+	if _lock != null:
+		_lock.apply_bend(bend)
 
 
 func debug_toggle_bend() -> void:
@@ -169,11 +184,16 @@ func _begin_rev_up() -> void:
 	player.rev_up = true
 	player.rev_scale = route_def.rev_up_start_speed
 	player.speed = player.base_speed * player.rev_scale
+	_chat = RevUpChat.new()
+	$HUD.add_child(_chat)
+	_chat.start(route_def.rev_up_lines, rev_up_length)
+	_lock.begin_rev_up()
 
 
 func _step_rev_up(delta: float) -> void:
 	rev_up_t = minf(rev_up_length, rev_up_t + delta)
 	var p := rev_up_t / rev_up_length
+	_lock.set_progress(p)
 	player.rev_scale = lerpf(route_def.rev_up_start_speed, 1.0, p * p * (3.0 - 2.0 * p))
 	if rev_up_t >= rev_up_length:
 		_finish_rev_up()
@@ -181,12 +201,40 @@ func _step_rev_up(delta: float) -> void:
 
 func _finish_rev_up() -> void:
 	rev_up_active = false
+	_chat.finish()
+	_lock.finish()
 	player.rev_up = false
 	player.rev_scale = 1.0
 	run_timer.start(route_def.duration - elapsed)
 
 
+func _on_edge_bumped(side: int) -> void:
+	_shake = SHAKE_TIME
+	_lock.flash(side)
+	if _bump_player == null and ResourceLoader.exists(BUMP_SFX):
+		_bump_player = AudioStreamPlayer.new()
+		_bump_player.stream = load(BUMP_SFX)
+		_bump_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		add_child(_bump_player)
+	if _bump_player != null:
+		_bump_player.play()
+
+
+func _update_shake(delta: float) -> void:
+	_shake = maxf(0.0, _shake - delta)
+	var k := _shake / SHAKE_TIME
+	cam.h_offset = rng_shake() * SHAKE_AMOUNT * k
+	cam.v_offset = rng_shake() * SHAKE_AMOUNT * k
+
+
+## Shake uses its own noise, so it never disturbs the run's seeded random stream.
+func rng_shake() -> float:
+	return randf_range(-1.0, 1.0)
+
+
 func _physics_process(delta: float) -> void:
+	if _chat != null:
+		_chat.tick(delta)
 	if not run_active:
 		return
 	if rev_up_active:
@@ -194,6 +242,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		elapsed = minf(route_def.duration, elapsed + delta)
 	_iframe = max(0.0, _iframe - delta)
+	_update_shake(delta)
 
 	# --- zoom (right mouse) ---
 	_zoom = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
@@ -314,6 +363,8 @@ func _end_run() -> void:
 	run_active = false
 	rev_up_active = false
 	player.rev_up = false
+	cam.h_offset = 0.0
+	cam.v_offset = 0.0
 	run_timer.stop()
 	player.alive = false
 	reticle.set_state(Vector2(-1000, -1000), 0, 1.0, RETICLE_W)

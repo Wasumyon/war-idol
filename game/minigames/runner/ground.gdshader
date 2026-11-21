@@ -17,6 +17,12 @@ uniform float bend_scale = 0.0;
 uniform float cam_z = 0.0;
 uniform bool lane_line = false;
 uniform vec3 lane_color : source_color = vec3(0.22, 0.22, 0.24);
+// ROUTE LOCKED (route_lock.gd): the lane lines draw in from the rig forward and glow in the
+// visor colour. reveal_len < 0 means fully drawn and unlocked-looking (the normal state).
+uniform float reveal_origin_z = 0.0;
+uniform float reveal_len = -1.0;
+uniform vec3 lock_color : source_color = vec3(0.45, 1.0, 0.55);
+uniform float lock_mix = 0.0;
 
 varying vec3 world_pos;
 
@@ -46,7 +52,11 @@ void fragment() {
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.1;
 	if (lane_line) {
-		ALBEDO = lane_color;
+		if (reveal_len >= 0.0 && reveal_origin_z - world_pos.z > reveal_len) {
+			discard;
+		}
+		ALBEDO = mix(lane_color, lock_color, lock_mix);
+		EMISSION = lock_color * lock_mix * 1.2;
 		SPECULAR = 0.5;
 	}
 }

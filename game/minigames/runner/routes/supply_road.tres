@@ -12,6 +12,8 @@ point_count = 12
 [resource]
 script = ExtResource("1_def")
 zone_id = "supply_road"
+; placeholder chat lines: Wesley writes the real ones
+rev_up_lines = Array[String](["mothrunner: supply road again, the one with the drones", "kessel_k: chip pls dont click to shoot, its the thumb button or Q", "dronefan88: hold left click to duck the lasers", "pipe_dream: S brakes btw", "ioglow: lock the lanes first, then we roll"])
 display_name = "Supply road"
 sky_texture = ExtResource("2_sky")
 far_texture = ExtResource("3_far")

@@ -1,6 +1,6 @@
 # Ticket 010 — runner: the rev-up and ROUTE LOCKED
 
-**For:** Codex (Astra)   **Written by:** Claude, 2026-11-20   **Status:** open
+**For:** Codex (Astra)   **Written by:** Claude, 2026-11-20   **Status:** done (built 2026-11-21 by a Claude Sonnet session; playtest owed, see STATUS.md)
 
 (The design doc's build order calls this "ticket 5". It can be built alongside ticket 009;
 the two touch different parts of `run.gd`, so build one, commit, then the other.)
@@ -74,13 +74,13 @@ Codex's sandbox can't write `%APPDATA%`. Before running tests:
 then `powershell -File tools/run_tests.ps1`.
 
 ## Done when
-- [ ] A run starts with the rig speeding up, chat scrolling, lanes drawing in, X's on the
+- [x] A run starts with the rig speeding up, chat scrolling, lanes drawing in, X's on the
       shoulders and ROUTE LOCKED blinking three times; then hazards begin.
-- [ ] A restart has a shorter rev-up; the timer only runs after it.
-- [ ] Steering into the edge bumps the rig and flashes the lock.
-- [ ] Nothing from the overlay covers the lanes or the aim spots.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed; STATUS.md updated
+- [x] A restart has a shorter rev-up; the timer only runs after it.
+- [x] Steering into the edge bumps the rig and flashes the lock.
+- [x] Nothing from the overlay covers the lanes or the aim spots.
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed; STATUS.md updated
 
 ## Report back
 What changed, in plain words. How to see it in a run. Any question you stopped on.
