@@ -79,6 +79,17 @@ its first line, with Skip making the read part quick.
 
 ### Wesley's answers
 (recorded before step 7 is built)
+1. All four (2026-11-20): every 5-day checkpoint, before big-choice scenes, before each debt
+   wall, and before the finale. The calendar has no marks yet for big choices, debt walls or the
+   finale: step 7 adds an optional per-segment mark in `calendar_data.gd` and the code that makes a
+   restore point when it sees one; only the 5-day checkpoint fires until scenes are marked.
+2. Three by default. Settings gets a choice of 3 to 6 (Wesley's idea). Lowering it keeps the newest.
+3. Each entry shows: location, day, time slot, days to the next debt wall and the debt left, plus
+   the real-world save date and time small in the corner. Fields with no data yet (no location or
+   debt walls in the calendar so far) are left off, not shown as blanks. Location for now is the
+   next segment's place or title from the calendar. The ticking debt (usury) idea goes to
+   `docs/story_inbox.md`, not this ticket: the Load screen shows the debt as it stood at that save.
+4. Yes: "Go back to Day N? Everything after this point will be lost." with Load / Cancel.
 
 ## Done when
 - [ ] Launch shows the title; Continue resumes; New Game starts fresh.

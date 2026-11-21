@@ -18,3 +18,4 @@ Format: `- YYYY-MM-DD (while working on …): the idea, in Wesley's words.`
   C: Hey! That's because it so rarely happens!
   MC: hahah, yeah yeah.
 - 2026-11-19 (while setting up the image reference index): Langley's outfit changes as she warms up. "perhaps she wears the gorget/top instead of the full T after she becomes more friends with Chip, and chip helps her get out of her shell more." (Sheets: `source_art/characters/langley-character-sheets.webp`, top left = the full leotard, top right = the chest plate and crop top.)
+- 2026-11-20 (while answering the restore-point questions, ticket 008): "a ticking up debt due to usury/inflation would be funny like the debt clock IRL - when applicable". A live debt clock that keeps climbing with interest. (Chip already points at "the debt clock" in the 2026-11-17 draft above.)
