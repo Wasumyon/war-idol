@@ -167,6 +167,7 @@ func _exit_tree() -> void:
 		DirAccess.remove_absolute(_read_path)
 	if _restore_base.contains("restore-test-"):
 		clear_restore_points()
+		clear_manual_saves()
 
 
 func advance_chapter() -> Error:
@@ -333,12 +334,20 @@ func make_restore_point(reason: String, info := {}) -> Error:
 		"debt": rig_debt,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
 	}, true)
-	var path := _restore_file(index)
+	var error := _write_slot(_restore_file(index), meta, _snapshot())
+	if error != OK:
+		return error
+	trim_restore_points()
+	return OK
+
+
+## Writes one save-slot file (restore point or manual save) through a temp file and a rename.
+func _write_slot(path: String, meta: Dictionary, state: Dictionary) -> Error:
 	var temporary := path + ".tmp"
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
-	var written := file.store_var({"version": RESTORE_VERSION, "meta": meta, "state": _snapshot()})
+	var written := file.store_var({"version": RESTORE_VERSION, "meta": meta, "state": state})
 	file.flush()
 	var error := file.get_error()
 	file.close()
@@ -347,9 +356,8 @@ func make_restore_point(reason: String, info := {}) -> Error:
 		return ERR_FILE_CANT_WRITE
 	error = DirAccess.rename_absolute(temporary, path)
 	if error != OK:
-		return error
-	trim_restore_points()
-	return OK
+		DirAccess.remove_absolute(temporary)
+	return error
 
 
 ## A file number not in use; when all are, the oldest one's.
@@ -378,7 +386,11 @@ func restore_points() -> Array:
 
 
 func _read_restore(index: int) -> Dictionary:
-	var path := _restore_file(index)
+	return _read_slot(_restore_file(index))
+
+
+## A slot file's {version, meta, state}, or {} if it is missing or unusable.
+func _read_slot(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -412,7 +424,76 @@ func clear_restore_points() -> void:
 ## Replaces the campaign save with restore point file `index` and loads it. Everything
 ## played since is gone; the other restore points stay. A broken campaign save is replaced too.
 func load_restore_point(index: int) -> Error:
-	var data := _read_restore(index)
+	return _load_slot_data(_read_restore(index))
+
+
+## Manual saves (ticket 013): MANUAL_SLOTS numbered files beside the restore points
+## (<base>.manual_N.save), same format, never rotated or trimmed. A manual save copies the
+## campaign save on disk, which is written when a segment starts and ends, so one made
+## mid-scene or mid-run holds the start of that segment.
+const MANUAL_SLOTS := 6
+
+
+func _manual_file(number: int) -> String:
+	var base := _restore_base if _restore_base != "" else _save_path.trim_suffix(".save")
+	return "%s.manual_%d.save" % [base, number]
+
+
+## Saves the campaign into manual slot `number` (1 to MANUAL_SLOTS), replacing what was there.
+## `info`: what the calendar knows about the segment in play ("location", "wall_in").
+func save_manual(number: int, info := {}) -> Error:
+	if number < 1 or number > MANUAL_SLOTS:
+		return ERR_PARAMETER_RANGE_ERROR
+	if load_error != OK or not has_checkpoint:
+		return ERR_UNAVAILABLE
+	var file := FileAccess.open(_save_path, FileAccess.READ)
+	if file == null:
+		return FileAccess.get_open_error()
+	var state := _checked(file.get_var())
+	file.close()
+	if state.is_empty():
+		return ERR_FILE_CORRUPT
+	var meta := info.duplicate()
+	meta.merge({
+		"serial": int(Time.get_unix_time_from_system()),
+		"reason": "manual",
+		"day": state.day,
+		"slot": state.slot,
+		"debt": state.rig_debt,
+		"saved_at": Time.get_datetime_string_from_system(false, true),
+	}, true)
+	return _write_slot(_manual_file(number), meta, state)
+
+
+## One entry per manual slot, in order: its metadata plus "index" (the slot number), or
+## {} for an empty slot.
+func manual_saves() -> Array:
+	var out := []
+	for number in range(1, MANUAL_SLOTS + 1):
+		var data := _read_slot(_manual_file(number))
+		if data.is_empty():
+			out.append({})
+		else:
+			var meta: Dictionary = data.meta.duplicate()
+			meta["index"] = number
+			out.append(meta)
+	return out
+
+
+func clear_manual_saves() -> void:
+	for number in range(1, MANUAL_SLOTS + 1):
+		DirAccess.remove_absolute(_manual_file(number))
+		DirAccess.remove_absolute(_manual_file(number) + ".tmp")
+
+
+## Replaces the campaign save with manual slot `number`; every other save stays.
+func load_manual(number: int) -> Error:
+	if number < 1 or number > MANUAL_SLOTS:
+		return ERR_FILE_NOT_FOUND
+	return _load_slot_data(_read_slot(_manual_file(number)))
+
+
+func _load_slot_data(data: Dictionary) -> Error:
 	if data.is_empty():
 		return ERR_FILE_NOT_FOUND
 	var state := _checked(data.state.duplicate(true))
