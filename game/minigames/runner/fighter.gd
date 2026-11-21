@@ -39,23 +39,77 @@ func _ready() -> void:
 	_cool = rng.randf_range(0.1, fire_interval) if rng != null else randf_range(0.1, fire_interval)
 
 
+const MODEL := "res://minigames/runner/droneEdited20.glb"
+const MODEL_SIZE := 3.6 # the drone model's longest side, in metres (the cubes were 3 m)
+
+var _model: Node3D
+
+
+## The look: the game's drone model, tinted by team colour (pale olive and orange; never the
+## magenta or cyan of the hazard looks). Logic, hitbox and groups are the old fighter's.
 func _build() -> void:
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(3.0, 3.0, 3.0)
-	mesh.mesh = box
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = team_color
-	mat.emission_enabled = true
-	mat.emission = team_color * 0.18
-	mesh.material_override = mat
-	add_child(mesh)
+	var ps := load(MODEL) as PackedScene
+	if ps != null:
+		_model = ps.instantiate() as Node3D
+		add_child(_model)
+		var box := _model_aabb(_model)
+		var k := MODEL_SIZE / maxf(0.001, maxf(box.size.x, maxf(box.size.y, box.size.z)))
+		_model.scale = Vector3.ONE * k
+		_model.position = -(box.position + box.size * 0.5) * k
+		_tint_model(_model)
+		var ap := _model.get_node_or_null("AnimationPlayer")
+		if ap is AnimationPlayer:
+			(ap as AnimationPlayer).play("idle")
+	else:
+		var mesh := MeshInstance3D.new()
+		var cube := BoxMesh.new()
+		cube.size = Vector3(3.0, 3.0, 3.0)
+		mesh.mesh = cube
+		mesh.material_override = _team_material()
+		add_child(mesh)
 
 	var cs := CollisionShape3D.new()
 	var sh := BoxShape3D.new()
 	sh.size = Vector3(3.3, 3.3, 3.3)
 	cs.shape = sh
 	add_child(cs)
+
+
+func _team_material() -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = team_color
+	mat.emission_enabled = true
+	mat.emission = team_color * 0.18
+	return mat
+
+
+func _tint_model(root: Node) -> void:
+	for child in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := child as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for i in mi.mesh.get_surface_count():
+			var src := mi.get_active_material(i)
+			var m: BaseMaterial3D = (src as BaseMaterial3D).duplicate() if src is BaseMaterial3D else StandardMaterial3D.new()
+			m.albedo_color = team_color
+			m.emission_enabled = true
+			m.emission = team_color * 0.18
+			mi.set_surface_override_material(i, m)
+
+
+## The model's meshes' bounds in the model's own frame (before it is scaled or moved).
+static func _model_aabb(root: Node3D) -> AABB:
+	var inv := root.global_transform.affine_inverse()
+	var acc := AABB()
+	var started := false
+	for n in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var a: AABB = inv * (mi.global_transform * mi.mesh.get_aabb())
+		acc = a if not started else acc.merge(a)
+		started = true
+	return acc
 
 
 func _physics_process(delta: float) -> void:
