@@ -214,9 +214,9 @@ money, pamphlets and soundbites (bible, Act 1).
 ### Beat 28A: ANANKE — The Loanshark's Raids Begin *(proposed; placement open, days 24–27)*
 - **Source:** the author, 2026-11-20. Mechanics: `stealth_spec.md` §5 (the job); `game_design.md` THE DAY > THE OPENING CYCLES (the loanshark).
 - **Action:** The loanshark's big secret raids start here and run through the last third of the game. ARGUS (the audition, days 6–10) was the test; **ANANKE** is the first of the big ones, a story stealth map. Kathay comes along as the crew's hacker.
-- **The raids:** the story raids are ARGUS → ANANKE → LETHE (Beat 36A). Smaller facilities are the repeatable job's maps, not story beats: CHARON, NEPTUNE, and a pool of names for more (CHRONOS, TITAN, CHAOS, the three Furies — ALECTO, MEGAERA, TISIPHONE).
+- **The raids:** the story raids are ARGUS → ANANKE → LETHE (Beat 36A). Smaller facilities are the repeatable job's maps, not story beats: CHARON, and a pool of names for more (CHRONOS, TITAN, CHAOS, the three Furies — ALECTO, MEGAERA, TISIPHONE).
 - **Open:**
-  - What ANANKE is and what the crew takes from it; what the loanshark's client wants with it.
+  - What ANANKE is *(proposed, author 2026-11-20: ANANKE takes over the old NEPTUNE facility, the dark testing site in the haze off Loki Patera, with human experiments; see the Claude Project's `claude/mission_map_spec.md` §6)* and what the crew takes from it; what the loanshark's client wants with it.
   - Whether PLUTO (named 2026-11-18 as a later raid) stays a story raid or joins the pool.
   - Whether the minor raids stay a repeatable job offer (`stealth_spec.md` §5, counted on for income) or become rare.
 

@@ -7,7 +7,7 @@ Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 20
 - Story is written as it comes; ideas that turn up mid-build go to `docs/story_inbox.md`.
 
 ## Next
-- Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Next: write tickets 1 (hazard look and fairness, new controls) and 5 (rev-up and ROUTE LOCKED), build them, then playtest in a window; then hook followers and money into the payouts.
+- Runner: the hazard and controls redesign is written (`docs/game_design.md`, THE RUNNER, 2026-11-20). Next: build tickets 009 (hazard look, fairness, new controls) and 010 (rev-up and ROUTE LOCKED), then playtest in a window; then hook followers and money into the payouts.
 - Story: loanshark raids ANANKE (Beat 28A) and LETHE (36A) added as proposed beats; Kathay is crew. Open questions are in the beats.
 - Stealth: ticket 006 (sprint and stamina, automatic crouch, sprint-only noise, ? and ! marks, hearts, fading crisis, sleepers), then ticket 007 (the three chase types, drones, Q chase lines, chase room). Then build step 4 (aim mode, takedown, Chip's distraction) in `docs/stealth_spec.md` §11.
 - Tunnel port: step 8 next (Wesley's play check in a window), per `docs/tunnel_port_plan.md`. Step 7 done: F3 panel / F6 launches the tunnel from the hub (`debug_tunnel` on Main); not in the calendar; `tunnel_from_main` test covers the round trip.
