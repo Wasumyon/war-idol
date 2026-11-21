@@ -1,6 +1,6 @@
 # Ticket 013 — manual save slots
 
-**For:** Claude Code (linked Sonnet session)   **Written by:** Claude, 2026-11-21   **Status:** open
+**For:** Claude Code (linked Sonnet session)   **Written by:** Claude, 2026-11-21   **Status:** built, awaiting review
 
 ## Goal
 The player can save by hand into a few slots and load any of them, next to the restore points
@@ -49,10 +49,10 @@ replay it; keep a Day 10 save to test from).
    load, slots untouched by the restore-point count, mid-segment save holds the segment start.
 
 ## Done when
-- [ ] Esc → Save writes a slot; Load on the title and in the menu lists saves and autosaves
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed (the runner tests may fail from the
+- [x] Esc → Save writes a slot; Load on the title and in the menu lists saves and autosaves
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed (the runner tests may fail from the
       other session's uncommitted work: say so, don't fix them)
-- [ ] committed (pathspec commits only; never commit `game/minigames/` or `docs/outline.md`)
+- [x] committed (pathspec commits only; never commit `game/minigames/` or `docs/outline.md`)
 
 ## Report back
 What changed, in plain words. How Wasu tries it in the game. Any question you stopped on.
