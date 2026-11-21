@@ -83,38 +83,6 @@ points = PackedVector2Array(2090, -1, 2210, -1)
 width = 3.0
 default_color = Color(0.34, 0.31, 0.27, 1)
 
-[node name="Pillar0" type="Polygon2D" parent="Backdrop"]
-color = Color(0.23, 0.22, 0.21, 1)
-polygon = PackedVector2Array(-165, -440, -35, -440, -35, 20, -165, 20)
-
-[node name="PillarFace0" type="Polygon2D" parent="Backdrop"]
-color = Color(0.28, 0.27, 0.26, 1)
-polygon = PackedVector2Array(-165, -440, -135, -440, -135, 20, -165, 20)
-
-[node name="Pillar1" type="Polygon2D" parent="Backdrop"]
-color = Color(0.23, 0.22, 0.21, 1)
-polygon = PackedVector2Array(435, -440, 565, -440, 565, 20, 435, 20)
-
-[node name="PillarFace1" type="Polygon2D" parent="Backdrop"]
-color = Color(0.28, 0.27, 0.26, 1)
-polygon = PackedVector2Array(435, -440, 465, -440, 465, 20, 435, 20)
-
-[node name="Pillar2" type="Polygon2D" parent="Backdrop"]
-color = Color(0.23, 0.22, 0.21, 1)
-polygon = PackedVector2Array(1155, -440, 1285, -440, 1285, 20, 1155, 20)
-
-[node name="PillarFace2" type="Polygon2D" parent="Backdrop"]
-color = Color(0.28, 0.27, 0.26, 1)
-polygon = PackedVector2Array(1155, -440, 1185, -440, 1185, 20, 1155, 20)
-
-[node name="Pillar3" type="Polygon2D" parent="Backdrop"]
-color = Color(0.23, 0.22, 0.21, 1)
-polygon = PackedVector2Array(2635, -440, 2765, -440, 2765, 20, 2635, 20)
-
-[node name="PillarFace3" type="Polygon2D" parent="Backdrop"]
-color = Color(0.28, 0.27, 0.26, 1)
-polygon = PackedVector2Array(2635, -440, 2665, -440, 2665, 20, 2635, 20)
-
 [node name="SteelBeam" type="Polygon2D" parent="Backdrop"]
 color = Color(0.6, 0.32, 0.1, 1)
 polygon = PackedVector2Array(-700, -392, 3700, -392, 3700, -370, -700, -370)
@@ -133,6 +101,7 @@ color = Color(1, 0.74, 0.34, 1)
 energy = 0.45
 texture = ExtResource("t_light")
 texture_scale = 1.0
+range_item_cull_mask = 3
 
 [node name="Strip1" type="Polygon2D" parent="Backdrop"]
 color = Color(1, 0.86, 0.36, 1)
@@ -144,6 +113,7 @@ color = Color(1, 0.74, 0.34, 1)
 energy = 0.35
 texture = ExtResource("t_light")
 texture_scale = 0.9
+range_item_cull_mask = 3
 
 [node name="Strip2" type="Polygon2D" parent="Backdrop"]
 color = Color(0.2, 0.19, 0.18, 1)
@@ -159,6 +129,7 @@ color = Color(1, 0.74, 0.34, 1)
 energy = 1.25
 texture = ExtResource("t_light")
 texture_scale = 1.0
+range_item_cull_mask = 3
 
 [node name="Strip4" type="Polygon2D" parent="Backdrop"]
 color = Color(0.2, 0.19, 0.18, 1)
@@ -178,6 +149,7 @@ color = Color(1, 0.74, 0.34, 1)
 energy = 0.4
 texture = ExtResource("t_light")
 texture_scale = 0.9
+range_item_cull_mask = 3
 
 [node name="LampPool" type="PointLight2D" parent="Backdrop"]
 position = Vector2(1800, -60)
@@ -185,6 +157,7 @@ color = Color(1, 0.8, 0.45, 1)
 energy = 1.1
 texture = ExtResource("t_light")
 texture_scale = 0.9
+range_item_cull_mask = 3
 
 [node name="LampShaft" type="Polygon2D" parent="Backdrop"]
 z_index = 1
@@ -198,18 +171,64 @@ color = Color(1, 0.6, 0.3, 1)
 energy = 0.12
 texture = ExtResource("t_light")
 texture_scale = 7.0
-
-[node name="Crates" type="Polygon2D" parent="Backdrop"]
-color = Color(0.26, 0.2, 0.14, 1)
-polygon = PackedVector2Array(1540, -140, 1660, -140, 1660, 0, 1540, 0)
-
-[node name="CrateTop" type="Polygon2D" parent="Backdrop"]
-color = Color(0.31, 0.24, 0.17, 1)
-polygon = PackedVector2Array(1560, -215, 1635, -215, 1635, -140, 1560, -140)
+range_item_cull_mask = 3
 
 [node name="CeilingSlab" type="Polygon2D" parent="Backdrop"]
 color = Color(0.11, 0.105, 0.1, 1)
 polygon = PackedVector2Array(-700, -1000, 3700, -1000, 3700, -440, -700, -440)
+
+[node name="Cover" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Pillar0" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.23, 0.22, 0.21, 1)
+polygon = PackedVector2Array(-165, -440, -35, -440, -35, 20, -165, 20)
+
+[node name="PillarFace0" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.28, 0.27, 0.26, 1)
+polygon = PackedVector2Array(-165, -440, -135, -440, -135, 20, -165, 20)
+
+[node name="Pillar1" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.23, 0.22, 0.21, 1)
+polygon = PackedVector2Array(435, -440, 565, -440, 565, 20, 435, 20)
+
+[node name="PillarFace1" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.28, 0.27, 0.26, 1)
+polygon = PackedVector2Array(435, -440, 465, -440, 465, 20, 435, 20)
+
+[node name="Pillar2" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.23, 0.22, 0.21, 1)
+polygon = PackedVector2Array(1155, -440, 1285, -440, 1285, 20, 1155, 20)
+
+[node name="PillarFace2" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.28, 0.27, 0.26, 1)
+polygon = PackedVector2Array(1155, -440, 1185, -440, 1185, 20, 1155, 20)
+
+[node name="Pillar3" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.23, 0.22, 0.21, 1)
+polygon = PackedVector2Array(2635, -440, 2765, -440, 2765, 20, 2635, 20)
+
+[node name="PillarFace3" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.28, 0.27, 0.26, 1)
+polygon = PackedVector2Array(2635, -440, 2665, -440, 2665, 20, 2635, 20)
+
+[node name="Crates" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.26, 0.2, 0.14, 1)
+polygon = PackedVector2Array(1540, -140, 1660, -140, 1660, 0, 1540, 0)
+
+[node name="CrateTop" type="Polygon2D" parent="Cover"]
+light_mask = 2
+color = Color(0.31, 0.24, 0.17, 1)
+polygon = PackedVector2Array(1560, -215, 1635, -215, 1635, -140, 1560, -140)
 
 [node name="EnvironmentWalls" type="StaticBody2D" parent="."]
 collision_mask = 0
@@ -270,7 +289,7 @@ script = ExtResource("s_lever")
 noise_x = 2450.0
 
 [node name="Guard" type="CharacterBody2D" parent="PuzzlesAndHazards"]
-z_index = 1
+z_index = -2
 position = Vector2(2350, 0)
 script = ExtResource("s_guard")
 patrol_left = 1380.0
@@ -287,6 +306,7 @@ color = Color(0.55, 0.95, 0.2, 1)
 energy = 0.5
 texture = ExtResource("t_light")
 texture_scale = 1.25
+range_item_cull_mask = 3
 
 [node name="AcidSurfaceGlow" type="PointLight2D" parent="PuzzlesAndHazards"]
 position = Vector2(2015, 8)
@@ -295,6 +315,7 @@ color = Color(0.55, 0.95, 0.2, 1)
 energy = 0.26
 texture = ExtResource("t_light")
 texture_scale = 3.0
+range_item_cull_mask = 3
 
 [node name="ShallowAcidPool" type="Area2D" parent="PuzzlesAndHazards" node_paths=PackedStringArray("glow", "guard")]
 z_index = 3
