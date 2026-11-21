@@ -368,6 +368,61 @@ resource for Kathay. They join canon 11's shop lines as personal gear and stream
   Build the first map, play both, then keep one. Recommendation: isometric, because characters
   and height read better; top-down only wins if cones behind walls prove unreadable.
 
+### The map *(proposed 2026-11-21, Claude; discussed with the author, not settled)*
+
+Reference for feel: a full-screen holographic map that starts isometric, tilts to top-down as
+you zoom in, and lights up a room under the cursor. Stealth maps are small (5–10 minutes), so
+we take the cues (the tilt, the hover, the visor look) without a full map screen.
+
+**When a map earns its place**, measured in screens at the play camera's zoom:
+
+| map size | what the player gets |
+|---|---|
+| Fits in about 1.5 screens | No map. The play camera already shows it |
+| About 2–4 screens (most of our maps) | **Zoom out in Q.** Aim mode already stops the world; the mouse wheel pulls the camera back and tilts it from iso to top-down over the whole map. Plus the briefing map (below) |
+| Over about 4 screens, or several floors | A real map screen. Not planned |
+
+The map exists to answer: where are the exit and the objective, where is the nearest
+checkpoint to bank shots (§5), which subjects are left, and where the side routes go. If a map
+answers none of those off screen, it doesn't need one.
+
+- **The briefing map.** Before a map, show its layout as a hologram. The fiction already has
+  one: Debtobot's holodisc with the base plans (§5), and Kathay's planning once she holds the
+  chair. It shows layout, exit, known subjects and checkpoints, not guards.
+- **No live guards on the zoomed-out view.** It shows layout and what the visor has marked:
+  visited rooms bright, unvisited ones dim or dashed, guards only at their last-seen spot.
+  Reading guards stays the job of the play view and Q.
+- **The twist.** Hovering a room shows the visor's label. Before the reveal it can name a
+  colonist space as something hostile; after it, the real name or glitched text, as the
+  dossier does (`dossier_spec.md`). After the EMP (§10) the hologram is degraded or Kathay's.
+- The same widget can serve the hub's colony map (`game_design.md`) and the tunnel's progress.
+
+**Defaults** (playtest values):
+
+- **Tilt:** iso is about 30° down, 45° yaw. It follows zoom over a range, not a threshold:
+  full iso up to 1.5× zoomed out, full top-down from about 2.5×. Heights flatten to 0 in
+  top-down. Briefing and hub maps are 2D (`Polygon2D`/`Line2D` from map data, under a
+  `Node2D` whose transform lerps between an iso matrix and identity). The Q zoom-out reuses
+  the 3D camera rig (§8), which already has both presets.
+- **Zoom:** about 1×–4×, or 3–4 steps; about 1.2× per wheel notch, toward the cursor; eased
+  at about 10–15 per second.
+- **Pan:** drag with the left mouse button, plus WASD; clamped with a soft margin; one key
+  recentres on the narrator.
+- **Icons and labels keep their screen size** at every zoom and in both views. Only the
+  geometry scales.
+- **Hover:** hit-test the room's polygon, not its box. Respond within a frame; fade in
+  80–120 ms, out 150–200 ms. The outline goes from 1 px to 2 px and the fill from about 15% to
+  35% opacity, with a faint glow. The label shows after 150–250 ms of rest, beside the cursor
+  and kept on screen. An optional soft tick, rate-limited.
+- **Open and close:** 0.2–0.3 s. A visor "boot" flicker (0.3–0.5 s) once per session at most,
+  or skippable.
+- **Look:** three colours (base line, highlight, icon accent) from the visor's palette, the
+  same one as the cones. 1 px lines at native resolution, integer scaling, 8 or 16 px pixel
+  font, a grid backdrop at 10–20% opacity, a legend always on screen. The narrator's marker
+  pulses at about 1 Hz; the objective blinks.
+- **Accessibility:** never colour alone (pair it with outline weight or an icon); a
+  reduce-motion setting skips the tilt and the flicker.
+
 ## 9. Segment contract
 
 A `minigame` segment like the runner (`main_spec.md` §5). Root scene
@@ -425,6 +480,9 @@ with patrol paths, subjects, cover, concealment, checkpoints, exit, barrels, tra
 - **Numbers:** cone sizes, meter speeds, stamina (size, drain, refill), shots per subject, the distance multiplier, crisis
   steps and fade rate, yellow linger, hearts, invulnerability time, guard stamina and chase
   distances, uses per ability. Tuned on the first map, then written here.
+- **The map** (§8, proposed): whether Q zooms out to the whole map, whether the briefing
+  hologram exists, and whether the hub shares the widget. Measure the first map in screens
+  before deciding.
 - **Controller and touch** are out of scope.
 - **Minimum clear** (§12): how many snaps is "a few"; whether the spawn counts as a bail-out
   point.
