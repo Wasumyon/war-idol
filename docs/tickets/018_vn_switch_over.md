@@ -14,7 +14,7 @@ the `tremble` → `quake` rename in `game/story/scenes/00_prologue.txt` (lines 3
 (lines 55, 110): staging lines only, approved by Wasu 2026-11-22.
 
 ## Build
-Main builds the wrapper from 017 instead of the fork. Mouse wheel up goes back a line (History on its button).
+Main builds the wrapper from 017 instead of the fork. Replace any stand-in 017 left for engine ticket 005 (TODOs naming 005: auto-forward, state checks) with 005's public API. Mouse wheel up goes back a line (History on its button).
 
 Playtest for Wasu: New Game through Day 2's scene: History, Skip (Ctrl), going back a line and over a choice,
 clicking a dossier term, the phone receipt, Esc menu, Main Menu then Continue.
