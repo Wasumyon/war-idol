@@ -96,9 +96,9 @@ Commit after each step.
       bar, walk past a guard without being heard, crouch by walking into a crate row, see
       **?** and **!** over guards, lose a heart when caught and keep running, and see crisis
       tick down after an alarm.
-- [ ] A sleeping guard on the test map wakes to a noise and afterwards stands guard where he slept.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed
+- [x] A sleeping guard on the test map wakes to a noise and afterwards stands guard where he slept.
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed
 
 ## Report back
 What changed, in plain words. How to check each point in a window. The starting numbers you
