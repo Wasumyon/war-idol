@@ -29,6 +29,7 @@ const MAX_MULT := 4.0
 
 const SNAP_COOLDOWN := 5.0
 const SNAP_BURST := 320.0
+const AIM_SLOW_MIN_TIER := 3 # a tier 3 or 4 subject under the viewfinder slows the world a little
 const SNAP_MIN_TIER := 2   # orange and above count as a "good snap"
 
 const RETICLE_W := 100.0
@@ -59,6 +60,7 @@ var _lock: RouteLock
 var alerts: VisorAlerts
 var grazes: GrazeTracker
 var graze_tag: GrazeTag
+var director := TimeDirector.new()
 var graze_followers := 0.0 # followers from grazes alone, for the playtest read-out
 var _shake := 0.0
 var _bump_player: AudioStreamPlayer
@@ -81,6 +83,9 @@ var _reticle_pos := Vector2.ZERO
 var _zoom := false
 var _snap_cd := 0.0
 var _snap_prev := false
+var _aim_tier := 0       # the tier of what the viewfinder holds (set by the physics step)
+var _film_mult := 1.0
+var _last_real_us := 0
 
 @onready var player = $Player
 @onready var cam: Camera3D = $Player/Camera3D
@@ -230,6 +235,7 @@ func _on_grazed(info: Dictionary) -> void:
 	followers += gain
 	graze_followers += gain
 	graze_tag.show_graze(int(info.chain), int(info.side))
+	director.trigger_close_call()
 
 
 func _on_edge_bumped(side: int) -> void:
@@ -256,6 +262,48 @@ func rng_shake() -> float:
 	return randf_range(-1.0, 1.0)
 
 
+## Real time, not world time: the viewfinder, the cursor and the slow motion itself run here, so
+## aiming never feels sluggish however far the world is slowed.
+func _process(_delta: float) -> void:
+	var now := Time.get_ticks_usec()
+	var real := clampf(float(now - _last_real_us) / 1.0e6, 0.0, 0.1) if _last_real_us > 0 else 0.0
+	_last_real_us = now
+	if not run_active:
+		return
+	# --- zoom (right mouse) ---
+	_zoom = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	var target_fov: float = ZOOM_FOV if _zoom else BASE_FOV
+	target_fov *= 1.0 - TimeDirector.AIM_PUSH_IN * director.push_in()
+	cam.fov = lerp(cam.fov, target_fov, clamp(6.0 * real, 0.0, 1.0))
+
+	# --- reticle follows the cursor; lags (slower) when zoomed ---
+	var mouse := get_viewport().get_mouse_position()
+	if _zoom:
+		_reticle_pos = _reticle_pos.lerp(mouse, clamp(RETICLE_RATE_ZOOM * real, 0.0, 1.0))
+	else:
+		_reticle_pos = mouse
+	var width: float = RETICLE_W_ZOOM if _zoom else RETICLE_W
+	reticle.set_state(_reticle_pos, _aim_tier, _film_mult, width)
+
+	# --- slow motion: the world's speed and the sound's pitch ---
+	director.step(real, _aim_tier >= AIM_SLOW_MIN_TIER and not rev_up_active and not player.ducking)
+	_apply_time(director.scale())
+
+
+func _apply_time(scale: float) -> void:
+	Engine.time_scale = scale
+	AudioServer.playback_speed_scale = scale
+
+
+func _restore_time() -> void:
+	Engine.time_scale = 1.0
+	AudioServer.playback_speed_scale = 1.0
+
+
+func _exit_tree() -> void:
+	_restore_time()
+
+
 func _physics_process(delta: float) -> void:
 	if _chat != null:
 		_chat.tick(delta)
@@ -267,18 +315,6 @@ func _physics_process(delta: float) -> void:
 		elapsed = minf(route_def.duration, elapsed + delta)
 	_iframe = max(0.0, _iframe - delta)
 	_update_shake(delta)
-
-	# --- zoom (right mouse) ---
-	_zoom = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
-	var target_fov: float = ZOOM_FOV if _zoom else BASE_FOV
-	cam.fov = lerp(cam.fov, target_fov, clamp(6.0 * delta, 0.0, 1.0))
-
-	# --- reticle follows the cursor; lags (slower) when zoomed ---
-	var mouse := get_viewport().get_mouse_position()
-	if _zoom:
-		_reticle_pos = _reticle_pos.lerp(mouse, clamp(RETICLE_RATE_ZOOM * delta, 0.0, 1.0))
-	else:
-		_reticle_pos = mouse
 
 	if not rev_up_active:
 		grazes.tick(delta)
@@ -298,8 +334,8 @@ func _physics_process(delta: float) -> void:
 		money += followers * route_def.donation_rate * delta * rng.randf_range(0.5, 1.5) * route_def.money_mult
 		footage_by_type["_donations"] = float(footage_by_type.get("_donations", 0.0)) + 1.0
 
-	var width: float = RETICLE_W_ZOOM if _zoom else RETICLE_W
-	reticle.set_state(_reticle_pos, tier, mult, width)
+	_aim_tier = tier
+	_film_mult = mult
 
 	var vig_target: float = VIG_LOCK if tier > 0 else VIG_BASE
 	_vig = lerp(_vig, vig_target, clamp(VIG_RATE * delta, 0.0, 1.0))
@@ -390,6 +426,8 @@ func _end_run() -> void:
 	run_active = false
 	rev_up_active = false
 	player.rev_up = false
+	director.reset()
+	_restore_time()
 	cam.h_offset = 0.0
 	cam.v_offset = 0.0
 	run_timer.stop()
