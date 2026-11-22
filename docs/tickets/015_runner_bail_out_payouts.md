@@ -1,6 +1,6 @@
 # Ticket 015 — runner: the MC pulls Chip out, and the run pays what it earned
 
-**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** open
+**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** done 2026-11-21 (built by the scheduled resume run; not yet reviewed)
 
 ## Goal
 A run never restarts and never says "RUN OVER". When the shields run out, the MC calls it: a
@@ -120,16 +120,37 @@ earned (scaled per segment) instead of fixed amounts. The player can also turn b
    - R restarts nothing in a release-like run (if the test can fake that; otherwise say so).
 
 ## Done when
-- [ ] Losing the last shield never shows RUN OVER: the rig burns, the world slows a little, the
+- [x] Losing the last shield never shows RUN OVER: the rig burns, the world slows a little, the
       lines play, points come faster, then a results card.
-- [ ] Finishing the route plays the calmer `complete` finale and the card.
-- [ ] Holding the bail-out key turns back early and banks the points.
-- [ ] The calendar pays the run's own followers and money, scaled; the perimeter flag comes on
+- [x] Finishing the route plays the calmer `complete` finale and the card.
+- [x] Holding the bail-out key turns back early and banks the points.
+- [x] The calendar pays the run's own followers and money, scaled; the perimeter flag comes on
       every outcome.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed; STATUS.md updated (what to check in the playtest)
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed; STATUS.md updated (what to check in the playtest)
 
 ## Report back
 What changed, in plain words. How to see each ending in a run. The run totals you measured and the
 pay scales you set. Every number you think needs tuning in the playtest, and any question you
 stopped on.
+
+## Build notes (2026-11-21)
+- Steps 1-5 committed one each ("Ticket 015 step N"). Test: `game/tests/runner_bail_out` (66 checks).
+- **Measured run totals** (a bot that keeps the viewfinder on the best subject in view all route and
+  snaps whenever it can; shields unlimited, so every run is `complete`; 2 seeds per route):
+  perimeter 27,647 followers / $6,638; supply road 20,795 / $3,730; sulfur pits 35,025 / $11,354.
+  **Scales set** (`calendar_data.gd`, `PAY_*`): perimeter 0.0072 / 0.0226, supply road 0.0029 /
+  0.0188, sulfur pits 0.0074 / 0.0194 (followers / money). A player films less than the bot, so a
+  real run will pay somewhat under the old amounts.
+- `RouteDef.typical_followers` (the bailed_huge threshold base) is set to those averages;
+  `BailOutLines.HUGE_FACTOR` is 1.5. Since the bot is near-perfect, huge is hard to reach.
+- Choices made: the bail-out key is **B**; the lines show as subtitles low in the centre in the
+  visor colour (not the rev-up chat box); the finale counts world seconds, so at 0.8 speed it lasts
+  about 7.5 real seconds; a click on the card counts only after 0.5 s (left click is also duck).
+- R restart is debug-build only. No debug-panel route was added: it would mean editing Main or
+  `ui/debug.gd`, outside this ticket's files; R on the keyboard still works in debug builds.
+- The release-only R check is faked with `runner_segment.release_like`.
+- `runner_bend`'s 600-frame replay now keeps the run live (it used to stop at three hits); its
+  baseline is extended, and the first 11 entries are unchanged.
+- To tune: `RouteDef` Finale group (6 s, 0.8, 0.3 s ease, x2, early 3 s / 1 s hold), the `PAY_*`
+  scales, `HUGE_FACTOR`, `run.gd` `WARM_COLOR` and `COAST_DECEL`, `rig_fire.gd` particles.
