@@ -29,8 +29,8 @@ his own name at New Game; Phoroneus is only the fallback for an empty entry.
 
 ## Done when
 - [ ] A new game with an empty name shows Phoroneus in dialogue
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed
 
 ## Report back
 What changed, in plain words. How to check it. Any question you stopped on.

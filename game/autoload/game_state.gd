@@ -74,7 +74,7 @@ func display_name() -> String:
 
 func set_player_name(raw: String) -> void:
 	var n := raw.strip_edges()
-	player_name = n if n != "" else "Commander"
+	player_name = n if n != "" else "Phoroneus"
 
 ## Story order. The VN walks these; add scenes here as you write them.
 var chapters: Array[String] = [
