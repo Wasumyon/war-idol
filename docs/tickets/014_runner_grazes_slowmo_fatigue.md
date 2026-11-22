@@ -1,6 +1,6 @@
 # Ticket 014 — runner: grazes, slow motion, the shutter, and filming the same thing twice
 
-**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** open
+**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** done (built 2026-11-21, awaiting review and the director's playtest)
 
 (The design doc's build order calls the fatigue part "ticket 4". Grazes and slow motion are
 already decided in the design doc but were never built, and fatigue needs grazes to exist, so
@@ -90,13 +90,13 @@ player films something else, and the reticle says so.
    - grazes aren't fatigued.
 
 ## Done when
-- [ ] Threading close past a magenta orb pays a GRAZE with a short slow-motion beat; a chain
+- [x] Threading close past a magenta orb pays a GRAZE with a short slow-motion beat; a chain
       pays more.
-- [ ] Holding the viewfinder on a big subject eases the world a little; the cursor stays sharp.
-- [ ] A snap freezes and flashes for a moment.
-- [ ] Filming the same type for a while shows "SEEN IT" and pays less; it recovers.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed; STATUS.md updated (what to check in the playtest)
+- [x] Holding the viewfinder on a big subject eases the world a little; the cursor stays sharp.
+- [x] A snap freezes and flashes for a moment.
+- [x] Filming the same type for a while shows "SEEN IT" and pays less; it recovers.
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed; STATUS.md updated (what to check in the playtest)
 
 ## Report back
 What changed, in plain words. How to see each piece in a run. Every number you think needs
