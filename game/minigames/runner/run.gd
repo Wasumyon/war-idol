@@ -30,6 +30,13 @@ const MAX_MULT := 4.0
 const SNAP_COOLDOWN := 5.0
 const SNAP_BURST := 320.0
 const AIM_SLOW_MIN_TIER := 3 # a tier 3 or 4 subject under the viewfinder slows the world a little
+# The shutter: a hit-stop, not slow motion. The world freezes this many frames with a white flash
+# and a click, then goes straight back to full speed.
+const SHUTTER_FRAMES := 3
+const SHUTTER_STOP_SCALE := 0.001 # Engine.time_scale during the freeze (0 would stall the clock)
+const SHUTTER_FLASH := 0.65      # the flash's opening alpha
+const SHUTTER_FLASH_TIME := 0.16 # real seconds for it to fade
+const SHUTTER_SFX := "res://assets/sfx/shutter_click.ogg" # sound slot: no file yet, so it stays silent
 const SNAP_MIN_TIER := 2   # orange and above count as a "good snap"
 
 const RETICLE_W := 100.0
@@ -86,6 +93,9 @@ var _snap_prev := false
 var _aim_tier := 0       # the tier of what the viewfinder holds (set by the physics step)
 var _film_mult := 1.0
 var _last_real_us := 0
+var shutter_frames_left := 0
+var _flash: ColorRect
+var _shutter_player: AudioStreamPlayer
 
 @onready var player = $Player
 @onready var cam: Camera3D = $Player/Camera3D
@@ -126,6 +136,11 @@ func _ready() -> void:
 	graze_tag = GrazeTag.new()
 	graze_tag.color = route_def.lock_color
 	$HUD.add_child(graze_tag)
+	_flash = ColorRect.new()
+	_flash.color = Color(1, 1, 1, 0)
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	$HUD.add_child(_flash)
 	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
@@ -286,13 +301,29 @@ func _process(_delta: float) -> void:
 	reticle.set_state(_reticle_pos, _aim_tier, _film_mult, width)
 
 	# --- slow motion: the world's speed and the sound's pitch ---
+	_flash.color.a = maxf(0.0, _flash.color.a - SHUTTER_FLASH * real / SHUTTER_FLASH_TIME)
 	director.step(real, _aim_tier >= AIM_SLOW_MIN_TIER and not rev_up_active and not player.ducking)
-	_apply_time(director.scale())
-
-
-func _apply_time(scale: float) -> void:
-	Engine.time_scale = scale
+	var scale := director.scale()
 	AudioServer.playback_speed_scale = scale
+	if shutter_frames_left > 0:
+		# Hit-stop: the world all but stops; the sound's pitch is left alone so the click is clean.
+		shutter_frames_left -= 1
+		Engine.time_scale = SHUTTER_STOP_SCALE
+	else:
+		Engine.time_scale = scale
+
+
+## The shutter: freeze the world for a few frames, flash white, click. The recoil of the shot.
+func shutter() -> void:
+	shutter_frames_left = SHUTTER_FRAMES
+	_flash.color.a = SHUTTER_FLASH
+	if _shutter_player == null and ResourceLoader.exists(SHUTTER_SFX):
+		_shutter_player = AudioStreamPlayer.new()
+		_shutter_player.stream = load(SHUTTER_SFX)
+		_shutter_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		add_child(_shutter_player)
+	if _shutter_player != null:
+		_shutter_player.play()
 
 
 func _restore_time() -> void:
@@ -351,6 +382,7 @@ func _physics_process(delta: float) -> void:
 		followers += SNAP_BURST * mult * route_def.follower_mult
 		_snap_cd = SNAP_COOLDOWN
 		snap_toast.modulate.a = 1.0
+		shutter()
 	_snap_prev = snap_down
 	snap_toast.modulate.a = lerp(snap_toast.modulate.a, (1.0 if good_snap else 0.0), clamp(6.0 * delta, 0.0, 1.0))
 	cooldowns.set_cooldowns(_snap_cd, SNAP_COOLDOWN, player._dash_cd, player.dash_cooldown)
@@ -427,6 +459,7 @@ func _end_run() -> void:
 	rev_up_active = false
 	player.rev_up = false
 	director.reset()
+	shutter_frames_left = 0
 	_restore_time()
 	cam.h_offset = 0.0
 	cam.v_offset = 0.0
