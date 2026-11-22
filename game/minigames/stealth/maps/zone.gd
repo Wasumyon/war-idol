@@ -22,6 +22,9 @@ const COLORS := {
 		kind = value
 		_rebuild()
 
+## A concealment patch that is low cover too (a bush): the narrator crouches inside it.
+@export var crouch_here := false
+
 var _mesh: MeshInstance3D
 
 

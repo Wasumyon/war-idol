@@ -52,15 +52,27 @@ func _movement() -> void:
 	_check(walked > 1.5, "WASD moves the player (%.2f m in half a second)" % walked)
 	_check(p.footstep_radius() == p.walk_noise_radius, "walking makes full footstep noise")
 
-	Input.action_press(&"stealth_crouch")
+	await _frames(15)
+	Input.action_press(&"stealth_sprint")
+	from = p.global_position
+	await _walk_for(Vector3(-1, 0, 0), 30)
+	var ran := from.x - p.global_position.x
+	Input.action_release(&"stealth_sprint")
+	_check(ran > walked * 1.3, "Shift sprints faster (%.2f m)" % ran)
+	_check(not InputMap.has_action(&"stealth_crouch"), "there is no crouch key")
+
+	# Beside the crate at the start (x -12.5..-11.5, z 7..9) he crouches by himself.
+	await _place(Vector3(-13.0, 0, 7.2))
+	await _frames(2)
 	from = p.global_position
 	await _walk_for(Vector3(0, 0, 1), 30)
 	var crept := p.global_position.z - from.z
-	_check(p.crouched and crept > 0.4 and crept < walked * 0.6, "crouching is slower (%.2f m)" % crept)
-	_check(p.footstep_radius() == p.crouch_noise_radius, "crouching shrinks the footsteps")
-	Input.action_release(&"stealth_crouch")
-	await _frames(5)
-	_check(not p.crouched and p.footstep_radius() == 0.0, "standing still is silent")
+	_check(p.crouched and crept > 0.4 and crept < walked * 0.6,
+		"beside low cover he crouches and is slower (%.2f m)" % crept)
+	await _walk_for(Vector3(-1, 0, 0), 30)
+	await _frames(15)
+	_check(not p.crouched, "walking away from cover stands him up")
+	_check(p.footstep_radius() == 0.0, "standing still is silent")
 
 	var rig: Node3D = _s.get_node("CameraRig")
 	_check(is_equal_approx(rig.yaw(), deg_to_rad(45.0)), "the camera starts isometric")
@@ -123,12 +135,10 @@ func _senses() -> void:
 	_check(not g.can_see(p), "not through a wall")
 	g.rotation.y = 0.0
 	await _place(Vector3(12, 0, 2.5))
-	_check(g.can_see(p), "low cover does not hide him standing")
-	Input.action_press(&"stealth_crouch")
-	await _frames(3)
-	_check(not g.can_see(p), "low cover hides him crouched")
-	Input.action_release(&"stealth_crouch")
-	await _frames(3)
+	_check(g.can_see(p) and not p.crouched, "low cover does not hide him standing a step away")
+	await _place(Vector3(12, 0, 3.1))
+	await _frames(2)
+	_check(p.crouched and not g.can_see(p), "pressed against it he crouches and is hidden")
 
 	await _place(Vector3(13.3, 0, 7))
 	g.meter = 0.0
@@ -163,11 +173,7 @@ func _senses() -> void:
 	_check(not g.can_see(p) and g.can_hear(p), "walking behind him is heard")
 	g._sense(dt)
 	_check(g.meter > 0.0, "and fills the meter")
-	Input.action_press(&"stealth_crouch")
-	await _frames(10)
-	_check(not g.can_hear(p), "crouch-walking at that distance is not")
 	_steer(Vector3.ZERO)
-	Input.action_release(&"stealth_crouch")
 	await _frames(5)
 	g.meter = 0.0
 

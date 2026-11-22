@@ -7,6 +7,8 @@ signal finished(result: Dictionary)
 
 const DEFAULT_MAP := "res://minigames/stealth/maps/test_map.tscn"
 const MAP_DIR := "res://minigames/stealth/maps/%s.tscn"
+const STAMINA_COLOR := Color(0.55, 0.85, 1.0, 0.9)
+const STAMINA_EMPTY_COLOR := Color(0.55, 0.55, 0.6, 0.7)
 const PLAYER_SCENE := preload("res://minigames/stealth/player.tscn")
 const Guard := preload("res://minigames/stealth/guard.gd")
 const StealthNoise := preload("res://minigames/stealth/noise.gd")
@@ -21,13 +23,13 @@ const KEYS := {
 	&"stealth_down": [KEY_S, KEY_DOWN],
 	&"stealth_left": [KEY_A, KEY_LEFT],
 	&"stealth_right": [KEY_D, KEY_RIGHT],
-	&"stealth_crouch": [KEY_CTRL, KEY_C],
+	&"stealth_sprint": [KEY_SHIFT],
 	&"stealth_camera": [KEY_V],
 	&"stealth_overlay_view": [KEY_Q],
 	&"stealth_overlay_mode": [KEY_O],
 	&"stealth_debug_noise": [KEY_N],
 }
-const HINT := "WASD move   Ctrl/C crouch   Q overlay view   V camera   O overlay: %s   N test noise"
+const HINT := "WASD move   Shift sprint   Q overlay view   V camera   O overlay: %s   N test noise"
 
 @export var overlay_mode := OverlayMode.FACING
 @export_group("Alarm")
@@ -65,6 +67,8 @@ var _catching := false
 @onready var _status: Label = $Overlay/Status
 @onready var _hint: Label = $Overlay/Hint
 @onready var _flash: ColorRect = $Overlay/Flash
+@onready var _stamina_bar: ColorRect = $Overlay/Stamina
+@onready var _stamina_fill: ColorRect = $Overlay/Stamina/Fill
 
 
 func _init() -> void:
@@ -214,6 +218,7 @@ func _physics_process(delta: float) -> void:
 			alarm_active = false
 			for guard in map.guards:
 				guard.start_search(last_seen_pos)
+	_update_stamina_bar()
 	var pos := player.global_position
 	player.set_concealed(map.is_concealed(pos))
 	var zone: Node3D = map.checkpoint_at(pos)
@@ -247,6 +252,11 @@ func _result() -> Dictionary:
 		"alarms": alarms,
 		"catches": catches,
 	}
+
+
+func _update_stamina_bar() -> void:
+	_stamina_fill.size.x = _stamina_bar.size.x * player.stamina_fraction()
+	_stamina_fill.color = STAMINA_EMPTY_COLOR if player.exhausted else STAMINA_COLOR
 
 
 func _update_status() -> void:

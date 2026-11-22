@@ -58,3 +58,20 @@ offset_top = -34.0
 offset_right = 944.0
 offset_bottom = -10.0
 modulate = Color(1, 1, 1, 0.6)
+
+[node name="Stamina" type="ColorRect" parent="Overlay"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -52.0
+offset_right = 176.0
+offset_bottom = -42.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Fill" type="ColorRect" parent="Overlay/Stamina"]
+offset_right = 160.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.55, 0.85, 1, 0.9)
