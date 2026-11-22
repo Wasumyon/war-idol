@@ -97,6 +97,24 @@ Builders:
   Flag anything odd in the report;
 - run `powershell -File tools/run_tests.ps1` and report the result.
 
+## The shared VN engine
+The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\_vn-engine`.
+`game/vn_engine/` (`res://vn_engine/`) is a **link** to its `vn_engine/` folder, not a copy, and
+is git-ignored here. Its rules are in that repo's `README.md`; the ones that bite here:
+- **A fresh clone or worktree has no link.** Run `powershell -File tools/link_engine.ps1` once.
+  A builder working in a worktree runs it before the tests.
+- **Engine changes are committed in the engine repo** (`git -C E:\Work\AI\_vn-engine ...`), never
+  here, and logged in its `CHANGELOG.md`. Keep the engine general: nothing War Idol-specific in it
+  (no dossier, phone, Hype, GameState). War Idol plugs in from `game/`.
+- **A change there reaches Apocalypse Years too.** After one, run this repo's tests and AY's
+  (`AGENTS.md` in `E:\Work\AI\Apocalypse-Years-Git`, "The VN engine"). Keep script, staging and
+  save formats backward-compatible: AY's team has data in them.
+- **Not migrated yet.** War Idol still runs its own fork, `game/story/vn.gd`. Moving onto the
+  shared engine is its own ticket; until then nothing in `game/` loads `res://vn_engine/`, and the
+  fork's own features (dossier terms, `@ file`, phone, inline marks) are what the migration must
+  carry over, into the engine where they are general, or as hooks from `game/` where they are not.
+- At each export, note the engine commit (`git -C E:\Work\AI\_vn-engine log -1 --format=%h`) in `STATUS.md`.
+
 ## Git
 - Commit without asking: one step, one commit, with a message that says what changed.
 - Commit before any risky step (moves, renames, bulk edits).

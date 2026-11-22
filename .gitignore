@@ -25,3 +25,7 @@ export_presets.cfg
 
 # Throwaway notes for the next reader only: hand-off notes, scratch plans, pasted briefs (AGENTS.md, Tickets)
 /scratch/
+
+# The shared VN engine (its own repo, E:/Work/AI/_vn-engine); this is a link to it, not a copy.
+# Make it with tools/link_engine.ps1
+/game/vn_engine

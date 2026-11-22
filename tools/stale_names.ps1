@@ -5,7 +5,8 @@
 #
 # To retire another name, add a line to $code (checked in game/) or $docs (checked in the docs).
 # Not checked: STATUS.md (it lists the retired names), docs/tunnel/ and docs/tunnel_port_plan.md
-# (they describe the old tunnel project), _archive/, sandbox/, tunnel/.
+# (they describe the old tunnel project), _archive/, sandbox/, tunnel/, and game/vn_engine/
+# (a link to the shared VN engine repo, which has its own names, e.g. its Game autoload).
 
 $root = Split-Path -Parent $PSScriptRoot
 
@@ -27,7 +28,7 @@ $code = [ordered]@{
 }
 
 $codeFiles = Get-ChildItem (Join-Path $root "game") -Recurse -File -Include *.gd, *.tscn, *.tres, *.txt, *.godot, *.cfg |
-	Where-Object { $_.FullName -notmatch '\\\.godot\\' }
+	Where-Object { $_.FullName -notmatch '\\\.godot\\' -and $_.FullName -notmatch '\\game\\vn_engine\\' }
 $docFiles = @(Get-Item (Join-Path $root "CLAUDE.md"), (Join-Path $root "AGENTS.md"), (Join-Path $root "README.md")) +
 	@(Get-ChildItem (Join-Path $root "docs") -Recurse -File -Filter *.md |
 		Where-Object { $_.FullName -notmatch '\\docs\\tunnel\\' -and $_.Name -ne 'tunnel_port_plan.md' })
