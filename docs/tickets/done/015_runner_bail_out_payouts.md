@@ -1,6 +1,6 @@
 # Ticket 015 — runner: the MC pulls Chip out, and the run pays what it earned
 
-**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** done 2026-11-21 (built by the scheduled resume run; not yet reviewed)
+**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** done 2026-11-21 (built by the scheduled resume run); reviewed 2026-11-22 (tests 35, 0 failed)
 
 ## Goal
 A run never restarts and never says "RUN OVER". When the shields run out, the MC calls it: a
