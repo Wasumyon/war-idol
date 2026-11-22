@@ -11,7 +11,7 @@ signal confirmed_manual(number: int)  ## the manual slot's number (GameState.man
 const CONFIRM := preload("res://ui/confirm.gd")
 const MENU_FRAME := preload("res://ui/menu_frame.gd")
 const DATA := preload("res://calendar/calendar_data.gd")
-const EMPTY_TEXT := "No restore points yet.\nOne is made at the start of every fifth day and before the big moments."
+const EMPTY_TEXT := "No autosaves yet.\nOne is made at the start of every fifth day and before the big moments."
 
 const NO_SAVES_TEXT := "No saves yet.
 Use Save in the in-game menu."

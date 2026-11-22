@@ -24,18 +24,16 @@ func _ready() -> void:
 	var speed := _slider("Text speed", SETTINGS.TEXT_SPEED_MIN, SETTINGS.TEXT_SPEED_MAX, 0.25, SETTINGS.text_speed)
 	speed.value_changed.connect(SETTINGS.set_text_speed)
 	sliders["text_speed"] = speed
+	# The switch sits in the control column, under the sliders (a CheckButton's own text would
+	# put its switch at the far right edge; Wasu's playtest, 2026-11-21).
+	var full_row := _row("Fullscreen")
 	fullscreen = CheckButton.new()
 	fullscreen.name = "Fullscreen"
-	fullscreen.text = "Fullscreen"
 	fullscreen.button_pressed = SETTINGS.fullscreen
 	fullscreen.toggled.connect(SETTINGS.set_fullscreen)
-	add_child(fullscreen)
-	var row := HBoxContainer.new()
-	add_child(row)
-	var label := Label.new()
-	label.text = "Restore points"
-	label.custom_minimum_size.x = 170
-	row.add_child(label)
+	full_row.add_child(fullscreen)
+	# The player-facing name is "Autosaves" (Wasu, 2026-11-21); the code still says restore points.
+	var row := _row("Autosaves kept")
 	restore_points = OptionButton.new()
 	restore_points.name = "RestorePoints"
 	for n in range(SETTINGS.RESTORE_POINTS_MIN, SETTINGS.RESTORE_POINTS_MAX + 1):
@@ -46,13 +44,19 @@ func _ready() -> void:
 	row.add_child(restore_points)
 
 
-func _slider(text: String, low: float, high: float, step: float, value: float) -> HSlider:
+## A row with its label in the left column; the caller adds the control.
+func _row(text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	add_child(row)
 	var label := Label.new()
 	label.text = text
 	label.custom_minimum_size.x = 170
 	row.add_child(label)
+	return row
+
+
+func _slider(text: String, low: float, high: float, step: float, value: float) -> HSlider:
+	var row := _row(text)
 	var slider := HSlider.new()
 	slider.name = text.replace(" ", "")
 	slider.min_value = low

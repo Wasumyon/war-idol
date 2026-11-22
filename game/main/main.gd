@@ -114,7 +114,7 @@ func return_to_title() -> void:
 ## Load (title or in-game menu, after its confirm): the restore point becomes the campaign
 ## save and play resumes from it, as Continue would. What was on screen is dropped unsaved.
 func load_restore_point(index: int) -> void:
-	await _load_save(GameState.load_restore_point.bind(index), "That restore point could not be loaded.")
+	await _load_save(GameState.load_restore_point.bind(index), "That autosave could not be loaded.")
 
 
 ## Load a manual save (same as above, from the Saves section of the Load page).
