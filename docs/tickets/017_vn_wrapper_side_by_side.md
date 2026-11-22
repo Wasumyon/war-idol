@@ -1,6 +1,6 @@
 # Ticket 017 — the engine VN as a War Idol segment, side by side (migration stage 3)
 
-**For:** Opus (linked session)   **Written by:** Claude, 2026-11-22   **Status:** open — after engine tickets 003 and 004
+**For:** Opus (linked session)   **Written by:** Claude, 2026-11-22   **Status:** open — ready (engine 003 `8678d40` and 004 `02b5c44` are done)
 
 ## Goal
 War Idol can play any scene through the shared engine from the debug panel (F9), with all of War Idol's own

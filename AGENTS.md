@@ -115,6 +115,9 @@ is git-ignored here. Its rules are in that repo's `README.md`; the ones that bit
   carry over, into the engine where they are general, or as hooks from `game/` where they are not.
 - **Player-facing VN behaviour follows Ren'Py's defaults** unless Wasu says otherwise (2026-11-22).
   The migration's settled answers are in `docs/vn_migration_plan.md`, "Decided by Wasu".
+- **What the engine already has, and what stays War Idol's**: the engine's `docs/STATUS.md`. Read it
+  before building any VN behaviour here. Rule: behaviour goes in the engine, the look stays here;
+  War Idol code never reads engine fields that start with `_` (ask for a public function instead).
 - At each export, note the engine commit (`git -C E:\Work\AI\_vn-engine log -1 --format=%h`) in `STATUS.md`.
 
 ## Git
