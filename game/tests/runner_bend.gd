@@ -6,13 +6,17 @@ const MAIN := preload("res://main/main.gd")
 const TRANSITION := preload("res://main/transition.gd")
 const PANEL := preload("res://ui/debug.gd")
 # Captured before ticket 005 changes, on 8a54529, with runner_routes' 600-frame
-# replay setup. Regenerated for ticket 011 (the battles and sweeps draw from the same seeded stream). Compare the actual entries, not just two new-code replays.
+# replay setup. Regenerated for ticket 011 (the battles and sweeps draw from the same seeded stream).
+# Extended for ticket 015: the replay now keeps the run live (it used to stop at "run over" after
+# three hits, which cut the log short); the first 11 entries are unchanged. Compare the actual
+# entries, not just two new-code replays.
 const BASELINE := [
 	["drone_hover", -1, -200], ["battle", -1, -88], ["battle", -1, -92],
 	["battle", -1, -87], ["battle", -1, -100], ["laser", -1, -109], ["target", 4, -150],
 	["target", 1, -170], ["emitter", 2, -190], ["target", 3, -210], ["target", 2, -230],
-	["battle", -1, -236], ["battle", -1, -235], ["battle", -1, -226],
-	["battle", -1, -236]
+	["target", 1, -270], ["emitter", 3, -290], ["target", 1, -310], ["target", 0, -350],
+	["target", 2, -370], ["battle", -1, -339], ["battle", -1, -319], ["battle", -1, -366],
+	["battle", -1, -354]
 ]
 const STRETCHES := ["left", "right", "rise", "crest"]
 var _failures := 0
@@ -219,6 +223,9 @@ func _replay_off() -> void:
 	await get_tree().process_frame
 	var seg := _segment()
 	var run: Node = seg._run
+	# Unattended, the rig takes hits; since ticket 015 the last shield starts a finale and the
+	# world stops when it ends, so keep the run live for the whole replay.
+	run.shields = 100000
 	var straight := true
 	var observed := 0
 	for frame in 600:

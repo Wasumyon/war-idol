@@ -72,7 +72,7 @@ func continue_run() -> void:
 		return
 	_done = true
 	finished.emit({
-		"outcome": "bad" if _run.shields <= 0 else "good",
+		"outcome": _run.outcome,
 		"followers": int(_run.followers),
 		"money": int(_run.money),
 	})

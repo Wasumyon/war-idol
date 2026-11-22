@@ -13,8 +13,13 @@ extends Node3D
 ##   SHIFT            dash
 ##   RIGHT MOUSE      zoom (slower, tighter viewfinder)
 ##   mouse            aim the viewfinder
-##   R                restart (handled by runner_segment.gd)
-##   ENTER            continue, after the run ends (runner_segment.gd)
+##   R                restart, debug builds only (runner_segment.gd)
+##   ENTER or click   continue, on the results card (runner_segment.gd)
+##
+## HOW A RUN ENDS (ticket 015; no restarts, no "run over")
+##   shields at zero  the MC calls it: "bailed", the burning finale (slowed, rig on fire, x2)
+##   timer runs out   "complete": the same slowed finale, calm, no fire, no bonus
+##   then the results card. start_finale() begins a finale; _end_run() stops the run.
 ##
 ## SCORING
 ##   Keep the viewfinder on a point of interest: FOLLOWERS accrue. DONATIONS
@@ -53,6 +58,15 @@ const VIG_RATE := 3.5
 const SHAKE_TIME := 0.25
 const SHAKE_AMOUNT := 0.35
 const BUMP_SFX := "res://assets/sfx/bump_thunk.ogg" # sound slot: no file yet, so it stays silent
+
+# The burning finale's screen edge: a warm tint that fades in.
+const WARM_COLOR := Color(1.0, 0.42, 0.1, 0.32)
+const WARM_FADE_IN := 0.6
+# After the finale the rig coasts to a stop while the card shows.
+const COAST_DECEL := 9.0
+
+signal finale_started(kind: String)
+signal run_ended
 
 var route_def: RouteDef
 var rng: RandomNumberGenerator
@@ -98,6 +112,16 @@ var _last_real_us := 0
 var shutter_frames_left := 0
 var _flash: ColorRect
 var _shutter_player: AudioStreamPlayer
+
+var outcome := ""            # "bailed", "complete" or "early" once a finale starts
+var finale_active := false
+var finale_burning := false  # the bailed finale: fire, warm edge, finale_mult
+var finale_left := 0.0       # world seconds left in the finale
+var finale_length := 0.0
+var bail_progress := -1.0    # how far along the route the shields went (0-1), -1 if they did not
+var _fire: RigFire
+var _warm: TextureRect
+var _coast := 0.0
 
 @onready var player = $Player
 @onready var cam: Camera3D = $Player/Camera3D
@@ -147,7 +171,7 @@ func _ready() -> void:
 	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
-	run_timer.timeout.connect(_end_run)
+	run_timer.timeout.connect(_on_route_time_up)
 	elapsed = clampf(start_t, 0.0, 1.0) * route_def.duration
 	# The rev-up comes before the run. A debug start_t above 0 skips it.
 	rev_up_length = route_def.rev_up_restart if restart else route_def.rev_up_first
@@ -163,6 +187,7 @@ func _ready() -> void:
 		$HUD.add_child(_debug_label)
 	_update_hud(1.0)
 	if elapsed >= route_def.duration:
+		outcome = "complete"
 		_end_run()
 
 
@@ -305,6 +330,8 @@ func _process(_delta: float) -> void:
 
 	# --- slow motion: the world's speed and the sound's pitch ---
 	_flash.color.a = maxf(0.0, _flash.color.a - SHUTTER_FLASH * real / SHUTTER_FLASH_TIME)
+	if _warm != null:
+		_warm.modulate.a = minf(1.0, _warm.modulate.a + real / WARM_FADE_IN)
 	director.step(real, _aim_tier >= AIM_SLOW_MIN_TIER and not rev_up_active and not player.ducking)
 	var scale := director.scale()
 	AudioServer.playback_speed_scale = scale
@@ -342,11 +369,17 @@ func _physics_process(delta: float) -> void:
 	if _chat != null:
 		_chat.tick(delta)
 	if not run_active:
+		_step_coast(delta)
 		return
 	if rev_up_active:
 		_step_rev_up(delta)
 	else:
 		elapsed = minf(route_def.duration, elapsed + delta)
+	if finale_active:
+		finale_left = maxf(0.0, finale_left - delta)
+		if finale_left <= 0.0:
+			_end_run()
+			return
 	_iframe = max(0.0, _iframe - delta)
 	_update_shake(delta)
 
@@ -364,7 +397,7 @@ func _physics_process(delta: float) -> void:
 		tier = int(target.tier)
 		mult = _proximity_mult(target)
 		seen_factor = fatigue.factor(target.type_name)
-		followers += route_def.follow_per_sec * float(target.value) * mult * seen_factor * delta * route_def.follower_mult
+		followers += route_def.follow_per_sec * float(target.value) * mult * seen_factor * delta * route_def.follower_mult * finale_bonus()
 		footage_by_type[target.type_name] = float(footage_by_type.get(target.type_name, 0.0)) + 1.0
 		# Donations are stochastic but driven by follower count.
 		money += followers * route_def.donation_rate * delta * rng.randf_range(0.5, 1.5) * route_def.money_mult
@@ -386,7 +419,7 @@ func _physics_process(delta: float) -> void:
 		or Input.is_physical_key_pressed(KEY_Q)
 	var good_snap: bool = not rev_up_active and target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
 	if snap_down and not _snap_prev and good_snap:
-		followers += SNAP_BURST * mult * seen_factor * route_def.follower_mult
+		followers += SNAP_BURST * mult * seen_factor * route_def.follower_mult * finale_bonus()
 		fatigue.add_snap(target.type_name)
 		_snap_cd = SNAP_COOLDOWN
 		snap_toast.modulate.a = 1.0
@@ -431,15 +464,79 @@ func _proximity_mult(target) -> float:
 	return 1.0 + (MAX_MULT - 1.0) * t
 
 
+## A hit costs a shield. The last one makes the MC call it: the burning finale. Once a finale is
+## on, hits still blink the rig and flash the shields, but cost nothing.
 func on_player_hit() -> void:
 	if not run_active or rev_up_active or _iframe > 0.0:
 		return
 	_iframe = IFRAMES
-	shields -= 1
 	player.start_invuln(IFRAMES)
 	_flash_shields()
+	if finale_active:
+		return
+	shields = maxi(0, shields - 1)
 	if shields <= 0:
-		_end_run()
+		bail_progress = clampf(elapsed / route_def.duration, 0.0, 1.0)
+		start_finale("bailed")
+
+
+func _on_route_time_up() -> void:
+	start_finale("complete")
+
+
+## Starts the last seconds of the run. "bailed" (shields gone) and "complete" (route time up)
+## get finale_seconds at slow-motion tier 3; "bailed" also burns and pays finale_mult.
+## "early" (the player turned back) gets early_seconds at full speed. Only one finale per run.
+func start_finale(kind: String) -> void:
+	if not run_active or finale_active or rev_up_active:
+		return
+	outcome = kind
+	finale_active = true
+	finale_burning = kind == "bailed"
+	finale_length = route_def.early_seconds if kind == "early" else route_def.finale_seconds
+	finale_left = finale_length
+	run_timer.stop()
+	if kind != "early":
+		director.start_finale(route_def.finale_scale, route_def.finale_ease)
+	if finale_burning:
+		_ignite()
+	finale_started.emit(kind)
+
+
+## Filming and snaps pay this much more right now (grazes never do).
+func finale_bonus() -> float:
+	return route_def.finale_mult if finale_burning else 1.0
+
+
+func _ignite() -> void:
+	_fire = RigFire.new()
+	player.add_child(_fire)
+	var grad := Gradient.new()
+	grad.set_color(0, Color(WARM_COLOR.r, WARM_COLOR.g, WARM_COLOR.b, 0.0))
+	grad.set_color(1, WARM_COLOR)
+	grad.add_point(0.55, Color(WARM_COLOR.r, WARM_COLOR.g, WARM_COLOR.b, 0.0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	_warm = TextureRect.new()
+	_warm.texture = tex
+	_warm.stretch_mode = TextureRect.STRETCH_SCALE
+	_warm.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_warm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_warm.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_warm.modulate.a = 0.0
+	$HUD.add_child(_warm)
+	$HUD.move_child(_warm, vignette.get_index() + 1)
+
+
+## After the run the rig rolls on and slows to a stop under the card.
+func _step_coast(delta: float) -> void:
+	if _coast <= 0.0:
+		return
+	_coast = move_toward(_coast, 0.0, COAST_DECEL * delta)
+	player.position.z -= _coast * delta
 
 
 func _flash_shields() -> void:
@@ -454,7 +551,8 @@ func _update_hud(mult: float) -> void:
 	shields_label.text = "Shields: %d" % shields
 	speed_label.text = "%d m/s   x%.1f" % [int(player.speed), mult]
 	# The timer is held until the rev-up ends: show the full run time meanwhile.
-	var t := int(ceil(route_def.duration if rev_up_active else run_timer.time_left))
+	# In a finale the timer counts down its last seconds.
+	var t := int(ceil(route_def.duration if rev_up_active else (finale_left if finale_active else run_timer.time_left)))
 	time_label.text = "%02d:%02d" % [int(t / 60.0), t % 60]
 	if _debug_label != null:
 		_debug_label.text = "%s | %s | %.1f / %.1fs | intensity %.2f | bend %s" % [
@@ -462,10 +560,19 @@ func _update_hud(mult: float) -> void:
 			"on" if route_def.bend_scale != 0.0 else "off"]
 
 
+## Stops the run: the world freezes (spawner and hazards), the rig coasts, time goes back to
+## normal. Normally the finale's end calls it; tests call it directly to end a run at once.
 func _end_run() -> void:
+	if not run_active:
+		return
+	if outcome == "":
+		outcome = "bailed" if shields <= 0 else "complete"
 	run_active = false
+	finale_active = false
 	rev_up_active = false
 	player.rev_up = false
+	_coast = player.speed
+	$Spawner.process_mode = Node.PROCESS_MODE_DISABLED
 	director.reset()
 	shutter_frames_left = 0
 	_restore_time()
@@ -477,6 +584,7 @@ func _end_run() -> void:
 	vignette.material.set_shader_parameter("intensity", VIG_BASE)
 	points_label.text = "Followers: %d" % int(followers)
 	money_label.text = "$%d" % int(money)
-	shields_label.text = "RUN OVER - R restart, Enter continue"
+	shields_label.text = "Shields: %d" % shields
 	speed_label.text = ""
 	time_label.text = "00:00"
+	run_ended.emit()

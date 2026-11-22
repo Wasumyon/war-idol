@@ -23,6 +23,19 @@ class_name RouteDef extends Resource
 # a setpiece can use an alert colour instead.
 @export var lock_color := Color(0.45, 1.0, 0.55)
 
+@export_group("Finale")
+# How a run ends (ticket 015). Shields at zero: the MC calls it, the burning finale. The route
+# timer running out: the calmer "complete" finale. Holding the bail-out key: a short "early" one.
+@export var finale_seconds := 6.0  # world seconds left once the MC calls it (bailed and complete)
+@export var finale_scale := 0.8    # slow-motion tier 3: the world's speed through the finale
+@export var finale_ease := 0.3     # real seconds to ease into it
+@export var finale_mult := 2.0     # filming and snaps pay this much more while the rig burns
+@export var early_seconds := 3.0   # the early bail-out's finale: no slow motion, no fire, no bonus
+@export var early_hold := 1.0      # real seconds the bail-out key must be held
+# A normal full run's followers (measured, ticket 015): above BailOutLines.HUGE_FACTOR times
+# this, a burning finale plays the bailed_huge lines.
+@export var typical_followers := 1000.0
+
 @export_group("Tier")
 @export_enum("easy", "medium", "hard", "premium") var tier: String = "easy"
 @export var follower_mult := 1.0

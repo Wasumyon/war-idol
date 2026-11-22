@@ -31,11 +31,11 @@ func _ready() -> void:
 	var r: Dictionary = _results[0] if not _results.is_empty() else {}
 	_check(r.has("outcome") and r.has("followers") and r.has("money") and r.size() == 3,
 		"result has exactly outcome, followers, money")
-	_check(r.get("outcome") == "good", "shields left means a good outcome")
+	_check(r.get("outcome") == "complete", "shields left means a complete outcome")
 	seg.continue_run()
 	_check(_results.size() == 1, "finished never fires twice")
 
-	# Bad outcome and restart, on a second segment.
+	# Bailed outcome and restart, on a second segment.
 	var seg2: Node = load("res://minigames/runner/runner_segment.tscn").instantiate()
 	seg2.begin({})
 	var results2: Array[Dictionary] = []
@@ -64,8 +64,8 @@ func _ready() -> void:
 	enter.keycode = KEY_ENTER
 	enter.pressed = true
 	seg2._unhandled_input(enter)
-	_check(results2.size() == 1 and results2[0].get("outcome") == "bad" and results2[0].get("followers") == 77,
-		"Enter ends with a bad outcome and the run's followers")
+	_check(results2.size() == 1 and results2[0].get("outcome") == "bailed" and results2[0].get("followers") == 77,
+		"Enter ends with a bailed outcome and the run's followers")
 
 	print("runner smoke: %d failures" % _failures)
 	get_tree().quit(1 if _failures else 0)

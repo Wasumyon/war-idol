@@ -62,8 +62,8 @@ const SEGMENTS := {
 		"blurb": "Story. Chip has a route and will not hear no.",
 		"args": {"route": "medium", "zone": "perimeter"},
 		"outcomes": {
-			"good": {"followers": 200, "money": 150, "flags": {"perimeter_filmed": true}},
-			"bad": {"followers": 20, "money": 40},
+			"complete": {"followers": 200, "money": 150, "flags": {"perimeter_filmed": true}},
+			"bailed": {"followers": 20, "money": 40},
 		},
 	},
 	"offer_runner_easy": {
@@ -73,8 +73,8 @@ const SEGMENTS := {
 		"blurb": "Frontline, easy route.",
 		"args": {"route": "easy", "zone": "supply_road"},
 		"outcomes": {
-			"good": {"followers": 60, "money": 70},
-			"bad": {"followers": 5, "money": 20},
+			"complete": {"followers": 60, "money": 70},
+			"bailed": {"followers": 5, "money": 20},
 		},
 	},
 	"offer_runner_hard": {
@@ -85,8 +85,8 @@ const SEGMENTS := {
 		"args": {"route": "hard", "zone": "sulfur_pits"},
 		"requires": {"flags_all": ["perimeter_filmed"]},
 		"outcomes": {
-			"good": {"followers": 260, "money": 220},
-			"bad": {"followers": 10, "money": 0},
+			"complete": {"followers": 260, "money": 220},
+			"bailed": {"followers": 10, "money": 0},
 		},
 	},
 	"offer_canteen": {

@@ -7,7 +7,7 @@ class_name TimeDirector extends RefCounted
 ##      (the design doc says 50%, which is too strong for something this common), for at most
 ##      AIM_MAX seconds at a time, then ease back; the aim has to leave the subject before it
 ##      can slow time again. It also pushes the camera in a little (`push_in()`).
-##   3. The finale: set `finale_scale` below 1.0 and it is held. The bail-out ticket uses it.
+##   3. The finale: `start_finale()` eases `finale_scale` down and holds it until reset().
 ## All times here are REAL seconds (run.gd feeds it real frame time), so the cursor, the
 ## viewfinder and the HUD never feel slowed. The world's speed is `scale()`.
 
@@ -22,7 +22,10 @@ const AIM_IN_RATE := 3.0   # per second: how fast the aim slow-down eases in
 const AIM_OUT_RATE := 2.5
 const AIM_PUSH_IN := 0.06  # fraction the field of view narrows at full aim slow-down
 
-var finale_scale := 1.0    # tier 3 hook: 1.0 = off
+var finale_scale := 1.0    # tier 3: 1.0 = off. start_finale() eases it down and holds it.
+
+var _finale_target := 1.0
+var _finale_rate := 0.0
 
 var _close_t := 1.0e9      # seconds since the last close call began
 var _cooldown := 0.0
@@ -40,7 +43,15 @@ func trigger_close_call() -> bool:
 	return true
 
 
+## Tier 3, the finale: eases the world to `target` over `ease` real seconds and holds it there
+## until reset(). It wins over tiers 1 and 2 only while it is the slowest (scale() takes the min).
+func start_finale(target: float, ease: float) -> void:
+	_finale_target = target
+	_finale_rate = absf(finale_scale - target) / maxf(ease, 0.001)
+
+
 func step(real_delta: float, aiming: bool) -> void:
+	finale_scale = move_toward(finale_scale, _finale_target, _finale_rate * real_delta) if _finale_rate > 0.0 else finale_scale
 	_close_t += real_delta
 	_cooldown = maxf(0.0, _cooldown - real_delta)
 	if aiming:
@@ -102,3 +113,5 @@ func reset() -> void:
 	_aim_held = 0.0
 	_aim_locked = false
 	finale_scale = 1.0
+	_finale_target = 1.0
+	_finale_rate = 0.0
