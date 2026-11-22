@@ -30,6 +30,7 @@ func _ready() -> void:
 	await _check_kill_angles()
 	await _check_battles_by_intensity()
 	await _check_sweeps()
+	await _check_cues()
 	print("runner spectacle: %d failures" % _failures)
 	get_tree().quit(1 if _failures else 0)
 
@@ -135,3 +136,53 @@ func _check_sweeps() -> void:
 		off.sweep_interval = 0.0
 		var quiet: Dictionary = await _harness.simulate(off, SEEDS[0], 60.0)
 		_check(quiet.spawn_log.filter(func(e): return e.kind == "sweep").is_empty(), "%s: sweep_interval 0 turns sweeps off" % def.zone_id)
+
+
+## The off-screen cue: at most two at once, never over the lanes, and only for kills that are
+## coming or tier-4 events that are off screen.
+func _check_cues() -> void:
+	var view := Vector2(960.0, 540.0)
+	var alerts := VisorAlerts.new()
+	add_child(alerts)
+	var cam := Camera3D.new()
+	cam.fov = 78.0
+	add_child(cam)
+	cam.global_position = Vector3(0.0, 2.0, 0.0)
+	var lanes := VisorAlerts.lane_area(view)
+	var worst := 0
+	var overlaps := 0
+	var shown_when_onscreen := 0
+	var subjects_made: Array[Node3D] = []
+	# Many events at once, on both sides, ahead and behind.
+	for i in 8:
+		var e := Explosion.new()
+		add_child(e)
+		e.global_position = Vector3((-1.0 if i % 2 == 0 else 1.0) * (40.0 + i * 6.0), 2.0, -10.0 + i * 3.0)
+		subjects_made.append(e)
+	var visible_one := Explosion.new()
+	add_child(visible_one)
+	visible_one.global_position = Vector3(0.0, 2.0, -60.0) # dead ahead: on screen
+	for mouse in [Vector2(480, 270), Vector2(20, 230), Vector2(940, 300)]:
+		var cues := alerts.compute_cues(cam, view, mouse, subjects_made)
+		worst = maxi(worst, cues.size())
+		for c in cues:
+			if (c.rect as Rect2).intersects(lanes):
+				overlaps += 1
+			if (c.rect as Rect2).intersects(Rect2(mouse - Vector2(70, 50), Vector2(140, 100))):
+				overlaps += 1
+		var on_screen: Array[Node3D] = [visible_one]
+		shown_when_onscreen += alerts.compute_cues(cam, view, mouse, on_screen).size()
+	_check(worst == 2, "eight off-screen events show exactly two cues at most (%d)" % worst)
+	_check(overlaps == 0, "no cue overlaps the lane area or the viewfinder (%d overlaps)" % overlaps)
+	_check(shown_when_onscreen == 0, "an event that is on screen gets no cue")
+	# Only kills that are coming: a fresh fighter (5 HP, not doomed) is not a subject.
+	var f := Fighter.new()
+	add_child(f)
+	f.global_position = Vector3(50.0, 2.0, -10.0)
+	var plain := alerts.cue_subjects().filter(func(n): return n == f)
+	_check(plain.is_empty(), "a fighter that is not about to die gets no cue")
+	f.doomed = true
+	f.hp = 2
+	_check(not alerts.cue_subjects().filter(func(n): return n == f).is_empty(), "a doomed fighter at 2 HP or less gets a cue")
+	alerts.free()
+	cam.free()

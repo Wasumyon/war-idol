@@ -108,6 +108,7 @@ func _ready() -> void:
 	add_child(_lock)
 	_lock.setup(player, $LaneLines.material, route_def.lock_color)
 	alerts = VisorAlerts.new()
+	alerts.cue_color = route_def.lock_color
 	$HUD.add_child(alerts)
 	$Spawner.sweep_warned.connect(alerts.warn_sweep)
 	update_bend_visuals()
