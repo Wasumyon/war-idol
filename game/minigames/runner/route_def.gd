@@ -34,7 +34,7 @@ class_name RouteDef extends Resource
 @export var early_hold := 1.0      # real seconds the bail-out key must be held
 # A normal full run's followers (measured, ticket 015): above BailOutLines.HUGE_FACTOR times
 # this, a burning finale plays the bailed_huge lines.
-@export var typical_followers := 1000.0
+@export var typical_followers := 20800.0
 
 @export_group("Tier")
 @export_enum("easy", "medium", "hard", "premium") var tier: String = "easy"

@@ -20,4 +20,5 @@ far_texture = ExtResource("3_far")
 tier = "medium"
 follower_mult = 1.25
 money_mult = 1.25
+typical_followers = 27600.0
 intensity = SubResource("Curve_pacing")

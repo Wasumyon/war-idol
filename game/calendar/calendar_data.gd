@@ -13,6 +13,8 @@ extends RefCounted
 ##   once      an offer that disappears after it is played
 ##   outputs   {flags, stats, followers, money} applied on completion
 ##   outcomes  result.outcome -> a further outputs dictionary
+##   pay       optional {followers: k, money: k}: adds int(result.followers * k) and
+##             int(result.money * k) to the outputs (the runner pays what the run earned)
 ##   place     optional: where it happens, for the Load screen (falls back to title)
 ##   restore   optional: "big_choice" | "debt_wall" | "finale". A restore point is made
 ##             when the segment starts, so loading it replays the segment from its start.
@@ -35,6 +37,20 @@ const SLOT_NAMES := ["Day", "Evening"]
 const SLOT_KEYS := ["day", "evening"]
 const RESTORE_MARKS := ["big_choice", "debt_wall", "finale"]
 const DEBT_WALLS: Array[int] = []
+
+# Runner pay scales (ticket 015): the segment pays int(run total * scale). Set so a typical full
+# run pays about the old fixed "good" amounts. Measured 2026-11-21 with a bot that films the best
+# subject in view all route and snaps when it can (2 seeds per route, 90 s + the 6 s finale):
+#   perimeter    27647 followers, $6638   -> about 200 followers, $150
+#   supply road  20795 followers, $3730   -> about 60 followers, $70
+#   sulfur pits  35025 followers, $11354  -> about 260 followers, $220
+# A player films less than the bot, so real runs pay somewhat less. Provisional: tune in playtest.
+const PAY_PERIMETER_F := 0.0072
+const PAY_PERIMETER_M := 0.0226
+const PAY_SUPPLY_F := 0.0029
+const PAY_SUPPLY_M := 0.0188
+const PAY_SULFUR_F := 0.0074
+const PAY_SULFUR_M := 0.0194
 
 const SEGMENTS := {
 	"d01_opener": {
@@ -61,10 +77,10 @@ const SEGMENTS := {
 		"title": "Frontline: the perimeter road",
 		"blurb": "Story. Chip has a route and will not hear no.",
 		"args": {"route": "medium", "zone": "perimeter"},
-		"outcomes": {
-			"complete": {"followers": 200, "money": 150, "flags": {"perimeter_filmed": true}},
-			"bailed": {"followers": 20, "money": 40},
-		},
+		# Every finished run counts: the flag never depends on the score (ticket 015).
+		"outputs": {"flags": {"perimeter_filmed": true}},
+		"pay": {"followers": PAY_PERIMETER_F, "money": PAY_PERIMETER_M},
+		"outcomes": {},
 	},
 	"offer_runner_easy": {
 		"type": "minigame",
@@ -72,10 +88,8 @@ const SEGMENTS := {
 		"title": "Film the supply road",
 		"blurb": "Frontline, easy route.",
 		"args": {"route": "easy", "zone": "supply_road"},
-		"outcomes": {
-			"complete": {"followers": 60, "money": 70},
-			"bailed": {"followers": 5, "money": 20},
-		},
+		"pay": {"followers": PAY_SUPPLY_F, "money": PAY_SUPPLY_M},
+		"outcomes": {},
 	},
 	"offer_runner_hard": {
 		"type": "minigame",
@@ -84,10 +98,8 @@ const SEGMENTS := {
 		"blurb": "Frontline, hard route. Opens once the perimeter is on tape.",
 		"args": {"route": "hard", "zone": "sulfur_pits"},
 		"requires": {"flags_all": ["perimeter_filmed"]},
-		"outcomes": {
-			"complete": {"followers": 260, "money": 220},
-			"bailed": {"followers": 10, "money": 0},
-		},
+		"pay": {"followers": PAY_SULFUR_F, "money": PAY_SULFUR_M},
+		"outcomes": {},
 	},
 	"offer_canteen": {
 		"type": "vn",

@@ -187,14 +187,21 @@ func _check_calendar() -> void:
 	_check(_offers(hub) == ["d03_frontline"], "Day 3 scripts the frontline")
 	var runner: Node = await _choose(hub, "d03_frontline")
 	_check(runner.name == &"RunnerSegment", "a minigame day plays in the world layer")
+	# The run pays its own totals, scaled by the segment's "pay" (ticket 015).
+	var pay: Dictionary = load("res://calendar/calendar_data.gd").SEGMENTS["d03_frontline"].pay
+	var paid_f := 120 + int(20000.0 * float(pay.followers))
+	var paid_m := 140 + int(5000.0 * float(pay.money))
+	runner._run.followers = 20000.0
+	runner._run.money = 5000.0
 	runner._run._end_run()
 	runner.continue_run()
 	hub = await _main.shown
-	_check(GameState.followers == 320 and GameState.money == 290, "the minigame outcome pays once")
+	_check(GameState.followers == paid_f and GameState.money == paid_m and paid_f > 120 and paid_m > 140,
+		"the minigame pays its run's scaled totals, once")
 	_check(GameState.has_flag("perimeter_filmed") and GameState.day == 3 and GameState.slot == 1, "the minigame day uses one slot")
 	_check("offer_runner_hard" in _offers(hub), "the flag opens the gated offer")
 	_reload()
-	_check(GameState.followers == 320 and GameState.money == 290 and GameState.slot == 1, "the payout survives reload")
+	_check(GameState.followers == paid_f and GameState.money == paid_m and GameState.slot == 1, "the payout survives reload")
 
 	hub = await _boot()
 	story = await _choose(hub, "offer_canteen")

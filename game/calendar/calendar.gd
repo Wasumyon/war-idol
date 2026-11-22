@@ -79,6 +79,11 @@ static func outputs_for(id: String, result: Dictionary) -> Dictionary:
 			out[key].merge(extra[key], true)
 		else:
 			out[key] = extra[key]
+	# "pay" scales the run's own totals into the outputs (the runner, ticket 015).
+	var pay: Dictionary = seg.get("pay", {})
+	for key in ["followers", "money"]:
+		if pay.has(key):
+			out[key] = int(out.get(key, 0)) + int(float(result.get(key, 0)) * float(pay[key]))
 	return out
 
 
