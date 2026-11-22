@@ -41,6 +41,12 @@ const MARK_COLORS := {
 ## true: after the last point go to the first. false: walk the points back and forth.
 @export var patrol_loop := true
 @export var patrol_wait := 1.5
+@export_group("Sleeper")
+## He starts asleep: no cone, a "z" over him. A noise wakes him (sprinting footsteps too);
+## he investigates, then stands guard where he slept with a short cone, for good.
+@export var asleep := false
+## His cone once he is back at his post after waking.
+@export var woken_cone_length := 5.0
 @export_group("Vision")
 @export var cone_angle_deg := 70.0
 @export var cone_length := 9.0
@@ -105,6 +111,8 @@ var _search_point := Vector3.ZERO
 var _home: Transform3D
 ## Seconds he stands off after reaching the player (the player's invulnerability).
 var _paused := 0.0
+## A sleeper who has woken: his only patrol point is where he slept.
+var _woken := false
 
 var _cone: MeshInstance3D
 var _cone_mesh := ImmediateMesh.new()
@@ -141,6 +149,7 @@ func _ready() -> void:
 	add_child(_hearing)
 	_build_marks()
 	_set_state(State.PATROL)
+	_lie_down(asleep)
 
 
 func setup(director_: Node, player_: CharacterBody3D) -> void:
@@ -160,7 +169,7 @@ func is_alerted() -> bool:
 
 
 func can_see(target: CharacterBody3D) -> bool:
-	if state == State.KNOCKED_OUT:
+	if state == State.KNOCKED_OUT or asleep:
 		return false
 	if director and director.is_concealed(target.global_position):
 		return false
@@ -170,7 +179,7 @@ func can_see(target: CharacterBody3D) -> bool:
 	if to.y > height_step or (to.y < -height_step and not is_alerted()):
 		return false
 	to.y = 0.0
-	if to.length() > cone_length:
+	if to.length() > sight_length():
 		return false
 	if to.length() > 0.05 and _forward().angle_to(to) > deg_to_rad(cone_angle_deg) * 0.5:
 		return false
@@ -187,6 +196,16 @@ func can_see(target: CharacterBody3D) -> bool:
 	return true
 
 
+## How far he sees now: a woken sleeper back at his post has a short cone.
+func sight_length() -> float:
+	return woken_cone_length if _woken and state == State.PATROL else cone_length
+
+
+## A woken sleeper: awake for good, standing guard where he slept.
+func is_woken() -> bool:
+	return _woken
+
+
 func can_hear(target: CharacterBody3D) -> bool:
 	if state == State.KNOCKED_OUT:
 		return false
@@ -197,7 +216,8 @@ func can_hear(target: CharacterBody3D) -> bool:
 # --- what the director tells him ---
 
 func enter_alarm() -> void:
-	if state == State.KNOCKED_OUT:
+	# A sleeper sleeps through the area alarm: only a noise wakes him.
+	if state == State.KNOCKED_OUT or asleep:
 		return
 	meter = 1.0
 	_set_state(State.ALARMED)
@@ -207,6 +227,8 @@ func enter_alarm() -> void:
 func hear_noise(center: Vector3) -> void:
 	if state == State.KNOCKED_OUT or state == State.ALARMED:
 		return
+	if asleep:
+		_wake()
 	meter = maxf(meter, suspicious_at)
 	_unnoticed = 0.0
 	_enter_suspicious(center)
@@ -249,6 +271,10 @@ func _physics_process(delta: float) -> void:
 	if director == null or player == null or state == State.KNOCKED_OUT:
 		return
 	_sense(delta)
+	if asleep:
+		_halt(delta)
+		redraw()
+		return
 	if _paused > 0.0:
 		_paused -= delta
 		_halt(delta)
@@ -273,7 +299,7 @@ func _sense(delta: float) -> void:
 	if sees:
 		var flat := player.global_position - global_position
 		flat.y = 0.0
-		var closeness := 1.0 - clampf(flat.length() / cone_length, 0.0, 1.0)
+		var closeness := 1.0 - clampf(flat.length() / sight_length(), 0.0, 1.0)
 		meter += lerpf(fill_far, fill_near, closeness) * speed_up * delta
 		_unnoticed = 0.0
 	elif can_hear(player):
@@ -361,11 +387,30 @@ func _enter_suspicious(interest: Vector3) -> void:
 	_set_state(State.SUSPICIOUS)
 
 
+## Wakes for good: his patrol becomes the spot where he slept, facing the way he lay.
+func _wake() -> void:
+	asleep = false
+	_woken = true
+	_points = [_home.origin]
+	_sentry_yaw = _home.basis.get_euler().y
+	_patrol_i = 0
+	_patrol_dir = 1
+	_lie_down(false)
+	_mark.text = MARKS[state]
+
+
+## The stand-in pose: lying on his back while asleep.
+func _lie_down(on: bool) -> void:
+	var visual := $Visual as Node3D
+	visual.rotation.x = PI / 2 if on else 0.0
+	visual.position.y = 0.35 if on else 0.0
+
+
 func _set_state(value: State) -> void:
 	if value != state:
 		_has_dest = false
 	state = value
-	_mark.text = MARKS[value]
+	_mark.text = "z" if asleep else MARKS[value]
 	_mark.modulate = MARK_COLORS[value]
 	_cone_mat.albedo_color = CONE_COLORS[value]
 
@@ -449,7 +494,8 @@ func redraw() -> void:
 		level = Overlay.NONE
 	_hearing.visible = level == Overlay.FULL and state != State.ALARMED
 	_cone_mesh.clear_surfaces()
-	if level == Overlay.NONE:
+	# A sleeper has no cone and no facing marker, only his "z" (and his hearing in Q).
+	if level == Overlay.NONE or asleep:
 		return
 	var reach := _cone_reach() if level == Overlay.FULL else _marker_reach()
 	_add_fan(reach, 1.0, 0.06, _cone_mat)
@@ -550,9 +596,9 @@ func _cone_reach() -> PackedFloat32Array:
 	for i in cone_rays + 1:
 		var a := lerpf(-half, half, float(i) / cone_rays)
 		var dir := global_basis * Vector3(sin(a), 0.0, -cos(a))
-		var length := _ray_length(space, eye, dir, cone_length, L.SIGHT)
+		var length := _ray_length(space, eye, dir, sight_length(), L.SIGHT)
 		if crouched:
-			length = minf(length, _ray_length(space, low, dir, cone_length, L.COVER))
+			length = minf(length, _ray_length(space, low, dir, sight_length(), L.COVER))
 		reach.append(_clip_to_floor(space, eye, dir, length))
 	return reach
 

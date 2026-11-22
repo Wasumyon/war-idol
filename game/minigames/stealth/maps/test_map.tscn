@@ -222,3 +222,8 @@ patrol_loop = false
 position = Vector3(13, 0, 9)
 rotation = Vector3(0, 1.5708, 0)
 patrol = NodePath("../../Patrols/EastSentry")
+
+[node name="Sleeper" parent="Guards" instance=ExtResource("4")]
+position = Vector3(14, 0, -10)
+rotation = Vector3(0, 3.14159, 0)
+asleep = true

@@ -126,7 +126,7 @@ func _senses() -> void:
 	var p: CharacterBody3D = _s.player
 	var g: CharacterBody3D = _s.map.get_node("Guards/EastSentry")
 	var dt := 1.0 / 60.0
-	_check(_s.map.guards.size() == 4, "the map's four guards are collected")
+	_check(_s.map.guards.size() == 5, "the map's five guards are collected")
 	_check(g.state == g.State.PATROL and g.meter == 0.0, "guards start on patrol")
 
 	# The sentry stands at (13, 9) looking west; the tests turn him by hand.
