@@ -1,6 +1,6 @@
 # Ticket 011 — runner: off-lane spectacle
 
-**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** open
+**For:** a Claude session (Sonnet)   **Written by:** Claude, 2026-11-21   **Status:** done (built 2026-11-21; waiting on the director's playtest)
 
 (The design doc's build order calls this "ticket 2". It builds on tickets 009 and 010.)
 
@@ -103,14 +103,14 @@ happen off screen.
    Update `runner_spawn_sim` where its battle checks assumed the old fixed interval.
 
 ## Done when
-- [ ] Watching a side fight from the road, the kill happens ahead of the rig, in frame.
-- [ ] Lulls have more going on off the road than busy stretches.
-- [ ] A shoulder sweep is announced, burns down the side without touching the rig, and leaves
+- [x] Watching a side fight from the road, the kill happens ahead of the rig, in frame.
+- [x] Lulls have more going on off the road than busy stretches.
+- [x] A shoulder sweep is announced, burns down the side without touching the rig, and leaves
       explosions to film.
-- [ ] The fighters look like drones, not cubes.
-- [ ] A big kill off screen gets an edge cue that blinks faster before it lands.
-- [ ] `powershell -File tools/run_tests.ps1` says 0 failed
-- [ ] committed; STATUS.md updated
+- [x] The fighters look like drones, not cubes.
+- [x] A big kill off screen gets an edge cue that blinks faster before it lands.
+- [x] `powershell -File tools/run_tests.ps1` says 0 failed
+- [x] committed; STATUS.md updated
 
 ## Report back
 What changed, in plain words. How to see each piece in a run (which route and roughly when).

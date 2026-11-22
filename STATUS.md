@@ -1,6 +1,6 @@
 # War Idol — status
 
-Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-21 (ticket 011 written).
+Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-21 (ticket 011 built).
 
 ## Focus
 - **The runner and the stealth minigame.** Both will be playtested through upcoming game jams.
