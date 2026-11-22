@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="VNConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vn_engine/vn_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+initial_player_name = "Blockhead"
+blank_player_name = "Phoroneus"
+chapters = Array[String]([])
+stat_names = Array[String](["hype", "sympathy", "bloodlust", "drama", "patriotism"])
+custom_verbs = Array[String](["file"])
+debug_jump_key = "Shift+F1"
+debug_staging_key = "Shift+F2"
+debug_script_edit_key = "Shift+F3"
+skip_hold_key = "Ctrl"
+music_bus = "Music"
+sfx_bus = "SFX"
+ui_bus = "SFX"
+scenes_folder = "res://story/scenes/"
+img_folder = "res://assets/img/"
+sfx_folder = "res://assets/sfx/"
+music_folder = "res://assets/music/"
+portraits_folder = "res://assets/img/portraits/"
+use_os_language = false
+design_screen_size = Vector2i(960, 540)
+default_background_color = Color(0.07, 0.07, 0.09, 1)

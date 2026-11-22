@@ -5,6 +5,8 @@ extends CanvasLayer
 ## panel's bottom row, labelled with its key, so the panel is the list of them.
 ## To add one: a _hotkey() line in _ready() and a debug_* function on Main.
 ## F1–F2 and F12 are left free (help, OS screenshot tools); F3 is the panel itself.
+## Shift+F1/F2/F3 belong to the VN engine's debug tools in an engine scene, so a key with Shift
+## held is ignored here.
 
 var _state: Label
 var _day: SpinBox
@@ -13,6 +15,8 @@ var _hotkeys := {}   ## keycode -> Callable
 var _runner_stage: OptionButton
 var _runner_seed: SpinBox
 var _runner_start: SpinBox
+var _vn_scene: OptionButton
+var _vn_shot: OptionButton
 
 
 func _ready() -> void:
@@ -85,6 +89,30 @@ func _ready() -> void:
 		hide()
 		get_parent().debug_runner(str(_runner_stage.get_selected_metadata()),
 			int(_runner_seed.value), float(_runner_start.value)))
+	# The shared VN engine, side by side with the old player (ticket 017).
+	var vn_row := HBoxContainer.new()
+	column.add_child(vn_row)
+	_vn_scene = OptionButton.new()
+	vn_row.add_child(_vn_scene)
+	_vn_scene.add_item("Day 1 opening (00-04)")
+	_vn_scene.set_item_metadata(0, Array(GameState.chapters))
+	for dir in ["res://story/scenes/", "res://story/scenes/placeholder/"]:
+		var scenes := DirAccess.get_files_at(dir)
+		scenes.sort()
+		for file in scenes:
+			if file.ends_with(".txt") and not file.begins_with("_"):
+				_vn_scene.add_item(file.get_basename())
+				_vn_scene.set_item_metadata(_vn_scene.item_count - 1, [dir + file])
+	var shot_label := Label.new()
+	shot_label.text = "First shot"
+	vn_row.add_child(shot_label)
+	_vn_shot = OptionButton.new()
+	_vn_shot.add_item("capture")
+	_vn_shot.add_item("miss")
+	vn_row.add_child(_vn_shot)
+	_hotkey(vn_row, KEY_F9, "Play scene in engine VN (hub only)", func() -> void:
+		hide()
+		get_parent().debug_vn(_vn_scene.get_selected_metadata(), _vn_shot.get_item_text(_vn_shot.selected)))
 
 
 func _hotkey(parent: Node, key: Key, text: String, action: Callable) -> void:
@@ -103,6 +131,8 @@ func _button(parent: Node, text: String, action: Callable) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
+	if event.shift_pressed:
+		return   # Shift+F1/F2/F3 are the VN engine's own debug tools (story/vn_config.tres)
 	if event.keycode == KEY_F3:
 		visible = not visible
 		_day.value = GameState.day

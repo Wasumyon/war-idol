@@ -1,0 +1,10 @@
+# Fixture for vn_state_round_trip (ticket 017). Not a story scene.
+@ file placeholder_person
+Chip: We met Placeholder Person today.
++ hype 3
+Chip: Five times 3 is 5\*3, **not** 8.
+Chip: The visor says {{secret|nope}}.
+? Left
++ sympathy 2
+? Right
+Chip: The end.

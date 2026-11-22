@@ -17,9 +17,13 @@ Godot **4.7.x**, GDScript, Forward Plus, 960×540. **The game is the root `game/
   Story / HUD / Pause / Dossier (the files, an overlay, not a segment) / Transition / Debug.
 - **Debug builds:** F3 opens the debug panel; F4 files every dossier entry; F5 toggles the visor
   reveal. A new key is one `_hotkey()` line in `game/ui/debug.gd` plus a `debug_*` function on
-  Main; the panel lists them all. F6 plays the tunnel (hub only); F7–F11 are free.
-- One autoload: `GameState` (`game/autoload/game_state.gd`) — the save (`user://campaign.save`), stats, flags,
-  chapter, player name, and the calendar position (day, slot, segment in play).
+  Main; the panel lists them all. F6 plays the tunnel, F7 the runner, F9 a scene through the shared
+  VN engine (all hub only; F9 is a dry run that saves nothing); F8 toggles the runner bend; F10–F11
+  are free. Inside an engine scene, Shift+F1/F2/F3 are the engine's own debug tools.
+- Autoloads: `GameState` (`game/autoload/game_state.gd`) — the save (`user://campaign.save`), stats, flags,
+  chapter, player name, and the calendar position (day, slot, segment in play). `Game`
+  (`game/autoload/vn_game.gd`) is the shared VN engine's state, under the name the engine needs: the live
+  copy of stats, flags and name while an engine scene plays; `GameState` stays the campaign of record.
 - **The calendar drives the game.** A day has two slots (day, evening). A slot is scripted (fixed
   segments) or free (the player picks an offer in the hub). Data: `game/calendar/calendar_data.gd`.
 - **A segment** is a VN scene or a minigame. Its root emits `finished(result)` and never changes
@@ -48,12 +52,12 @@ Godot **4.7.x**, GDScript, Forward Plus, 960×540. **The game is the root `game/
 | `source_art/` | unshipped art and prompts (characters, backgrounds, enemy models, concept art, UI base, raw sources, review thumbnails, source music). Not part of any Godot project. `source_art/REFERENCES.md` says which sheets count for image generation |
 | `docs/tunnel_port_plan.md`, `docs/tunnel/` | the tunnel port: plan, steps and inventory; the jam project's own design docs |
 | `tools/` | scripts: `run_tests.ps1`, `stale_names.ps1` (fails the tests if a retired name comes back), `export_demo.ps1 <name>` (builds a browser demo zip into `build/demo/<name>/`), `commission.ps1`, `make_plain.ps1`, `make_flatline.ps1`, `stale_dossiers.ps1`, `link_engine.ps1` (links the shared VN engine in as `game/vn_engine/`); `tools/tunnel/` holds the jam project's generators, archived as they were (they do not run from there) |
-| `game/vn_engine/` | **a link** (git-ignored) to the shared VN engine repo `E:\Work\AI\_vn-engine`, also used by Apocalypse Years. Not used by the game yet (War Idol still runs its fork in `game/story/`). Make it with `tools/link_engine.ps1`; rules in `AGENTS.md`, The shared VN engine |
-| `game/story/` | the VN (War Idol's own fork, until it moves onto the shared engine): player `vn.tscn`/`vn.gd` (+ `inline_marks.gd`, `script_effect.gd`), `scenes/NN_*.txt` (the written scenes, plain text), `scenes/placeholder/` (stand-ins for unwritten calendar days), and Day 1's `opener/` and `first_shot/` |
+| `game/vn_engine/` | **a link** (git-ignored) to the shared VN engine repo `E:\Work\AI\_vn-engine`, also used by Apocalypse Years. Used side by side since ticket 017: `game/story/vn_segment.tscn` plays scenes through it, from F9 only; the calendar still runs the fork in `game/story/`. Make it with `tools/link_engine.ps1`; rules in `AGENTS.md`, The shared VN engine |
+| `game/story/` | the VN (War Idol's own fork, until it moves onto the shared engine): player `vn.tscn`/`vn.gd` (+ `inline_marks.gd`, `script_effect.gd`); the engine wrapper `vn_segment.tscn`/`.gd` (phone, quick menu, History, dossier, first shot on top of the engine's player) and its config `vn_config.tres`; `scenes/NN_*.txt` (the written scenes, plain text), `scenes/placeholder/` (stand-ins for unwritten calendar days), and Day 1's `opener/` and `first_shot/` |
 | `game/main/` | **Main** (`main.tscn`, the conductor: layers, segment swap, save) and `transition.gd` |
 | `game/ui/` | the overlay layers' scripts: `phone.gd`, `pause.gd`, `debug.gd` |
 | `game/hub/`, `game/calendar/`, `game/dossier/` | the hub (placeholder layout), the calendar, the files screen (`entries/<id>.txt`; a scene line's `@ file <id>` files one) |
-| `game/autoload/` | `GameState` (`game_state.gd`), the only autoload |
+| `game/autoload/` | `GameState` (`game_state.gd`) and `Game` (`vn_game.gd`, the VN engine's state and War Idol's hooks into it) |
 | `game/minigames/runner/` | the runner: `runner_segment.tscn` wraps the ported prototype (`run.tscn`/`run.gd` is the run itself, `player_craft.gd` the player's vehicle; R restarts, Enter ends with `{outcome, followers, money}`) |
 | `game/minigames/stealth/` | the stealth minigame (`stealth.tscn` is the segment root) |
 | `game/minigames/tunnel/` | Tunnel Escape, a segment (`tunnel_segment.tscn` is the root; `begin({"start": "intro"|"chamber_0", "ending": "sequence"|"none"})`, emits `finished({outcome: "escaped", deaths})`). Launched from the F3 debug panel (F6, from the hub, chamber 0, no ending); **not in the calendar yet** (its place in the story: after the crew saves Kathay, outline Beat 14, and again at Aysel's later ambush) and not yet play-checked in a window. Its tests are `game/tests/tunnel_*`. See `docs/tunnel_port_plan.md` |

@@ -116,10 +116,10 @@ is git-ignored here. Its rules are in that repo's `AGENTS.md` and `README.md`; t
 - **A change there reaches Apocalypse Years too.** After one, run this repo's tests and AY's
   (`AGENTS.md` in `E:\Work\AI\Apocalypse-Years-Git`, "The VN engine"). Keep script, staging and
   save formats backward-compatible: AY's team has data in them.
-- **Not migrated yet.** War Idol still runs its own fork, `game/story/vn.gd`. Moving onto the
-  shared engine is its own ticket; until then nothing in `game/` loads `res://vn_engine/`, and the
-  fork's own features (dossier terms, `@ file`, phone, inline marks) are what the migration must
-  carry over, into the engine where they are general, or as hooks from `game/` where they are not.
+- **Not migrated yet.** The calendar still runs War Idol's own fork, `game/story/vn.gd`. Since ticket
+  017 the engine plays side by side through `game/story/vn_segment.tscn` (F9 only), with War Idol's
+  features (dossier terms, `@ file`, phone, quick menu, first shot) as hooks from `game/`; ticket 018
+  switches the calendar over.
 - **Player-facing VN behaviour follows Ren'Py's defaults** unless Wasu says otherwise (2026-11-22).
   The migration's settled answers are in `docs/vn_migration_plan.md`, "Decided by Wasu".
 - **What the engine already has, and what stays War Idol's**: the engine's `docs/STATUS.md`. Read it

@@ -349,6 +349,31 @@ func debug_runner(zone: String, seed: int, start_t: float) -> void:
 	await _show(node, world)
 
 
+## Plays scene files through the shared VN engine's wrapper (story/vn_segment.tscn,
+## ticket 017), side by side with the old player the calendar still uses. A dry run, from the
+## hub only: nothing is saved (when it ends, the in-memory campaign is read back from the save,
+## as Main Menu does), no slot is used. "@ call first_shot" skips the minigame and plays on
+## from 04's [first_shot] label ("capture" or "miss").
+func debug_vn(files: Array, first_shot: String) -> void:
+	if not OS.is_debug_build() or current_id != "" or transition.is_busy() or at_title or files.is_empty():
+		return
+	if not is_instance_valid(current) or current.scene_file_path != HUB_SCENE.resource_path:
+		return
+	current_id = "debug:vn"
+	var node: Node = load("res://story/vn_segment.tscn").instantiate()
+	node.begin({"files": files, "first_shot": first_shot, "dry_run": true})
+	node.filed.connect(dossier.notify_filed)
+	node.term_clicked.connect(dossier.open)
+	node.history_requested.connect(pause.open_history)
+	node.menu_requested.connect(pause.open)
+	node.finished.connect(func(result: Dictionary) -> void:
+		print("Debug: engine VN finished ", result)
+		GameState.reload_campaign()
+		current_id = ""
+		_next(), CONNECT_ONE_SHOT)
+	await _show(node, story)
+
+
 func debug_toggle_bend() -> void:
 	if not OS.is_debug_build() or transition.is_busy() or not is_instance_valid(current):
 		return
