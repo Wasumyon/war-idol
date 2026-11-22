@@ -98,7 +98,7 @@ Builders:
 - run `powershell -File tools/run_tests.ps1` and report the result.
 
 ## The shared VN engine
-The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\_vn-engine`.
+The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\_vn-engine` (private, `https://github.com/Wasumyon/vn-engine`).
 `game/vn_engine/` (`res://vn_engine/`) is a **link** to its `vn_engine/` folder, not a copy, and
 is git-ignored here. Its rules are in that repo's `README.md`; the ones that bite here:
 - **A fresh clone or worktree has no link.** Run `powershell -File tools/link_engine.ps1` once.
