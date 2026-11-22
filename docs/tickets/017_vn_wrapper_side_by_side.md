@@ -1,0 +1,31 @@
+# Ticket 017 — the engine VN as a War Idol segment, side by side (migration stage 3)
+
+**For:** Opus (linked session)   **Written by:** Claude, 2026-11-22   **Status:** open — after engine tickets 003 and 004
+
+## Goal
+War Idol can play any scene through the shared engine from the debug panel (F9), with all of War Idol's own
+features working, while the calendar still uses the old fork.
+
+## Read first
+Plan sections 3b, 4, 5, 7 and stage 3 in section 8.
+
+## You may change
+New `game/autoload/vn_game.gd` (the `Game` autoload, bridging to `GameState`), `game/story/vn_config.tres`,
+`game/story/vn_segment.tscn` / `.gd`, `game/project.godot` (autoload and the engine's config setting),
+`game/ui/debug.gd` and Main's `debug_*` (one F9 entry), new tests in `game/tests/`, `CLAUDE.md` (the map).
+
+## Build (as stage 3 describes)
+The bridge (stats, flags, name in and out), `@ file`, dossier links, glitch, phone, first shot, quick menu, History feed,
+Skip on the read-line store. Engine debug keys set to Shift+F1/F2/F3; H hides the text box; quote marks kept.
+Tests: the parity test over every scene (both players parse the same lines), each scene played to the end through the
+wrapper, the state round trip (a `+ hype` and an `@ file` reach `GameState` after the segment, not before).
+
+Playtest for Wasu: F9, play the five Day 1 scenes; check text, pictures, sound, the phone, name entry.
+
+## Rules for every migration ticket
+- Read `AGENTS.md` (especially "The shared VN engine"), `CLAUDE.md`, `STATUS.md`, then `docs/vn_migration_plan.md` ("Decided by Wasu" and the sections named above).
+- `game/vn_engine/` is a link to the engine repo: never edit engine code from a War Idol ticket. If the engine lacks something, stop and say so in the report.
+- Do not change story wording in `game/story/scenes/`. Staging lines change only where the ticket says.
+- Player-facing behaviour follows Ren'Py's defaults unless the plan's decisions say otherwise.
+- Done needs `powershell -File tools/run_tests.ps1` to say 0 failed (`runner_routes` is flaky: rerun once). Commit; push nothing. Mark this ticket done with the commit hashes and list the playtest in `STATUS.md` under "Waiting on Wasu".
+- Report in plain words: what changed, how Wasu sees it in the game, what to playtest.

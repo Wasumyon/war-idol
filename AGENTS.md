@@ -113,6 +113,8 @@ is git-ignored here. Its rules are in that repo's `README.md`; the ones that bit
   shared engine is its own ticket; until then nothing in `game/` loads `res://vn_engine/`, and the
   fork's own features (dossier terms, `@ file`, phone, inline marks) are what the migration must
   carry over, into the engine where they are general, or as hooks from `game/` where they are not.
+- **Player-facing VN behaviour follows Ren'Py's defaults** unless Wasu says otherwise (2026-11-22).
+  The migration's settled answers are in `docs/vn_migration_plan.md`, "Decided by Wasu".
 - At each export, note the engine commit (`git -C E:\Work\AI\_vn-engine log -1 --format=%h`) in `STATUS.md`.
 
 ## Git

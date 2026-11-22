@@ -30,6 +30,16 @@ ticket describes it and does not count on its code.
    marks around dialogue. *Suggestion: switch on "H hides the text box" now; portraits and sprites
    wait for art; quote marks stay as you wrote them.*
 
+### Decided by Wasu, 2026-11-22
+**Rule: use Ren'Py's default player-facing behaviour everywhere** unless Wasu says otherwise.
+1. Mouse wheel up goes back one line (Ren'Py). History stays on its button.
+2. Rename the scene shortcut `tremble` to `quake` (`@ preset quake = ...`, `@ quake`); story words untouched.
+3. Going back past a choice and picking again is allowed; the first pick's stats are undone.
+4. In War Idol the engine's debug tools move to Shift+F1 / Shift+F2 / Shift+F3; War Idol's panel keeps F3.
+5. Mid-scene saves reopen on the exact line: stage 5 is in.
+6. Extras: H / right-click hides the text box, on now. Side portraits and stage sprites stay off until
+   art exists. Quote marks stay as written (`strip_dialogue_quotes` off).
+
 ## 2. Risks
 
 - **The engine is shared.** Stages 1–2 change it, and every change reaches Apocalypse Years.
