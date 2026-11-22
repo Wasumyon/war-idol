@@ -7,6 +7,8 @@ signal finished(result: Dictionary)
 
 const DEFAULT_MAP := "res://minigames/stealth/maps/test_map.tscn"
 const MAP_DIR := "res://minigames/stealth/maps/%s.tscn"
+const HEART_COLOR := Color(0.95, 0.2, 0.25)
+const HEART_EMPTY_COLOR := Color(0.2, 0.2, 0.22, 0.8)
 const STAMINA_COLOR := Color(0.55, 0.85, 1.0, 0.9)
 const STAMINA_EMPTY_COLOR := Color(0.55, 0.55, 0.6, 0.7)
 const PLAYER_SCENE := preload("res://minigames/stealth/player.tscn")
@@ -40,6 +42,12 @@ const HINT := "WASD move   Shift sprint   Q overlay view   V camera   O overlay:
 ## Each crisis level adds this fraction to how fast detection meters fill.
 @export var crisis_step := 0.35
 @export var catch_fade_time := 0.6
+@export_group("Hearts")
+@export var max_hearts := 3
+## Seconds after losing a heart during which nothing can take another. The guard who hit
+## him stands off for as long.
+@export var invulnerable_time := 1.5
+@export var hurt_flash_time := 0.4
 @export_group("Debug")
 ## Radius of the test noise the N key fires at the player (debug builds).
 @export var debug_noise_radius := 6.0
@@ -48,6 +56,9 @@ var crisis_level := 0
 var alarms := 0
 var catches := 0
 var alarm_active := false
+var hearts := 0
+## Seconds of invulnerability left.
+var invulnerable_left := 0.0
 var last_seen_pos := Vector3.ZERO
 ## The stand-in for aim mode: the world is stopped and the whole overlay is drawn.
 var overlay_view := false
@@ -67,6 +78,8 @@ var _catching := false
 @onready var _status: Label = $Overlay/Status
 @onready var _hint: Label = $Overlay/Hint
 @onready var _flash: ColorRect = $Overlay/Flash
+@onready var _hurt: ColorRect = $Overlay/Hurt
+@onready var _hearts_box: HBoxContainer = $Overlay/Hearts
 @onready var _stamina_bar: ColorRect = $Overlay/Stamina
 @onready var _stamina_fill: ColorRect = $Overlay/Stamina/Fill
 
@@ -101,6 +114,9 @@ func _ready() -> void:
 	for guard in map.guards:
 		guard.setup(self, player)
 	_hint.visible = OS.is_debug_build()
+	hearts = max_hearts
+	_build_hearts()
+	_hurt.modulate.a = 0.0
 	_redraw_guards()
 	_flash.modulate.a = 0.0
 	_update_status()
@@ -170,24 +186,50 @@ func report_sighting(pos: Vector3) -> void:
 	_unseen = 0.0
 
 
-## An alarmed guard reached him: back to the checkpoint, crisis level kept.
-func catch_player(_by: Node) -> void:
+## An alarmed guard reached him: he costs a heart and stands off while the player is
+## invulnerable, so he doesn't stand on him.
+func catch_player(by: Node) -> void:
 	if _catching or _done:
 		return
-	_catching = true
-	_do_catch.call_deferred()
+	by.pause(invulnerable_time)
+	damage_player(1)
 
 
+## Contact (docs/stealth_spec.md §6): takes hearts unless he is invulnerable. The player keeps
+## control. At zero hearts he goes back to the checkpoint. True if it took any.
+func damage_player(amount := 1) -> bool:
+	if _catching or _done or invulnerable_left > 0.0 or amount <= 0:
+		return false
+	hearts = maxi(hearts - amount, 0)
+	if hearts == 0:
+		_catching = true
+		_do_catch.call_deferred()
+	else:
+		invulnerable_left = invulnerable_time
+		player.blink(invulnerable_time)
+		_hurt.modulate.a = 1.0
+		create_tween().tween_property(_hurt, "modulate:a", 0.0, hurt_flash_time)
+	_update_hearts()
+	_update_status()
+	return true
+
+
+## Zero hearts: back to the checkpoint with full hearts, guards reset, crisis level kept.
 func _do_catch() -> void:
 	_catching = false
 	catches += 1
 	alarm_active = false
+	# TODO ticket: lose unbanked shots
+	hearts = max_hearts
+	invulnerable_left = 0.0
+	player.blink(0.0)
 	player.teleport(_checkpoint_pos)
 	_rig.snap_to_target()
 	for guard in map.guards:
 		guard.reset_to_patrol()
 	_flash.modulate.a = 1.0
 	create_tween().tween_property(_flash, "modulate:a", 0.0, catch_fade_time)
+	_update_hearts()
 	_update_status()
 
 
@@ -212,6 +254,7 @@ func _physics_process(delta: float) -> void:
 	if _done or overlay_view:
 		return
 	player.move_yaw = _rig.yaw()
+	invulnerable_left = maxf(invulnerable_left - delta, 0.0)
 	if alarm_active:
 		_unseen += delta
 		if _unseen >= alarm_lose_time:
@@ -252,6 +295,23 @@ func _result() -> Dictionary:
 		"alarms": alarms,
 		"catches": catches,
 	}
+
+
+func _build_hearts() -> void:
+	for child in _hearts_box.get_children():
+		child.free()
+	for i in max_hearts:
+		var pip := ColorRect.new()
+		pip.custom_minimum_size = Vector2(16, 14)
+		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_hearts_box.add_child(pip)
+	_update_hearts()
+
+
+func _update_hearts() -> void:
+	for i in _hearts_box.get_child_count():
+		var pip := _hearts_box.get_child(i) as ColorRect
+		pip.color = HEART_COLOR if i < hearts else HEART_EMPTY_COLOR
 
 
 func _update_stamina_bar() -> void:

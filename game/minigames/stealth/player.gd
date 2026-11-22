@@ -47,6 +47,7 @@ var move_yaw := 0.0
 var frozen := false
 
 var _cover_probe := PhysicsShapeQueryParameters3D.new()
+var _blink_left := 0.0
 ## The red dashed outline his sprinting footsteps carry to.
 var _noise_outline: MeshInstance3D
 
@@ -91,6 +92,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_stamina(delta, dir.length_squared() > 0.01)
 	_noise_outline.visible = footstep_radius() > 0.0
+	if _blink_left > 0.0:
+		_blink_left = maxf(_blink_left - delta, 0.0)
+		_visual.visible = _blink_left <= 0.0 or fmod(_blink_left, 0.2) < 0.12
 	if dir.length_squared() > 0.01:
 		_visual.rotation.y = lerp_angle(
 			_visual.rotation.y, atan2(-dir.x, -dir.z), minf(turn_speed * delta, 1.0))
@@ -130,6 +134,13 @@ func teleport(pos: Vector3) -> void:
 	global_position = pos
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()
+
+
+## He blinks for this long (hurt and invulnerable). 0 stops it.
+func blink(time: float) -> void:
+	_blink_left = time
+	if time <= 0.0:
+		_visual.visible = true
 
 
 ## Shown half-transparent while nothing can see him (a concealment patch).

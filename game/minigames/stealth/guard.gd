@@ -103,6 +103,8 @@ var _unnoticed := 0.0
 var _search_center := Vector3.ZERO
 var _search_point := Vector3.ZERO
 var _home: Transform3D
+## Seconds he stands off after reaching the player (the player's invulnerability).
+var _paused := 0.0
 
 var _cone: MeshInstance3D
 var _cone_mesh := ImmediateMesh.new()
@@ -222,12 +224,18 @@ func start_search(center: Vector3) -> void:
 	_set_state(State.SEARCHING)
 
 
+## He reached the player: he stands off for a moment so he doesn't stand on him.
+func pause(time: float) -> void:
+	_paused = maxf(_paused, time)
+
+
 ## Back to the first patrol point as if nothing happened (after a catch).
 func reset_to_patrol() -> void:
 	if state == State.KNOCKED_OUT:
 		return
 	global_transform = _home
 	velocity = Vector3.ZERO
+	_paused = 0.0
 	meter = 0.0
 	_patrol_i = 0
 	_patrol_dir = 1
@@ -241,6 +249,11 @@ func _physics_process(delta: float) -> void:
 	if director == null or player == null or state == State.KNOCKED_OUT:
 		return
 	_sense(delta)
+	if _paused > 0.0:
+		_paused -= delta
+		_halt(delta)
+		redraw()
+		return
 	match state:
 		State.PATROL: _do_patrol(delta)
 		State.SUSPICIOUS: _do_suspicious(delta)

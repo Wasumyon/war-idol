@@ -319,6 +319,7 @@ func _alarm() -> void:
 	await _frames(40)
 	_check(absf(wrapf(g.rotation.y - PI / 2, -PI, PI)) < 0.05,
 		"a one-marker guard faces the way his marker points")
+	_s.hearts = 1  # one contact sends him back (hearts are checked in stealth_rules)
 	p.teleport(Vector3(9.5, 0, 9))
 	var saw_suspicious := false
 	for i in 300:
@@ -338,7 +339,8 @@ func _alarm() -> void:
 		if _s.catches > 0:
 			break
 	await _frames(3)
-	_check(_s.catches == 1, "an alarmed guard who reaches him catches him")
+	_check(_s.catches == 1 and _s.hearts == _s.max_hearts,
+		"an alarmed guard who reaches him on his last heart catches him; hearts refill")
 	_check(p.global_position.distance_to(Vector3(-14, 0, 10)) < 0.2,
 		"he is back at the last checkpoint")
 	_check(_s.crisis_level == 1 and not _s.alarm_active,
