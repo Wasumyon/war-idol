@@ -41,6 +41,8 @@ const HINT := "WASD move   Shift sprint   Q overlay view   V camera   O overlay:
 @export var alarm_lose_time := 4.0
 ## Each crisis level adds this fraction to how fast detection meters fill.
 @export var crisis_step := 0.35
+## Once no guard is alarmed or searching, crisis drops one level every this many seconds.
+@export var crisis_fade_time := 45.0
 @export var catch_fade_time := 0.6
 @export_group("Hearts")
 @export var max_hearts := 3
@@ -60,6 +62,8 @@ var hearts := 0
 ## Seconds of invulnerability left.
 var invulnerable_left := 0.0
 var last_seen_pos := Vector3.ZERO
+## Seconds the crisis has been fading toward its next drop.
+var crisis_fade := 0.0
 ## The stand-in for aim mode: the world is stopped and the whole overlay is drawn.
 var overlay_view := false
 
@@ -174,6 +178,7 @@ func raise_alarm(pos: Vector3, by: Node) -> void:
 		alarm_active = true
 		alarms += 1
 		crisis_level += 1
+		crisis_fade = 0.0
 		for guard in map.guards:
 			if guard.global_position.distance_to(pos) <= alarm_radius:
 				guard.enter_alarm()
@@ -255,6 +260,7 @@ func _physics_process(delta: float) -> void:
 		return
 	player.move_yaw = _rig.yaw()
 	invulnerable_left = maxf(invulnerable_left - delta, 0.0)
+	_fade_crisis(delta)
 	if alarm_active:
 		_unseen += delta
 		if _unseen >= alarm_lose_time:
@@ -270,6 +276,25 @@ func _physics_process(delta: float) -> void:
 	if map.is_exit(pos):
 		_finish()
 	_update_status()
+
+
+## Crisis wears off one level at a time while nobody is alarmed or searching. A new alarm
+## restarts the wait; a catch does not.
+func _fade_crisis(delta: float) -> void:
+	if crisis_level <= 0 or alarm_active or _any_guard_hunting():
+		crisis_fade = 0.0
+		return
+	crisis_fade += delta
+	if crisis_fade >= crisis_fade_time:
+		crisis_fade = 0.0
+		crisis_level -= 1
+
+
+func _any_guard_hunting() -> bool:
+	for guard in map.guards:
+		if guard.state == Guard.State.ALARMED or guard.state == Guard.State.SEARCHING:
+			return true
+	return false
 
 
 func _set_checkpoint(zone: Node3D) -> void:
@@ -326,7 +351,10 @@ func _update_status() -> void:
 		return
 	var parts := PackedStringArray()
 	if crisis_level > 0:
-		parts.append("CRISIS %d" % crisis_level)
+		if crisis_fade > 0.0:
+			parts.append("CRISIS %d (fades in %ds)" % [crisis_level, ceili(crisis_fade_time - crisis_fade)])
+		else:
+			parts.append("CRISIS %d" % crisis_level)
 	if alarm_active:
 		parts.append("ALARM")
 	if overlay_view:
