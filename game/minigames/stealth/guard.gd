@@ -25,6 +25,9 @@ const MARKS := {
 	State.PATROL: "", State.SUSPICIOUS: "?", State.ALARMED: "!",
 	State.SEARCHING: "...", State.KNOCKED_OUT: "z",
 }
+const MARK_BAR_BACK := Color(0, 0, 0, 0.6)
+const MARK_BAR_FILL := Color(1.0, 0.85, 0.2, 0.95)
+const MARK_BAR_OFFSET := -0.7   ## the ? bar sits this far below the mark, on screen
 const MARK_COLORS := {
 	State.PATROL: Color.WHITE, State.SUSPICIOUS: Color(1.0, 0.85, 0.2),
 	State.ALARMED: Color(1.0, 0.25, 0.2), State.SEARCHING: Color(1.0, 0.6, 0.2),
@@ -52,6 +55,9 @@ const MARK_COLORS := {
 @export var drain := 0.35           ## per second
 @export var drain_delay := 0.5      ## seconds unnoticed before it drains
 @export var suspicious_at := 0.4    ## he goes to look once the meter passes this
+## Seconds a suspicious guard stays suspicious after losing the player (or the noise) before
+## his meter starts to drain back to relaxed.
+@export var yellow_linger := 6.0
 @export var search_meter := 0.5     ## where the meter sits when an alarm drops to searching
 @export_group("Speeds")
 @export var patrol_speed := 1.8
@@ -71,6 +77,10 @@ const MARK_COLORS := {
 @export var cone_rays := 24
 @export var floor_probe_steps := 6
 @export var facing_marker_length := 1.4
+## The ? mark's bar, in metres.
+@export var mark_bar_size := Vector2(1.2, 0.18)
+## The ! mark's triangle, in metres across.
+@export var mark_triangle_size := 1.6
 
 var state := State.PATROL
 var meter := 0.0
@@ -99,6 +109,10 @@ var _cone_mesh := ImmediateMesh.new()
 var _cone_mat: StandardMaterial3D
 var _meter_mat: StandardMaterial3D
 var _hearing: MeshInstance3D
+var _bar_back: MeshInstance3D
+var _bar_fill: MeshInstance3D
+var _bar_fill_mesh := QuadMesh.new()
+var _triangle: MeshInstance3D
 
 @onready var _mark: Label3D = $Mark
 
@@ -123,6 +137,7 @@ func _ready() -> void:
 	_hearing = Draw.mesh_instance(hearing_mesh, Draw.flat_material(HEARING_COLOR))
 	_hearing.position.y = 0.04
 	add_child(_hearing)
+	_build_marks()
 	_set_state(State.PATROL)
 
 
@@ -254,7 +269,7 @@ func _sense(delta: float) -> void:
 		return
 	else:
 		_unnoticed += delta
-		if _unnoticed >= drain_delay:
+		if _unnoticed >= (yellow_linger if state == State.SUSPICIOUS else drain_delay):
 			meter -= drain * delta
 	meter = clampf(meter, 0.0, 1.0)
 	if meter >= 1.0:
@@ -288,7 +303,9 @@ func _do_suspicious(delta: float) -> void:
 	if _advance(delta, suspicious_speed):
 		_timer += delta
 		rotation.y += sin(_timer * 2.0) * look_turn_speed * delta
-		if _timer >= suspicious_look_time:
+		# He looks around at least suspicious_look_time, and stays yellow until his meter
+		# has lingered and drained back to nothing.
+		if _timer >= suspicious_look_time and meter <= 0.0:
 			_enter_patrol()
 
 
@@ -414,6 +431,7 @@ func _ray_clear(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3, ma
 ## it, or the whole cone clipped by walls with the hearing ring.
 func redraw() -> void:
 	var level: int = director.overlay_level() if director else Overlay.NONE
+	_update_marks(level != Overlay.NONE)
 	if state == State.KNOCKED_OUT:
 		level = Overlay.NONE
 	_hearing.visible = level == Overlay.FULL and state != State.ALARMED
@@ -424,6 +442,65 @@ func redraw() -> void:
 	_add_fan(reach, 1.0, 0.06, _cone_mat)
 	if meter > 0.01:
 		_add_fan(reach, meter, 0.08, _meter_mat)
+
+
+## The status mark over his head: nothing relaxed, ? with a filling bar when suspicious,
+## a red ! in a triangle when alarmed. Hidden with the rest of the real-time overlay.
+func _update_marks(shown: bool) -> void:
+	_mark.visible = shown
+	var bar := shown and state == State.SUSPICIOUS
+	_bar_back.visible = bar
+	_bar_fill.visible = bar and meter > 0.01
+	if bar:
+		var w := mark_bar_size.x * clampf(meter, 0.0, 1.0)
+		_bar_fill_mesh.size = Vector2(w, mark_bar_size.y)
+		_bar_fill_mesh.center_offset = Vector3((w - mark_bar_size.x) * 0.5, MARK_BAR_OFFSET, 0.0)
+	_triangle.visible = shown and state == State.ALARMED
+
+
+func _build_marks() -> void:
+	var back := QuadMesh.new()
+	back.size = mark_bar_size + Vector2(0.08, 0.08)
+	back.center_offset = Vector3(0.0, MARK_BAR_OFFSET, 0.0)
+	_bar_back = _mark_mesh(back, MARK_BAR_BACK, 1)
+	_bar_fill = _mark_mesh(_bar_fill_mesh, MARK_BAR_FILL, 2)
+	_triangle = _mark_mesh(_triangle_mesh(mark_triangle_size, 0.12), MARK_COLORS[State.ALARMED], 1)
+	_mark.render_priority = 3
+
+
+## A flat shape that always faces the camera and draws over the world, at the mark.
+func _mark_mesh(mesh: Mesh, color: Color, priority: int) -> MeshInstance3D:
+	var mat := Draw.flat_material(color)
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.no_depth_test = true
+	mat.render_priority = priority
+	var node := Draw.mesh_instance(mesh, mat)
+	node.position = _mark.position
+	node.visible = false
+	add_child(node)
+	return node
+
+
+## An upright triangle outline, centred on its middle, in the XY plane.
+static func _triangle_mesh(width: float, thickness: float) -> ArrayMesh:
+	var h := width * sqrt(3.0) * 0.5
+	var centre := Vector3(0.0, -0.08, 0.0)
+	var outer := [Vector3(0.0, h * 2.0 / 3.0, 0.0), Vector3(width * 0.5, -h / 3.0, 0.0),
+		Vector3(-width * 0.5, -h / 3.0, 0.0)]
+	var shrink := 1.0 - thickness * 3.0 / h
+	var verts := PackedVector3Array()
+	for i in 3:
+		var o0: Vector3 = outer[i] + centre
+		var o1: Vector3 = outer[(i + 1) % 3] + centre
+		var i0: Vector3 = outer[i] * shrink + centre
+		var i1: Vector3 = outer[(i + 1) % 3] * shrink + centre
+		verts.append_array([o0, o1, i1, o0, i1, i0])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 func _add_fan(reach: PackedFloat32Array, scale_: float, height: float, mat: Material) -> void:

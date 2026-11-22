@@ -185,6 +185,10 @@ func _senses() -> void:
 		g._sense(dt)
 	_check(g.state == g.State.SUSPICIOUS and g.meter < 1.0 and _s.alarms == 0,
 		"it makes him suspicious, and sound alone never alarms him (meter %.2f)" % g.meter)
+	g.redraw()
+	_check(g._mark.text == "?" and g._bar_back.visible and g._bar_fill.visible
+		and not g._triangle.visible, "a suspicious guard shows ? with a filling bar")
+	await _shot("5b_suspicious")
 	_steer(Vector3.ZERO)
 	Input.action_release(&"stealth_sprint")
 	await _frames(15)
