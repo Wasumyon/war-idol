@@ -19,6 +19,7 @@ extends Node3D
 ## HOW A RUN ENDS (ticket 015; no restarts, no "run over")
 ##   shields at zero  the MC calls it: "bailed", the burning finale (slowed, rig on fire, x2)
 ##   timer runs out   "complete": the same slowed finale, calm, no fire, no bonus
+##   B held 1 s       "early": the player turns back; a short finale, full speed, no bonus
 ##   then the results card. start_finale() begins a finale; _end_run() stops the run.
 ##
 ## SCORING
@@ -64,6 +65,9 @@ const WARM_COLOR := Color(1.0, 0.42, 0.1, 0.32)
 const WARM_FADE_IN := 0.6
 # After the finale the rig coasts to a stop while the card shows.
 const COAST_DECEL := 9.0
+# Early bail-out: hold this key for RouteDef.early_hold real seconds (not during the rev-up or
+# a finale). B for "bail"; free of the driving and filming keys.
+const BAIL_KEY := KEY_B
 
 signal finale_started(kind: String)
 signal run_ended
@@ -128,6 +132,8 @@ var card: ResultsCard
 var graze_count := 0
 var snap_count := 0
 var best_snap := {}          # {} or {type, followers}: the snap that paid most
+var bail_ring: BailRing
+var bail_hold := 0.0         # real seconds the bail-out key has been held
 
 @onready var player = $Player
 @onready var cam: Camera3D = $Player/Camera3D
@@ -177,6 +183,10 @@ func _ready() -> void:
 	subtitles = FinaleSubtitles.new()
 	subtitles.color = route_def.lock_color
 	$HUD.add_child(subtitles)
+	bail_ring = BailRing.new()
+	bail_ring.color = route_def.lock_color
+	bail_ring.key_name = OS.get_keycode_string(BAIL_KEY)
+	$HUD.add_child(bail_ring)
 	card = ResultsCard.new()
 	card.color = route_def.lock_color
 	$HUD.add_child(card)
@@ -345,6 +355,7 @@ func _process(_delta: float) -> void:
 	_flash.color.a = maxf(0.0, _flash.color.a - SHUTTER_FLASH * real / SHUTTER_FLASH_TIME)
 	if _warm != null:
 		_warm.modulate.a = minf(1.0, _warm.modulate.a + real / WARM_FADE_IN)
+	step_bail_hold(real, Input.is_physical_key_pressed(BAIL_KEY))
 	director.step(real, _aim_tier >= AIM_SLOW_MIN_TIER and not rev_up_active and not player.ducking)
 	var scale := director.scale()
 	AudioServer.playback_speed_scale = scale
@@ -496,6 +507,19 @@ func on_player_hit() -> void:
 	if shields <= 0:
 		bail_progress = clampf(elapsed / route_def.duration, 0.0, 1.0)
 		start_finale("bailed")
+
+
+## The early bail-out: `held` real seconds of the key fill the ring; a full ring turns back.
+## It cannot start in the rev-up or once a finale is on (letting go resets it).
+func step_bail_hold(real: float, held: bool) -> void:
+	if not run_active or rev_up_active or finale_active:
+		held = false
+	bail_hold = bail_hold + real if held else 0.0
+	bail_ring.set_progress(bail_hold / maxf(route_def.early_hold, 0.01))
+	if bail_hold >= route_def.early_hold:
+		bail_hold = 0.0
+		bail_ring.set_progress(0.0)
+		start_finale("early")
 
 
 func _on_route_time_up() -> void:
