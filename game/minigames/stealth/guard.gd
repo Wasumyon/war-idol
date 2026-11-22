@@ -49,7 +49,6 @@ const MARK_COLORS := {
 @export_group("Detection meter")
 @export var fill_near := 2.5        ## per second, seen at arm's length
 @export var fill_far := 0.5         ## per second, seen at the cone's far edge
-@export var fill_heard := 0.3       ## per second, footsteps only
 @export var drain := 0.35           ## per second
 @export var drain_delay := 0.5      ## seconds unnoticed before it drains
 @export var suspicious_at := 0.4    ## he goes to look once the meter passes this
@@ -242,7 +241,6 @@ func _sense(delta: float) -> void:
 		if sees:
 			director.report_sighting(player.global_position)
 		return
-	var hears := can_hear(player)
 	var speed_up: float = director.detection_multiplier()
 	if sees:
 		var flat := player.global_position - global_position
@@ -250,9 +248,10 @@ func _sense(delta: float) -> void:
 		var closeness := 1.0 - clampf(flat.length() / cone_length, 0.0, 1.0)
 		meter += lerpf(fill_far, fill_near, closeness) * speed_up * delta
 		_unnoticed = 0.0
-	elif hears:
-		meter += fill_heard * speed_up * delta
-		_unnoticed = 0.0
+	elif can_hear(player):
+		# Sprinting footsteps: the same as any noise. Sound alone stops at suspicious.
+		hear_noise(player.global_position)
+		return
 	else:
 		_unnoticed += delta
 		if _unnoticed >= drain_delay:
@@ -260,7 +259,7 @@ func _sense(delta: float) -> void:
 	meter = clampf(meter, 0.0, 1.0)
 	if meter >= 1.0:
 		director.raise_alarm(player.global_position, self)
-	elif (sees or hears) and meter >= suspicious_at:
+	elif sees and meter >= suspicious_at:
 		_enter_suspicious(player.global_position)
 
 

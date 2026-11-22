@@ -6,6 +6,8 @@ extends CharacterBody3D
 ## (docs/stealth_spec.md §3).
 
 const L := preload("res://minigames/stealth/layers.gd")
+const Draw := preload("res://minigames/stealth/draw.gd")
+const StealthNoise := preload("res://minigames/stealth/noise.gd")
 
 @export_group("Movement")
 @export var walk_speed := 4.5
@@ -27,9 +29,9 @@ const L := preload("res://minigames/stealth/layers.gd")
 ## He crouches when low cover is within this distance of his centre, around his feet.
 @export var cover_reach := 0.6
 @export_group("Footsteps")
-## How far his footsteps carry. A guard hears them inside this and inside his own hearing range.
-@export var walk_noise_radius := 5.0
-@export var crouch_noise_radius := 1.75
+## How far his sprinting footsteps carry. A guard hears them inside this and inside his own
+## hearing range. Walking and crouching are silent.
+@export var sprint_noise_radius := 4.0
 @export_group("Body")
 @export var stand_height := 1.7
 @export var crouch_height := 1.0
@@ -45,6 +47,8 @@ var move_yaw := 0.0
 var frozen := false
 
 var _cover_probe := PhysicsShapeQueryParameters3D.new()
+## The red dashed outline his sprinting footsteps carry to.
+var _noise_outline: MeshInstance3D
 
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _visual: Node3D = $Visual
@@ -57,6 +61,11 @@ func _ready() -> void:
 	_cover_probe.shape = sphere
 	_cover_probe.collision_mask = L.COVER
 	_cover_probe.exclude = [get_rid()]
+	_noise_outline = Draw.mesh_instance(
+		Draw.ring_mesh(sprint_noise_radius, 0.1, 64, 20), Draw.flat_material(StealthNoise.OUTLINE_COLOR))
+	_noise_outline.position.y = 0.07
+	_noise_outline.visible = false
+	add_child(_noise_outline)
 
 
 func _physics_process(delta: float) -> void:
@@ -81,6 +90,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 	move_and_slide()
 	_update_stamina(delta, dir.length_squared() > 0.01)
+	_noise_outline.visible = footstep_radius() > 0.0
 	if dir.length_squared() > 0.01:
 		_visual.rotation.y = lerp_angle(
 			_visual.rotation.y, atan2(-dir.x, -dir.z), minf(turn_speed * delta, 1.0))
@@ -90,11 +100,9 @@ func is_moving() -> bool:
 	return Vector2(velocity.x, velocity.z).length() > 0.5
 
 
-## 0 while standing still.
+## 0 unless he is sprinting.
 func footstep_radius() -> float:
-	if not is_moving():
-		return 0.0
-	return crouch_noise_radius if crouched else walk_noise_radius
+	return sprint_noise_radius if sprinting and is_moving() else 0.0
 
 
 ## 0..1, for the HUD bar.

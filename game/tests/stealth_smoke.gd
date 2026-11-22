@@ -50,15 +50,19 @@ func _movement() -> void:
 	await _walk_for(Vector3(1, 0, 0), 30)
 	var walked := p.global_position.x - from.x
 	_check(walked > 1.5, "WASD moves the player (%.2f m in half a second)" % walked)
-	_check(p.footstep_radius() == p.walk_noise_radius, "walking makes full footstep noise")
+	_check(p.footstep_radius() == 0.0, "walking makes no footstep noise")
 
 	await _frames(15)
 	Input.action_press(&"stealth_sprint")
 	from = p.global_position
-	await _walk_for(Vector3(-1, 0, 0), 30)
+	_steer(Vector3(-1, 0, 0))
+	await _frames(30)
 	var ran := from.x - p.global_position.x
-	Input.action_release(&"stealth_sprint")
 	_check(ran > walked * 1.3, "Shift sprints faster (%.2f m)" % ran)
+	_check(p.footstep_radius() == p.sprint_noise_radius and p._noise_outline.visible,
+		"sprinting makes footstep noise, drawn around him")
+	_steer(Vector3.ZERO)
+	Input.action_release(&"stealth_sprint")
 	_check(not InputMap.has_action(&"stealth_crouch"), "there is no crouch key")
 
 	# Beside the crate at the start (x -12.5..-11.5, z 7..9) he crouches by himself.
@@ -170,12 +174,22 @@ func _senses() -> void:
 	g._set_state(g.State.PATROL)
 	_steer(Vector3(1, 0, 0))
 	await _frames(10)
-	_check(not g.can_see(p) and g.can_hear(p), "walking behind him is heard")
 	g._sense(dt)
-	_check(g.meter > 0.0, "and fills the meter")
+	_check(not g.can_see(p) and not g.can_hear(p) and g.meter == 0.0
+		and g.state == g.State.PATROL, "walking behind him is not heard")
+	_steer(Vector3(-1, 0, 0))
+	Input.action_press(&"stealth_sprint")
+	await _frames(10)
+	_check(not g.can_see(p) and g.can_hear(p), "sprinting behind him is")
+	for i in 600:
+		g._sense(dt)
+	_check(g.state == g.State.SUSPICIOUS and g.meter < 1.0 and _s.alarms == 0,
+		"it makes him suspicious, and sound alone never alarms him (meter %.2f)" % g.meter)
 	_steer(Vector3.ZERO)
-	await _frames(5)
+	Input.action_release(&"stealth_sprint")
+	await _frames(15)
 	g.meter = 0.0
+	g._set_state(g.State.PATROL)
 
 	# The overlay setting: one place decides what is drawn.
 	_check(_s.overlay_level() == g.Overlay.FACING, "by default real time shows facing only")
