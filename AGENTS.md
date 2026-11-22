@@ -100,10 +100,17 @@ Builders:
 ## The shared VN engine
 The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\_vn-engine` (private, `https://github.com/Wasumyon/vn-engine`).
 `game/vn_engine/` (`res://vn_engine/`) is a **link** to its `vn_engine/` folder, not a copy, and
-is git-ignored here. Its rules are in that repo's `README.md`; the ones that bite here:
+is git-ignored here. Its rules are in that repo's `AGENTS.md` and `README.md`; the ones that bite here:
+- **Read the engine's `docs/STATUS.md` before planning or building any VN feature.** It says what the
+  engine has, what each game builds on top, and what is built twice. Don't re-read the engine code to find out.
+- **Engine work is run from the engine side** (Wasu's engine architect session, in that repo): it writes the
+  engine tickets and builds them. War Idol sessions do not edit engine code. If War Idol needs something the
+  engine lacks, stop and write it in the report (and the engine `docs/STATUS.md`, "Not built anywhere yet").
+- **When a War Idol ticket moves a feature onto the engine** (tickets 017-020), it updates its row and the
+  ownership notes in the engine's `docs/STATUS.md`, committed in that repo on its own (docs only).
 - **A fresh clone or worktree has no link.** Run `powershell -File tools/link_engine.ps1` once.
   A builder working in a worktree runs it before the tests.
-- **Engine changes are committed in the engine repo** (`git -C E:\Work\AI\_vn-engine ...`), never
+- **Engine changes, when the engine side makes them, are committed in the engine repo**, never
   here, and logged in its `CHANGELOG.md`. Keep the engine general: nothing War Idol-specific in it
   (no dossier, phone, Hype, GameState). War Idol plugs in from `game/`.
 - **A change there reaches Apocalypse Years too.** After one, run this repo's tests and AY's

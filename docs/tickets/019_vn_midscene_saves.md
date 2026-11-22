@@ -23,5 +23,7 @@ Playtest for Wasu: Esc → Save mid-scene, quit, Load: same line, same picture a
 - `game/vn_engine/` is a link to the engine repo: never edit engine code from a War Idol ticket. If the engine lacks something, stop and say so in the report.
 - Do not change story wording in `game/story/scenes/`. Staging lines change only where the ticket says.
 - Player-facing behaviour follows Ren'Py's defaults unless the plan's decisions say otherwise.
+- Also read the engine's `E:\Work\AI\_vn-engine\AGENTS.md` and `docs/STATUS.md`. Engine work is the engine side's: change no engine file.
+  When done, update this stage's row and any ownership notes in that `docs/STATUS.md` and commit only that file in the engine repo.
 - Done needs `powershell -File tools/run_tests.ps1` to say 0 failed (`runner_routes` is flaky: rerun once). Commit; push nothing. Mark this ticket done with the commit hashes and list the playtest in `STATUS.md` under "Waiting on Wasu".
 - Report in plain words: what changed, how Wasu sees it in the game, what to playtest.
