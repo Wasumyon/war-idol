@@ -91,7 +91,9 @@ func _tint_model(root: Node) -> void:
 			continue
 		for i in mi.mesh.get_surface_count():
 			var src := mi.get_active_material(i)
-			var m: BaseMaterial3D = (src as BaseMaterial3D).duplicate() if src is BaseMaterial3D else StandardMaterial3D.new()
+			var m := StandardMaterial3D.new()
+			if src is BaseMaterial3D:
+				m.albedo_texture = (src as BaseMaterial3D).albedo_texture
 			m.albedo_color = team_color
 			m.emission_enabled = true
 			m.emission = team_color * 0.18

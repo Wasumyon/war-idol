@@ -29,6 +29,7 @@ func _ready() -> void:
 	_check(_defs.size() >= 3, "all route files load")
 	await _check_kill_angles()
 	await _check_battles_by_intensity()
+	await _check_sweeps()
 	print("runner spectacle: %d failures" % _failures)
 	get_tree().quit(1 if _failures else 0)
 
@@ -84,3 +85,53 @@ func _stretch(def: RouteDef, seconds: float) -> int:
 	if i <= 0.4:
 		return 0
 	return 1 if i >= 0.7 else -1
+
+
+## Shoulder sweeps: off the lanes, no threat, and the fighters in their path are destroyed.
+func _check_sweeps() -> void:
+	var lane_edge: float = absf(GameState.lane_x(GameState.lane_count - 1)) + GameState.lane_width * 0.5
+	for def in _defs:
+		_check(def.sweep_interval > 0.0 and def.sweep_x_min > lane_edge + 1.0,
+			"%s: sweeps are on and start outside the lanes (x %.1f, lanes end at %.1f)" % [def.zone_id, def.sweep_x_min, lane_edge])
+		# Sweep often, so a short run sees plenty.
+		var busy_def: RouteDef = def.duplicate()
+		busy_def.sweep_interval = 6.0
+		var sweeps_seen := {}
+		var stats := {"survivors": 0, "threats": 0, "kills": 0} # lambdas copy ints, so a dictionary
+		var seen_ex := {}
+		var warned := 0
+		var watch := func(player: Node3D, spawner, _run) -> void:
+			for sw in get_tree().get_nodes_in_group("sweep"):
+				sweeps_seen[sw.get_instance_id()] = true
+				# No threat: no hitbox, no damaging group, nothing on the lanes.
+				for g in ["damaging", "hazard", "filmer", "interest"]:
+					if sw.is_in_group(g):
+						stats.threats += 1
+				if not sw.find_children("*", "CollisionObject3D", true, false).is_empty():
+					stats.threats += 1
+				if sw.x_min <= lane_edge + 1.0 or absf(player.global_position.x) > lane_edge:
+					stats.threats += 1
+				for f in get_tree().get_nodes_in_group("fighter"):
+					if f.is_queued_for_deletion():
+						continue
+					var d: float = f.global_position.z - sw.global_position.z
+					if absf(d) < 0.5 and sw.covers_x(f.global_position.x):
+						stats.survivors += 1
+				for n in get_tree().get_nodes_in_group("interest"):
+					if n is Explosion and not seen_ex.has(n.get_instance_id()):
+						seen_ex[n.get_instance_id()] = true
+						if absf(n.global_position.z - sw.global_position.z) < 4.0 and sw.covers_x(n.global_position.x):
+							stats.kills += 1
+		var result: Dictionary = {}
+		for seed in SEEDS:
+			sweeps_seen.clear()
+			result = await _harness.simulate(busy_def, seed, busy_def.duration, HARNESS.SPEED, watch)
+			warned += result.spawn_log.filter(func(e): return e.kind == "sweep").size()
+		_check(warned >= 6, "%s: sweeps spawn (%d over three runs)" % [def.zone_id, warned])
+		_check(stats.threats == 0, "%s: a sweep never hits the player or anything in the lanes (%d breaches)" % [def.zone_id, stats.threats])
+		_check(stats.survivors == 0, "%s: no fighter survives the beam's path (%d did)" % [def.zone_id, stats.survivors])
+		_check(stats.kills >= 3, "%s: sweeps leave kill explosions to film (%d)" % [def.zone_id, stats.kills])
+		var off := def.duplicate()
+		off.sweep_interval = 0.0
+		var quiet: Dictionary = await _harness.simulate(off, SEEDS[0], 60.0)
+		_check(quiet.spawn_log.filter(func(e): return e.kind == "sweep").is_empty(), "%s: sweep_interval 0 turns sweeps off" % def.zone_id)
