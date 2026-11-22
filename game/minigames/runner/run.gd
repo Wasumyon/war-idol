@@ -57,6 +57,9 @@ var rev_up_length := 0.0
 var _chat: RevUpChat
 var _lock: RouteLock
 var alerts: VisorAlerts
+var grazes: GrazeTracker
+var graze_tag: GrazeTag
+var graze_followers := 0.0 # followers from grazes alone, for the playtest read-out
 var _shake := 0.0
 var _bump_player: AudioStreamPlayer
 var debug_run := false
@@ -111,6 +114,13 @@ func _ready() -> void:
 	alerts.cue_color = route_def.lock_color
 	$HUD.add_child(alerts)
 	$Spawner.sweep_warned.connect(alerts.warn_sweep)
+	grazes = GrazeTracker.new()
+	grazes.player = player
+	grazes.grazed.connect(_on_grazed)
+	add_child(grazes)
+	graze_tag = GrazeTag.new()
+	graze_tag.color = route_def.lock_color
+	$HUD.add_child(graze_tag)
 	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
@@ -213,6 +223,15 @@ func _finish_rev_up() -> void:
 	run_timer.start(route_def.duration - elapsed)
 
 
+## A graze pays a burst of followers (scaled by how close it was and the chain, never by the
+## game speed) and shows the tag. Grazes are exempt from fatigue.
+func _on_grazed(info: Dictionary) -> void:
+	var gain: float = float(info.followers) * route_def.follower_mult
+	followers += gain
+	graze_followers += gain
+	graze_tag.show_graze(int(info.chain), int(info.side))
+
+
 func _on_edge_bumped(side: int) -> void:
 	_shake = SHAKE_TIME
 	_lock.flash(side)
@@ -260,6 +279,9 @@ func _physics_process(delta: float) -> void:
 		_reticle_pos = _reticle_pos.lerp(mouse, clamp(RETICLE_RATE_ZOOM * delta, 0.0, 1.0))
 	else:
 		_reticle_pos = mouse
+
+	if not rev_up_active:
+		grazes.tick(delta)
 
 	# --- passive filming ---
 	var target = _film_target()
