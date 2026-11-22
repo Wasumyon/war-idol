@@ -29,8 +29,8 @@ func _ready() -> void:
 	seg.continue_run()
 	_check(_results.size() == 1, "finished fires once on continue")
 	var r: Dictionary = _results[0] if not _results.is_empty() else {}
-	_check(r.has("outcome") and r.has("followers") and r.has("money") and r.size() == 3,
-		"result has exactly outcome, followers, money")
+	_check(r.keys() == ["outcome", "followers", "money", "grazes", "snaps", "finale"],
+		"result has exactly outcome, followers, money, grazes, snaps, finale")
 	_check(r.get("outcome") == "complete", "shields left means a complete outcome")
 	seg.continue_run()
 	_check(_results.size() == 1, "finished never fires twice")

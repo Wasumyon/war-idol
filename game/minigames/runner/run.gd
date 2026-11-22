@@ -122,6 +122,12 @@ var bail_progress := -1.0    # how far along the route the shields went (0-1), -
 var _fire: RigFire
 var _warm: TextureRect
 var _coast := 0.0
+var line_set := ""           # the BailOutLines set the finale plays
+var subtitles: FinaleSubtitles
+var card: ResultsCard
+var graze_count := 0
+var snap_count := 0
+var best_snap := {}          # {} or {type, followers}: the snap that paid most
 
 @onready var player = $Player
 @onready var cam: Camera3D = $Player/Camera3D
@@ -168,6 +174,12 @@ func _ready() -> void:
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	$HUD.add_child(_flash)
+	subtitles = FinaleSubtitles.new()
+	subtitles.color = route_def.lock_color
+	$HUD.add_child(subtitles)
+	card = ResultsCard.new()
+	card.color = route_def.lock_color
+	$HUD.add_child(card)
 	update_bend_visuals()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	run_timer.wait_time = route_def.duration
@@ -277,6 +289,7 @@ func _on_grazed(info: Dictionary) -> void:
 	var gain: float = float(info.followers) * route_def.follower_mult
 	followers += gain
 	graze_followers += gain
+	graze_count += 1
 	graze_tag.show_graze(int(info.chain), int(info.side))
 	director.trigger_close_call()
 
@@ -368,6 +381,7 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	if _chat != null:
 		_chat.tick(delta)
+	subtitles.tick(delta)
 	if not run_active:
 		_step_coast(delta)
 		return
@@ -419,7 +433,11 @@ func _physics_process(delta: float) -> void:
 		or Input.is_physical_key_pressed(KEY_Q)
 	var good_snap: bool = not rev_up_active and target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
 	if snap_down and not _snap_prev and good_snap:
-		followers += SNAP_BURST * mult * seen_factor * route_def.follower_mult * finale_bonus()
+		var burst: float = SNAP_BURST * mult * seen_factor * route_def.follower_mult * finale_bonus()
+		followers += burst
+		snap_count += 1
+		if best_snap.is_empty() or burst > float(best_snap.followers):
+			best_snap = {"type": str(target.type_name), "followers": burst}
 		fatigue.add_snap(target.type_name)
 		_snap_cd = SNAP_COOLDOWN
 		snap_toast.modulate.a = 1.0
@@ -500,6 +518,8 @@ func start_finale(kind: String) -> void:
 		director.start_finale(route_def.finale_scale, route_def.finale_ease)
 	if finale_burning:
 		_ignite()
+	line_set = BailOutLines.pick(kind, bail_progress, followers, route_def.typical_followers)
+	subtitles.start(BailOutLines.lines(line_set), finale_length)
 	finale_started.emit(kind)
 
 
@@ -587,4 +607,25 @@ func _end_run() -> void:
 	shields_label.text = "Shields: %d" % shields
 	speed_label.text = ""
 	time_label.text = "00:00"
+	snap_toast.modulate.a = 0.0
+	card.show_result({
+		"outcome": outcome,
+		"followers": int(followers),
+		"money": int(money),
+		"grazes": graze_count,
+		"best_snap": best_snap,
+		"debug": OS.is_debug_build(),
+	})
 	run_ended.emit()
+
+
+## What the segment reports: {outcome, followers, money, grazes, snaps, finale}.
+func result() -> Dictionary:
+	return {
+		"outcome": outcome,
+		"followers": int(followers),
+		"money": int(money),
+		"grazes": graze_count,
+		"snaps": snap_count,
+		"finale": finale_burning,
+	}

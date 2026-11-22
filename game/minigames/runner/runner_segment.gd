@@ -1,6 +1,8 @@
 extends Node
 ## The runner as a calendar segment. Wraps run.tscn behind the segment contract:
-## begin({route, zone, seed?, start_t?, debug_run?, rev_up?}), then finished({outcome, followers, money}).
+## begin({route, zone, seed?, start_t?, debug_run?, rev_up?}), then
+## finished({outcome, followers, money, grazes, snaps, finale}); outcome is "bailed", "complete"
+## or "early" (run.gd). A run never restarts in a release build: R is a debug-build tester tool.
 ## Never changes scene, advances the day or writes the save; Main applies results.
 
 signal finished(result: Dictionary)
@@ -18,6 +20,7 @@ var _args := {}
 var _run: Node
 var _done := false
 var _restarted := false # R was pressed: the next run uses the shorter rev-up
+var release_like := false # tests: behave as a release build (no R restart)
 
 
 func _init() -> void:
@@ -39,9 +42,13 @@ func _ready() -> void:
 	_start_run()
 
 
-## Frees the current run and starts a fresh one. Nothing outside this node reloads.
+func can_restart() -> bool:
+	return OS.is_debug_build() and not release_like
+
+
+## Debug builds only: frees the current run and starts a fresh one. Nothing outside this node reloads.
 func restart() -> void:
-	if _done:
+	if _done or not can_restart():
 		return
 	if _run != null:
 		_run.queue_free()
@@ -71,17 +78,23 @@ func continue_run() -> void:
 	if _done or _run == null or _run.run_active:
 		return
 	_done = true
-	finished.emit({
-		"outcome": _run.outcome,
-		"followers": int(_run.followers),
-		"money": int(_run.money),
-	})
+	finished.emit(_run.result())
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if _card_ready():
+			continue_run()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	if event.keycode == KEY_R:
 		restart()
 	elif event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
 		continue_run()
+
+
+## A click continues only once the card has been up a moment (the duck button is the left
+## mouse button, so the player may still be holding it when the run ends).
+func _card_ready() -> bool:
+	return _run != null and not _run.run_active and _run.card != null and _run.card.ready_for_input()
