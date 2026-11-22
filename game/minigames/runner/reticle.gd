@@ -8,11 +8,15 @@ const ASPECT := 16.0 / 9.0
 var _pos := Vector2.ZERO
 var _tier := 0
 var _mult := 1.0
+var _seen_it := false
+# The visor's main colour, for the SEEN IT tag (run.gd sets the route's lock colour).
+var visor_color := Color(0.45, 1.0, 0.55)
 var _half := Vector2(60.0, 60.0 / (16.0 / 9.0))
 
 
 ## Called every frame by run.gd.
-func set_state(pos: Vector2, tier: int, mult: float, width: float) -> void:
+func set_state(pos: Vector2, tier: int, mult: float, width: float, seen_it := false) -> void:
+	_seen_it = seen_it
 	_pos = pos
 	_tier = tier
 	_mult = mult
@@ -48,6 +52,10 @@ func _draw() -> void:
 		var font := ThemeDB.fallback_font
 		draw_string(font, Vector2(tl.x, tl.y - 8.0), "x%.1f" % _mult,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 20, col)
+		if _seen_it:
+			# This type has been filmed a lot: it pays less now.
+			draw_string(font, Vector2(tl.x + 62.0, tl.y - 8.0), "[ SEEN IT ]",
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 14, visor_color)
 
 
 func _tier_color(tier: int) -> Color:

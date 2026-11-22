@@ -236,7 +236,9 @@ func _check_bonuses() -> void:
 		click.pressed = false
 		Input.parse_input_event(click)
 		Input.flush_buffered_events()
-		_check(is_equal_approx(run.followers, expected_followers * 2.0 + run.SNAP_BURST * mult * bonus),
+		# The second step films a type already tired by the first 0.25 s (film fatigue).
+		var tired := 1.0 - (1.0 - FilmFatigue.FACTOR_TIRED) * 0.25 / FilmFatigue.TIRED_AFTER
+		_check(is_equal_approx(run.followers, expected_followers * (1.0 + tired) + run.SNAP_BURST * mult * tired * bonus),
 			zone + " a snap also earns the follower bonus")
 		_check(run.points_label.text == "Followers: %d" % int(run.followers)
 			and run.money_label.text == "$%d" % int(run.money), zone + " HUD shows the accrued totals")

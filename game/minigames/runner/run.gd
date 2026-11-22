@@ -68,6 +68,7 @@ var alerts: VisorAlerts
 var grazes: GrazeTracker
 var graze_tag: GrazeTag
 var director := TimeDirector.new()
+var fatigue := FilmFatigue.new()
 var graze_followers := 0.0 # followers from grazes alone, for the playtest read-out
 var _shake := 0.0
 var _bump_player: AudioStreamPlayer
@@ -92,6 +93,7 @@ var _snap_cd := 0.0
 var _snap_prev := false
 var _aim_tier := 0       # the tier of what the viewfinder holds (set by the physics step)
 var _film_mult := 1.0
+var _seen_it := false
 var _last_real_us := 0
 var shutter_frames_left := 0
 var _flash: ColorRect
@@ -126,6 +128,7 @@ func _ready() -> void:
 	add_child(_lock)
 	_lock.setup(player, $LaneLines.material, route_def.lock_color)
 	alerts = VisorAlerts.new()
+	reticle.visor_color = route_def.lock_color
 	alerts.cue_color = route_def.lock_color
 	$HUD.add_child(alerts)
 	$Spawner.sweep_warned.connect(alerts.warn_sweep)
@@ -298,7 +301,7 @@ func _process(_delta: float) -> void:
 	else:
 		_reticle_pos = mouse
 	var width: float = RETICLE_W_ZOOM if _zoom else RETICLE_W
-	reticle.set_state(_reticle_pos, _aim_tier, _film_mult, width)
+	reticle.set_state(_reticle_pos, _aim_tier, _film_mult, width, _seen_it)
 
 	# --- slow motion: the world's speed and the sound's pitch ---
 	_flash.color.a = maxf(0.0, _flash.color.a - SHUTTER_FLASH * real / SHUTTER_FLASH_TIME)
@@ -356,17 +359,21 @@ func _physics_process(delta: float) -> void:
 		target = null   # ducking suspends filming
 	var tier := 0
 	var mult := 1.0
+	var seen_factor := 1.0
 	if target != null:
 		tier = int(target.tier)
 		mult = _proximity_mult(target)
-		followers += route_def.follow_per_sec * float(target.value) * mult * delta * route_def.follower_mult
+		seen_factor = fatigue.factor(target.type_name)
+		followers += route_def.follow_per_sec * float(target.value) * mult * seen_factor * delta * route_def.follower_mult
 		footage_by_type[target.type_name] = float(footage_by_type.get(target.type_name, 0.0)) + 1.0
 		# Donations are stochastic but driven by follower count.
 		money += followers * route_def.donation_rate * delta * rng.randf_range(0.5, 1.5) * route_def.money_mult
 		footage_by_type["_donations"] = float(footage_by_type.get("_donations", 0.0)) + 1.0
 
+	fatigue.step(delta, str(target.type_name) if target != null else "")
 	_aim_tier = tier
 	_film_mult = mult
+	_seen_it = target != null and fatigue.seen_it(target.type_name)
 
 	var vig_target: float = VIG_LOCK if tier > 0 else VIG_BASE
 	_vig = lerp(_vig, vig_target, clamp(VIG_RATE * delta, 0.0, 1.0))
@@ -379,7 +386,8 @@ func _physics_process(delta: float) -> void:
 		or Input.is_physical_key_pressed(KEY_Q)
 	var good_snap: bool = not rev_up_active and target != null and tier >= SNAP_MIN_TIER and _snap_cd <= 0.0
 	if snap_down and not _snap_prev and good_snap:
-		followers += SNAP_BURST * mult * route_def.follower_mult
+		followers += SNAP_BURST * mult * seen_factor * route_def.follower_mult
+		fatigue.add_snap(target.type_name)
 		_snap_cd = SNAP_COOLDOWN
 		snap_toast.modulate.a = 1.0
 		shutter()
@@ -465,7 +473,7 @@ func _end_run() -> void:
 	cam.v_offset = 0.0
 	run_timer.stop()
 	player.alive = false
-	reticle.set_state(Vector2(-1000, -1000), 0, 1.0, RETICLE_W)
+	reticle.set_state(Vector2(-1000, -1000), 0, 1.0, RETICLE_W, false)
 	vignette.material.set_shader_parameter("intensity", VIG_BASE)
 	points_label.text = "Followers: %d" % int(followers)
 	money_label.text = "$%d" % int(money)
