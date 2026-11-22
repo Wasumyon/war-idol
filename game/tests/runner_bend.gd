@@ -6,12 +6,13 @@ const MAIN := preload("res://main/main.gd")
 const TRANSITION := preload("res://main/transition.gd")
 const PANEL := preload("res://ui/debug.gd")
 # Captured before ticket 005 changes, on 8a54529, with runner_routes' 600-frame
-# replay setup. Compare the actual entries, not just two new-code replays.
+# replay setup. Regenerated for ticket 011 (the battles and sweeps draw from the same seeded stream). Compare the actual entries, not just two new-code replays.
 const BASELINE := [
-	["drone_hover", -1, -200], ["battle", -1, -121], ["battle", -1, -93],
-	["battle", -1, -124], ["battle", -1, -106], ["laser", -1, -115],
-	["target", 1, -150], ["emitter", 4, -170], ["target", 1, -190],
-	["target", 0, -210], ["emitter", 2, -230], ["target", 3, -250],
+	["drone_hover", -1, -200], ["battle", -1, -88], ["battle", -1, -92],
+	["battle", -1, -87], ["battle", -1, -100], ["laser", -1, -109], ["target", 4, -150],
+	["target", 1, -170], ["emitter", 2, -190], ["target", 3, -210], ["target", 2, -230],
+	["battle", -1, -236], ["battle", -1, -235], ["battle", -1, -226],
+	["battle", -1, -236]
 ]
 const STRETCHES := ["left", "right", "rise", "crest"]
 var _failures := 0
