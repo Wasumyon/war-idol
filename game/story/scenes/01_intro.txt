@@ -51,8 +51,8 @@ WAR IDOL
 @ cast S=Strange Pink Girl, C=Chip, P=Player, K=Captain Keno, R=Recruiter, M=Marine, O=Old Man
 
 # Presets are per-scene, so a preset defined in one scene does not exist in another.
-# The prologue defines this one; without a copy here, "@tremble" parses and then does nothing.
-@ preset tremble = shake + zoom 1.15 + sfx shuffle
+# The prologue defines this one; without a copy here, "@quake" parses and then does nothing.
+@ preset quake = shake + zoom 1.15 + sfx shuffle
 
 Seven months since then. Four of those spent suspended on a torture rack resetting my spine. Another two for rehab. 
 
@@ -107,7 +107,7 @@ The only sound in the room is the clack of my cane, all the way to the door.
 For a moment, I was satisfied that the show landed; but I landed harder on account of the stairs. For a moment, I shift my weight onto a leg that belongs to me. Then my cheek digs hard into the red pavement. 
 @ img great_red_eye
 I turn over. It's watching me again. That Great Red Eye. 
-@tremble
+@quake
 Well, laugh, damn you!
 
 ---

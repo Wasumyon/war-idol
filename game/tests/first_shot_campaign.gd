@@ -40,7 +40,7 @@ func _run() -> void:
 	opener._process(1.0)
 	opener._process(2.0)
 	var story: Node = await _main.shown
-	_check(story.name == &"Vn" and GameState.segment_done("d01_opener"), "the opener hands off to the story")
+	_check(story.name == &"VnSegment" and GameState.segment_done("d01_opener"), "the opener hands off to the story")
 	var shot: Node = await _play_vn(story)
 	_check(shot != null and shot.name == &"FirstShot", "campaign hands off to Chip's filming request")
 	_reload()
@@ -92,7 +92,7 @@ func _check_outcome(mode: String, expected_followers: int, expected_cash: int) -
 		_click(shot._subject if mode == "capture" else Vector2(100, 100))
 		_click(Vector2(100, 100) if mode == "capture" else shot._subject)
 	await _main.shown
-	_check(_main.current.name == &"Vn", mode + " returns to the story")
+	_check(_main.current.name == &"VnSegment", mode + " returns to the story")
 	_check(GameState.first_shot_outcome == outcome, mode + " records the correct outcome")
 	_check(GameState.chapter_index == GameState.AFTERMATH_CHAPTER and GameState.day == 1, mode + " saves the aftermath on Day 1")
 	_check(GameState.followers == expected_followers and GameState.money == expected_cash, mode + " awards exactly one payout")
@@ -106,10 +106,9 @@ func _check_outcome(mode: String, expected_followers: int, expected_cash: int) -
 		mode + " duplicate submission preserves original outcome and payout")
 	var story: Node = await _boot()
 	var expected_line := "Right in the frame!" if outcome == "capture" else "Aaaand there it goes."
-	_check(story.name == &"Vn" and story.text_label.text.contains(expected_line),
+	_check(story.name == &"VnSegment" and story.player.text_label.text.contains(expected_line),
 		mode + " plays the matching Chip callback on reload")
-	story._advance()
-	story._advance()
+	await _adv(story, 2)
 	var phone: ColorRect = story._phone
 	_check(phone.visible, mode + " opens the phone after Chip's callback")
 	var pay: Button
@@ -122,7 +121,7 @@ func _check_outcome(mode: String, expected_followers: int, expected_cash: int) -
 	_check(GameState.money == expected_cash - 40 and GameState.rig_debt == 560, mode + " debits cash and debt once")
 	_reload()
 	story = await _boot()
-	story.phone_button.pressed.emit()
+	story._phone_button.pressed.emit()
 	phone = story._phone
 	var paid_label := false
 	for child in phone._content.get_children():
@@ -141,16 +140,16 @@ func _check_outcome(mode: String, expected_followers: int, expected_cash: int) -
 		phone._shortcuts["Shop"].pressed.emit()
 		_check(phone._content.get_child(1).text == "Shop closed", "Shop shortcut opens its page")
 		phone._close.pressed.emit()
-		story._advance()
-		story._advance()
-		phone._close.pressed.emit()
+		await _adv(story, 2)
+		if story.is_phone_open():
+			phone._close.pressed.emit()
 		for step in 12:
-			if story.choices.get_child_count() > 0:
+			if story.player.choices.get_child_count() > 0:
 				break
-			story._advance()
-		if not _check(story.choices.get_child_count() == 3, "closing the phone reaches the canteen choices"):
+			await _adv(story)
+		if not _check(story.player.choices.get_child_count() == 3, "closing the phone reaches the canteen choices"):
 			return
-		var choice: Button = story.choices.get_child(0)
+		var choice: Button = story.player.choices.get_child(0)
 		choice.pressed.emit()
 		var hub: Node = await _play_vn(story)
 		_check(hub != null and hub.name == &"Hub", "the opening ends in the hub")
@@ -178,7 +177,7 @@ func _check_calendar() -> void:
 	_check(hub.name == &"Hub" and GameState.day == 2 and GameState.slot == 1, "resting passes one slot")
 	_check(_offers(hub) == ["d02_keno_evening"], "a scripted slot offers only its story segment")
 	var story: Node = await _choose(hub, "d02_keno_evening")
-	_check(story.name == &"Vn", "a VN day plays in the story layer")
+	_check(story.name == &"VnSegment", "a VN day plays in the story layer")
 	hub = await _play_vn(story)
 	_check(hub != null and hub.name == &"Hub" and GameState.day == 3 and GameState.slot == 0,
 		"the VN day ends and the day advances")
@@ -208,7 +207,7 @@ func _check_calendar() -> void:
 	_reload()
 	_check(GameState.active_segment == "offer_canteen", "the segment in play is saved")
 	story = await _boot()
-	_check(story.name == &"Vn" and _main.current_id == "offer_canteen", "a relaunch resumes the segment")
+	_check(story.name == &"VnSegment" and _main.current_id == "offer_canteen", "a relaunch resumes the segment")
 	hub = await _play_vn(story)
 	_check(hub != null and GameState.day == 4 and GameState.slot == 0, "the evening slot ends the day")
 	_check(not "offer_canteen" in _offers(hub), "a once-only offer does not return")
@@ -235,15 +234,30 @@ func _choose(hub: Node, id: String) -> Node:
 
 ## Clicks through a VN until Main swaps it out; returns what replaced it.
 func _play_vn(story: Node) -> Node:
-	for step in 2000:
-		if story.name_panel.visible:
-			story.name_input.text = "Test Pilot"
-			story._confirm_name()
-		story._advance()
+	for step in 20000:
+		await get_tree().process_frame
+		var p: Control = story.player
+		if story.is_phone_open():
+			story._phone._dismiss()
+		elif p.name_panel.visible:
+			p.name_input.text = "Test Pilot"
+			p.name_input.text_submitted.emit("Test Pilot")
+		elif p.choices.get_child_count() > 0:
+			(p.choices.get_child(0) as Button).pressed.emit()
+		else:
+			p.advance()
 		if _main.transition.is_busy():
 			return await _main.shown
 	_check(false, "the story never handed off")
 	return null
+
+
+## [n] clicks on the story, a frame after each (the engine lays out text over a frame).
+func _adv(story: Node, n := 1) -> void:
+	for i in n:
+		await get_tree().process_frame
+		story.player.advance()
+	await get_tree().process_frame
 
 
 ## A relaunch: a new Main over whatever GameState holds now.

@@ -12,7 +12,8 @@ signal shown(node: Node)   ## a swap has completed; the tests wait on this
 signal _clicked
 
 const CALENDAR := preload("res://calendar/calendar.gd")
-const VN_SCENE := preload("res://story/vn.tscn")
+const VN_SCENE := preload("res://story/vn_segment.tscn")
+const VN_GAME := preload("res://autoload/vn_game.gd")
 const FIRST_SHOT_SCENE := preload("res://story/first_shot/first_shot.tscn")
 const HUB_SCENE := preload("res://hub/hub.tscn")
 const PHONE := preload("res://ui/phone.gd")
@@ -234,12 +235,16 @@ func _complete(id: String, result: Dictionary) -> void:
 
 # ---------------------------------------------------------------------------
 # The Day 1 opening: the VN walks GameState.chapters and calls the first shot
+# (every scene plays through the engine wrapper, story/vn_segment.tscn)
 # ---------------------------------------------------------------------------
 func _show_vn(file: String) -> void:
 	var vn := VN_SCENE.instantiate()
 	vn.begin({"file": file})
 	var id := current_id
-	vn.finished.connect(func(result: Dictionary) -> void: _complete(id, result), CONNECT_ONE_SHOT)
+	vn.finished.connect(func(result: Dictionary) -> void:
+		# The engine's copy of stats, flags and name goes to GameState here, then the one save.
+		VN_GAME.write_back(result.get("vn_state", {}))
+		_complete(id, result), CONNECT_ONE_SHOT)
 	vn.filed.connect(dossier.notify_filed)
 	vn.term_clicked.connect(dossier.open)
 	vn.history_requested.connect(pause.open_history)
@@ -350,7 +355,7 @@ func debug_runner(zone: String, seed: int, start_t: float) -> void:
 
 
 ## Plays scene files through the shared VN engine's wrapper (story/vn_segment.tscn,
-## ticket 017), side by side with the old player the calendar still uses. A dry run, from the
+## ticket 017). A dry run, from the
 ## hub only: nothing is saved (when it ends, the in-memory campaign is read back from the save,
 ## as Main Menu does), no slot is used. "@ call first_shot" skips the minigame and plays on
 ## from 04's [first_shot] label ("capture" or "miss").

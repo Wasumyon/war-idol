@@ -1,6 +1,6 @@
 # Ticket 017 — the engine VN as a War Idol segment, side by side (migration stage 3)
 
-**For:** Opus (linked session)   **Written by:** Claude, 2026-11-22   **Status:** done 2026-11-22 — War Idol `0761cf6`, engine docs `8344781` (built on engine `2e2bdb4`); Wasu's F9 playtest is in `STATUS.md`, Waiting on Wasu
+**For:** Opus (linked session)   **Written by:** Claude, 2026-11-22   **Status:** done 2026-11-22 — War Idol `0761cf6`, engine docs `8344781` (built on engine `2e2bdb4`); Wasu played it on F9 on 2026-11-22: all good
 
 ## Goal
 War Idol can play any scene through the shared engine from the debug panel (F9), with all of War Idol's own

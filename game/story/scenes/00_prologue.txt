@@ -26,14 +26,14 @@
 #   @ img <name>      swap the full-screen illustration (res://vn/img/<name>.png|webp|jpg)
 #   @ zoom <factor>   zoom the illustration (@ zoom 1 resets)
 #   @ shake / @ sfx <name> / @ glitch / @ page
-#   @ preset / @ tremble   (defined just below)
+#   @ preset / @ quake   (defined just below)
 # Inline: ***bold italic***  **bold**  *italic*  _italic_    (___x___ and __x__ also work)
 #   \* \_ \` \^ \,  give a literal mark. Backticks give [code]. ^x^ sup, ,,x,, sub.
-#   Presets are PER-SCENE: "tremble" is defined in this file, for this file. Another
+#   Presets are PER-SCENE: "quake" is defined in this file, for this file. Another
 #   scene needs its own copy. And "---" alone on a line is the same as "@ page".
 
 @ narration
-@ preset tremble = shake + zoom 1.15 + sfx shuffle
+@ preset quake = shake + zoom 1.15 + sfx shuffle
 
 # ART: blackness opens; a severed leg in power armour, pool of blood on yellow-green soil, a short distance away
 @ img leg_pool
@@ -48,7 +48,7 @@ That’s strange… I thought losing it’d hurt more.
 The eye is there.| Always watching.| The burning gaze of Jupiter.
 
 Gunfire. The bunker boys are still alive.| Good.| That’ll give me at least a minute to fix this… 
-@ tremble
+@ quake
 I claw at the caustic dirt and pull.
 
 It smells like a pool.
@@ -67,10 +67,10 @@ Only a little… more.
 I was prepared to give my life up for my comrades. 
 But… not my leg.
 
-@ tremble
+@ quake
 I can still fight… I’m not going to let them take my home away.| My dad fought for it, and his dad fought for it, and I’m sure his dad did too.
 
-@ tremble
+@ quake
 I can hear it again. The suit comms are chaos again.| Screams.| Shouts.| Swears.| Orders from hundreds of miles away.
 
 @ sfx squish

@@ -4,7 +4,8 @@ extends Node
 ## Ticket 008: audio buses, the settings file, the title, the in-game menu, history,
 ## skipping read lines and restore points.
 
-const VN_SCENE := preload("res://story/vn.tscn")
+const VN_SCENE := preload("res://story/vn_segment.tscn")
+const PLAYER := preload("res://vn_engine/vn.gd")
 const SETTINGS := preload("res://ui/settings.gd")
 const SETTINGS_PANEL := preload("res://ui/settings_panel.gd")
 const MAIN := preload("res://main/main.tscn")
@@ -53,7 +54,7 @@ func _check_buses() -> void:
 	var vn: Node = VN_SCENE.instantiate()
 	vn.begin({"file": "res://story/scenes/placeholder/offer_canteen.txt"})
 	add_child(vn)
-	_check(vn.music_player.bus == &"Music" and vn.sfx_player.bus == &"SFX", "the VN's music plays on Music, its effects on SFX")
+	_check(vn.player.music_player.bus == &"Music" and vn.player.sfx_player.bus == &"SFX", "the VN's music plays on Music, its effects on SFX")
 	vn.free()
 
 
@@ -80,14 +81,13 @@ func _check_settings() -> void:
 	var vn: Node = VN_SCENE.instantiate()
 	vn.begin({"file": "res://story/scenes/placeholder/offer_canteen.txt"})
 	add_child(vn)
-	var before: float = vn._char_timer + vn._narr_pos
-	vn._process(0.1)
-	var fast: float = vn._char_timer + vn._narr_pos - before
+	var game: Node = get_node("/root/Game")
+	SETTINGS.text_speed = 2.0
+	vn._process(0.0)
+	_check(is_equal_approx(game.text_speed, 2.0), "the text-speed slider reaches the engine's typewriter")
 	SETTINGS.text_speed = 1.0
-	before = vn._char_timer + vn._narr_pos
-	vn._process(0.1)
-	var slow: float = vn._char_timer + vn._narr_pos - before
-	_check(fast > slow * 1.5, "text speed scales the typewriter")
+	vn._process(0.0)
+	_check(is_equal_approx(game.text_speed, 1.0), "... and back")
 	vn.free()
 	panel.free()
 	DirAccess.remove_absolute(SETTINGS.path)
@@ -226,25 +226,26 @@ func _check_history() -> void:
 	hub.get_node("Missions").pressed.emit()
 	hub.get_node("Panel/Column/Body/offer_canteen").pressed.emit()
 	var vn: Node = await _main.shown
-	vn._advance()
-	vn._advance()
+	vn.player.advance()
+	vn.player.advance()
 	var texts := []
 	for line in history.lines:
 		texts.append(str(line.who) + "|" + str(line.text))
 	_check(texts.size() == 2 and texts[0].contains("Two trays") and texts[1].begins_with("Chip|Placeholder scene"),
 		"the scene's lines are recorded with their speakers: %s" % str(texts))
+	# Mouse wheel up goes back a line (Ren'Py's way), it no longer opens History.
+	var line_before: String = vn.player.line_id()
 	var wheel := InputEventMouseButton.new()
 	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
 	wheel.pressed = true
 	get_tree().root.push_input(wheel)
 	await get_tree().process_frame
 	var pause: Node = _main.pause
-	_check(pause.visible and pause.frame.page.name == &"History", "the mouse wheel up opens History")
-	var list: Node = pause.frame.page.get_node("Scroll/Lines")
-	_check(list.get_child_count() == 2, "History lists the lines")
-	pause.close()
-	vn._quick.get_node("History").pressed.emit()
+	_check(not pause.visible and vn.player.line_id() != line_before, "the mouse wheel up goes back a line, not to History")
+	vn.get_node("QuickMenu/History").pressed.emit()
 	_check(pause.visible and pause.frame.page.name == &"History", "the quick menu's History opens it")
+	var list: Node = pause.frame.page.get_node("Scroll/Lines")
+	_check(list.get_child_count() >= 2, "History lists the lines")
 	pause.close()
 
 
@@ -255,40 +256,47 @@ func _play(file: String) -> Node:
 	return vn
 
 
-## Runs the VN's frames until skipping settles.
+## Runs frames until skipping settles.
 func _run_skip(vn: Node) -> void:
-	for i in 200:
-		vn._process(0.016)
-		if not vn.skip_on:
+	for i in 400:
+		await get_tree().process_frame
+		if vn.player.skip_mode == PLAYER.SKIP_OFF:
 			return
 
 
 func _check_skip() -> void:
 	const FILE := "res://tests/skip_scene.txt"
 	var vn := _play(FILE)
+	await get_tree().process_frame
 	vn.set_skip(true)
-	_run_skip(vn)
-	_check(not vn.skip_on and vn.narration_label.text.contains("First line"), "Skip stops at once on an unread line")
+	await _run_skip(vn)
+	var p: Control = vn.player
+	_check(p.skip_mode == PLAYER.SKIP_OFF and p.narration_label.text.contains("First line"), "Skip stops at once on an unread line")
 	for i in 20:
-		if vn.choices.get_child_count() > 0:
+		if p.choices.get_child_count() > 0:
 			break
-		vn._advance()
-	vn.choices.get_child(0).pressed.emit()
-	_check(vn.text_label.text == "After left.", "first time through: chose Left")
+		p.advance()
+		await get_tree().process_frame
+	p.choices.get_child(0).pressed.emit()
+	await get_tree().process_frame
+	_check(p.text_label.text == "After left.", "first time through: chose Left")
 	vn.free()
 	GameState.flush_read_lines()
 	GameState._read = {}
 	GameState._load_read_lines()
 
 	vn = _play(FILE)
+	p = vn.player
+	await get_tree().process_frame
 	vn.set_skip(true)
-	_run_skip(vn)
-	_check(not vn.skip_on and vn.choices.get_child_count() == 2 and vn.text_label.text == "Pick one.",
+	await _run_skip(vn)
+	_check(p.skip_mode == PLAYER.SKIP_OFF and p.choices.get_child_count() == 2 and p.text_label.text == "Pick one.",
 		"Skip passes read lines (kept in the file) and stops at the choice")
-	vn.choices.get_child(1).pressed.emit()
+	p.choices.get_child(1).pressed.emit()
+	await get_tree().process_frame
 	vn.set_skip(true)
-	_run_skip(vn)
-	_check(not vn.skip_on and vn.text_label.text == "After right.", "Skip stops at the first unread line")
+	await _run_skip(vn)
+	_check(p.skip_mode == PLAYER.SKIP_OFF and p.text_label.text == "After right.", "Skip stops at the first unread line")
 	vn.free()
 
 

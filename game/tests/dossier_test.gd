@@ -4,8 +4,8 @@ extends Node
 
 const DATA := preload("res://dossier/dossier_data.gd")
 const DOSSIER_SCENE := preload("res://dossier/dossier.tscn")
-const VN_SCENE := preload("res://story/vn.tscn")
-const SCENE_FILE := "user://dossier_test_scene.txt"
+const VN_SCENE := preload("res://story/vn_segment.tscn")
+const SCENE_FILE := "res://tests/dossier_test_scene.txt"
 
 var _failures := 0
 
@@ -100,25 +100,20 @@ func _run() -> void:
 	vn.term_clicked.connect(func(id: String) -> void: clicked.append(id))
 	vn.term_clicked.connect(d.open)
 	add_child(vn)
+	var p: Control = vn.player
+	for i in 5:
+		await get_tree().process_frame
 	_check(filed_ids == ["placeholder_feed"] and GameState.has_flag("file:placeholder_feed"), "@ file sets the flag and emits filed")
-	var shown: String = vn._compose_text({"text": "Placeholder Feed here.", "staging": [], "modes": {}})
-	_check(shown.contains("[url=placeholder_feed]"), "the first mention after @ file is already underlined")
-	vn._on_term_clicked("placeholder_unit")
+	_check(p.text_label.text.contains("[url=placeholder_feed]"), "the first mention after @ file is already underlined")
+	p.text_label.meta_clicked.emit("placeholder_unit")
 	_check(clicked == ["placeholder_unit"] and d.is_open() and d.current == "placeholder_unit", "clicking a link opens that entry")
 	d.close()
-
-	# a click that hit a link must not advance the line; any other click still does
-	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_LEFT
-	click.pressed = true
-	vn._link_hover = 1
-	var before_state: bool = vn._revealing
-	vn._unhandled_input(click)
-	_check(vn._revealing == before_state and before_state, "a click on a link does not advance the line")
-	vn._link_hover = 0
-	click.position = vn.text_label.get_global_rect().get_center()
-	get_viewport().push_input(click)
-	_check(not vn._revealing, "a click on plain text (through the label) still advances the line")
+	# the click on a link itself does not advance the line: that belongs to the engine's player
+	# (its own tests); here only the line that is up is checked, then that advance() moves on.
+	var line_before: String = p.line_id()
+	p.advance()
+	p.advance()
+	_check(p.line_id() != line_before, "advancing moves past the line")
 
 	vn.queue_free()
 	d.queue_free()
