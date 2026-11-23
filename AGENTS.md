@@ -98,7 +98,7 @@ Builders:
 - run `powershell -File tools/run_tests.ps1` and report the result.
 
 ## The shared VN engine
-The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\_vn-engine` (private, `https://github.com/Wasumyon/vn-engine`).
+The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\vn-engine` (private, `https://github.com/Wasumyon/vn-engine`).
 `game/vn_engine/` (`res://vn_engine/`) is a **link** to its `vn_engine/` folder, not a copy, and
 is git-ignored here. Its rules are in that repo's `AGENTS.md` and `README.md`; the ones that bite here:
 - **Read the engine's `docs/STATUS.md` before planning or building any VN feature.** It says what the
@@ -125,7 +125,7 @@ is git-ignored here. Its rules are in that repo's `AGENTS.md` and `README.md`; t
 - **What the engine already has, and what stays War Idol's**: the engine's `docs/STATUS.md`. Read it
   before building any VN behaviour here. Rule: behaviour goes in the engine, the look stays here;
   War Idol code never reads engine fields that start with `_` (ask for a public function instead).
-- At each export, note the engine commit (`git -C E:\Work\AI\_vn-engine log -1 --format=%h`) in `STATUS.md`.
+- At each export, note the engine commit (`git -C E:\Work\AI\vn-engine log -1 --format=%h`) in `STATUS.md`.
 
 ## Git
 - Commit without asking: one step, one commit, with a message that says what changed.
