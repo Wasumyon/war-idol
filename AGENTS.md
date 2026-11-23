@@ -2,41 +2,25 @@
 
 Every AI agent reads this file first, whatever tool it runs in. `CLAUDE.md` is the map of the
 project (engine, folders, code rules). `STATUS.md` says what is being worked on now.
+Rule modules from E:\Work\AI\ai-optimization: core, story, art, vn-engine, delegation.
+
+Main branch: `master`. Remote: `https://github.com/Wasumyon/war-idol`. Tests: `powershell -File tools/run_tests.ps1`.
+Ticket work, how a feature moves, builder rules and the engine migration notes: `docs/process.md`. Read it before ticket work.
 
 ## Who does what
 | who | role |
 |---|---|
-| **Wasu** | Director. Writes the story, decides canon, playtests. Nothing is "done" until he has played or read it. He knows little code: explain in plain words, say what changed and how to check it. |
+| **Wasu** | Director. Writes the story, decides canon, playtests. |
 | **Claude** | Lead. Story discussion, canon and outline work, design, specs, architecture, review. Writes tickets for the builders, checks their work, keeps `STATUS.md` and the decisions log. |
-| **GPT, DeepSeek** | Builders. Do one ticket at a time: building from a spec, file moves, path fixes, converting script text, tool scripts, mechanical punchlist items. Wasu starts them (Codex or opencode) with "do ticket NNN". |
+| **GPT, DeepSeek** | Builders. One ticket at a time: building from a spec, file moves, path fixes, converting script text, tool scripts, punchlist items. Wasu starts them (Codex or opencode) with "do ticket NNN". |
 | **GPT, Grok (images)** | Image generation from a written brief. Output goes to `source_art/` first; Wasu picks what goes into `game/`. |
 
-**All work is built directly in `game/`.** There is no separate area for AI-written code and no
-rewrite step before it counts. What makes work count is the tests passing and Wasu playtesting it.
-
-**When Claude is out of tokens,** GPT may carry on with build work: take the next open ticket, or
-the next item under "Next" in `STATUS.md`. Story, canon and design decisions wait for Claude and
-Wasu; note them in `STATUS.md` under "Waiting on Wasu" or in `docs/story_inbox.md`.
-
-## Delegating build work (Claude Code)
-Claude Opus, the main Claude Code session, is the **main designer**: it designs, writes the
-ticket and reviews. Implementation goes to cheaper models, run where Wasu can see them:
-- **Linked sessions.** Start each build task as a linked session (`start_session` with `model`
-  set) so it appears as a row under the main session in the desktop app's sidebar. Never as a
-  hidden background subagent. Break a big task or design into stages, one linked session per
-  stage, so each stage can be watched, steered and checked on its own.
-- **Pick the model by difficulty:**
-  - Haiku: mechanical or read-only work (renames, path fixes, searches, test runs).
-  - Sonnet: most build steps.
-  - Opus, Fable or a higher model: the hard stages (subtle logic, changes that cross several
-    systems, save formats, anything where a wrong guess is costly to undo).
-- **Codex (GPT)** for tickets Wasu wants spread off Claude's tokens: Sol for mechanical work,
-  Astra for subtle work.
-- The brief carries the ticket number, the files it may touch, what done looks like, and "commit
-  nothing outside these files". Two builders never edit the same files at once.
-- When the builder finishes, Opus checks the diff, runs `tools/run_tests.ps1`, and fixes or
-  returns the work before it counts as done.
-- Opus builds a piece itself only when it is design-heavy or so small that a brief would take longer.
+All work is built directly in `game/`. There is no separate area for AI-written code.
+When Claude is out of tokens, GPT may carry on with build work: the next open ticket, or the next
+item under "Next" in `STATUS.md`. Story, canon and design decisions wait for Claude and Wasu; note
+them in `STATUS.md` under "Waiting on Wasu" or in `docs/story_inbox.md`.
+Codex tickets: Sol for mechanical work, Astra for subtle work. Opus builds a piece itself only when it
+is design-heavy or so small that a brief would take longer.
 
 ## What wins when files disagree
 1. A decision in the decisions log that is not yet applied (Claude Project, `claude/decisions.md`).
@@ -45,100 +29,135 @@ ticket and reviews. Implementation goes to cheaper models, run where Wasu can se
 4. `docs/outline.md`
 5. The written scenes.
 
-**The writing is provisional until whole chunks are written out.** Do not "fix" canon to match a
-draft, or a draft to match canon, without asking Wasu.
+The writing is provisional until whole chunks are written out. Do not "fix" canon to match a draft,
+or a draft to match canon, without asking Wasu. Canon, bible and outline edits are committed only after Wasu says yes.
 
-## Every session
-1. Read this file, `CLAUDE.md` and `STATUS.md`. Claude also reads the decisions log.
-2. Say the task back in one sentence before starting.
-3. Load only the files the task needs. Never load art, `.import` files, `build/`, `_archive/`,
-   or files starting with `_`.
-4. One task per chat. Do the work.
-5. Hand off (see below).
+## This project
+- Session start: read this file, `CLAUDE.md` and `STATUS.md`. Claude also reads the decisions log. Never load `_archive/`.
+- Story inbox: `docs/story_inbox.md`. Claude sorts it into the decisions log in a story chat.
+- Tickets: one file per job in `docs/tickets/` (from `TEMPLATE.md`), tracked in git, carrying every decision the builder needs. When Claude marks one done, `git mv` it into `docs/tickets/done/`.
+- Engine link: `game/vn_engine/` is a link to `E:\Work\AI\vn-engine\vn_engine`, git-ignored. A fresh clone has no link: run `powershell -File tools/link_engine.ps1` once.
+- War Idol needs something the engine lacks: stop and write it in the report and in the engine's `docs/STATUS.md` ("Not built anywhere yet"). Only the small fix allowed in core may be made here.
+- A ticket that moves a feature onto the engine updates its row in the engine's `docs/STATUS.md`, committed in that repo on its own (docs only).
+- Keep the engine free of War Idol things (dossier, phone, Hype, GameState). At each export, note the engine commit (`git -C E:\Work\AI\vn-engine log -1 --format=%h`) in `STATUS.md`.
+- A change to the engine reaches Apocalypse Years too: run its tests as well (see its `AGENTS.md`).
 
-## Stop and ask
-Stop and ask Wasu; do not guess and carry on. This applies when:
-- a story or character question comes up that the docs do not answer;
-- the task would change the bible, canon or the outline;
-- the ticket and the code disagree, or the ticket is unclear;
-- a test fails for a reason outside the task.
 
-A builder who cannot ask directly writes the question at the top of its report and stops there.
+<!-- rule-module: core | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+## Core rules
 
-## Story ideas that turn up mid-build
-Wasu gets story ideas while working on the minigames. When he mentions one, add it to
-`docs/story_inbox.md` in his own words with the date, then go back to the task. Do not act on it
-and do not edit canon. Claude sorts the inbox into the decisions log in a story chat.
+### Working with me
+- I'm wasu / wasumyon. I'm the director and playtester, not a coder. Explain in plain words; don't ask me to review code or diffs.
+- Verification has two tiers. **Tier 1** (small, static visual changes): run it, take a screenshot, check it yourself, and share the screenshot with me. **Tier 2** (motion, timing, sound, pacing, feel, or big features): give me a playtest checklist (which scene or screen to open, what to do, what I should see) and wait for my OK before calling it done.
+- If a request is too big or bundles several jobs, say so and suggest how to split it.
+- In story, design and planning content, mark anything not established by the docs as **[proposed]** or **[open]**. Never present guesses as settled.
+- When I settle an open question, update the doc it belongs in. Writing down a decision I just made counts as my OK.
 
-## How a feature moves
-idea → decision (log) → written into its home doc → spec in `docs/` → ticket → built in `game/`
-→ tests say 0 failed → Wasu playtests → done.
+### Debugging & diagnosis
+- When I describe a bug or suggest its cause, treat my diagnosis as a hypothesis. Check the actual error, code or file before changing anything. If the evidence points elsewhere, tell me before fixing. Skip this for simple, obvious requests.
 
-The runner and stealth are playtested through game jams. Jam feedback goes into
-`docs/punchlist.md`, not straight into code.
+### Every session
+1. Start: `git status` and check the branch. If there are uncommitted changes you didn't make, stop and tell me before touching anything. Then `git pull`.
+2. Read the project's status file (STATUS.md / TASKS.md).
+3. Say the task back in one sentence before starting.
+4. One main task per session. Only one AI session writes in a repo's checkout at a time.
+   A game session may make a small engine fix only if all of these hold: no engine ticket session is running; it touches 1-2 engine files; it changes no script or save format; it is committed in the engine repo; both games' tests run afterwards. Anything bigger is an engine ticket.
+5. Load only the files the task needs. Find line numbers with search/grep first and read targeted line ranges; do not dump whole multi-hundred-line files. Never load `.import` or `build/`, and don't load art files unless the task is an art task.
+6. While working, run targeted tests with quiet flags. Run the full suites at hand-off and after any engine change. When a test fails, quote the first error and the lines that matter, not the whole log.
 
-## Tickets (Claude → builders)
-One file per job in `docs/tickets/`, from `docs/tickets/TEMPLATE.md`. A ticket carries everything
-the builder needs, including any decision from the log, because builders cannot see the log.
-Tickets stay tracked in git: builders read them from the checkout (a fresh worktree has only
-tracked files), and commit messages cite them. Once Claude has checked a ticket's work and marked
-it done, `git mv` it into `docs/tickets/done/`; any playtest still owed is listed in `STATUS.md`.
+### Stop and ask
+Stop and ask me; don't guess and carry on, when:
+- a question comes up that the docs don't answer;
+- the task would change a source-of-truth doc (except recording a decision I just made);
+- the task description and the code disagree, or the task is unclear;
+- a test fails for a reason outside the task. Report it; don't fix it on the side.
 
-**Where notes go.** If a builder or a later session must read it, it is tracked (`docs/tickets/`,
-`STATUS.md`, a spec). If it is only for the next reader (a hand-off note, a scratch plan, a brief
-pasted to a builder), it goes in `scratch/` at the root, which git ignores. Nothing tracked may
-point into `scratch/`.
+### Source of truth
+- **Read the live files, not a snapshot.** claude.ai Project uploads fall behind fast. A session that can read live files checks them before saying something is missing or broken. A session with only uploads never states what the repo contains or its state.
+- Every fact lives in one file. When files disagree, the project's AGENTS.md says which wins.
+- Don't infer decisions from old drafts; record decisions instead.
+- Inside a repo, files and folders starting with `_` are drafts, generated copies or archives, and so is `archive/`. Don't read, edit or use them as source unless asked.
 
-Builders:
-- do only what the ticket says and touch only the files it lists;
-- never edit `docs/io_story_bible.md`, `docs/canon/`, `docs/outline.md`, `docs/style_guide.md`
-  or the scene text in `game/story/scenes/` unless the ticket is a script conversion;
-- when converting script text, copy the words exactly. Never reword, trim or "improve" them.
-  Flag anything odd in the report;
-- run `powershell -File tools/run_tests.ps1` and report the result.
+### Git
+- One step, one commit, with a message that says what changed. Commit before any risky step (moves, renames, bulk edits).
+- "Main" means the project's main branch, named in its AGENTS.md. Only a tiny one-file fix may go straight to it; anything beyond that goes on a feature branch.
+- Push branches freely. Merge into main only after my sign-off. Never force-push or rewrite history.
+- The engine is the exception: main only, and push nothing unless I ask.
+- Never commit ignored files.
+- Don't commit work you didn't make without telling me.
 
-## The shared VN engine
-The VN engine is its own repo, shared with Apocalypse Years: `E:\Work\AI\vn-engine` (private, `https://github.com/Wasumyon/vn-engine`).
-`game/vn_engine/` (`res://vn_engine/`) is a **link** to its `vn_engine/` folder, not a copy, and
-is git-ignored here. Its rules are in that repo's `AGENTS.md` and `README.md`; the ones that bite here:
-- **Read the engine's `docs/STATUS.md` before planning or building any VN feature.** It says what the
-  engine has, what each game builds on top, and what is built twice. Don't re-read the engine code to find out.
-- **Engine work is run from the engine side** (Wasu's engine architect session, in that repo): it writes the
-  engine tickets and builds them. War Idol sessions do not edit engine code. If War Idol needs something the
-  engine lacks, stop and write it in the report (and the engine `docs/STATUS.md`, "Not built anywhere yet").
-- **When a War Idol ticket moves a feature onto the engine** (tickets 017-020), it updates its row and the
-  ownership notes in the engine's `docs/STATUS.md`, committed in that repo on its own (docs only).
-- **A fresh clone or worktree has no link.** Run `powershell -File tools/link_engine.ps1` once.
-  A builder working in a worktree runs it before the tests.
-- **Engine changes, when the engine side makes them, are committed in the engine repo**, never
-  here, and logged in its `CHANGELOG.md`. Keep the engine general: nothing War Idol-specific in it
-  (no dossier, phone, Hype, GameState). War Idol plugs in from `game/`.
-- **A change there reaches Apocalypse Years too.** After one, run this repo's tests and AY's
-  (`AGENTS.md` in `E:\Work\AI\Apocalypse-Years-Git`, "The VN engine"). Keep script, staging and
-  save formats backward-compatible: AY's team has data in them.
-- **Migrated (ticket 018, 2026-11-22).** The calendar and Main play every scene through the engine, in
-  `game/story/vn_segment.tscn` (War Idol's wrapper: dossier terms, `@ file`, phone, quick menu, first
-  shot as hooks from `game/`). The old fork (`game/story/vn.gd`, `vn.tscn`) is no longer used by
-  anything and is deleted by ticket 020 (after 019).
-- **Player-facing VN behaviour follows Ren'Py's defaults** unless Wasu says otherwise (2026-11-22).
-  The migration's settled answers are in `docs/vn_migration_plan.md`, "Decided by Wasu".
-- **What the engine already has, and what stays War Idol's**: the engine's `docs/STATUS.md`. Read it
-  before building any VN behaviour here. Rule: behaviour goes in the engine, the look stays here;
-  War Idol code never reads engine fields that start with `_` (ask for a public function instead).
-- At each export, note the engine commit (`git -C E:\Work\AI\vn-engine log -1 --format=%h`) in `STATUS.md`.
+### Files & folders
+- The repo root holds current docs only. Dated reports and finished hand-offs go in `archive/`.
+- Scratch notes, temporary scripts and screenshots go in a git-ignored scratch folder, never the root. Nothing tracked may point into it.
+- Progress lives in the tracked status file (STATUS.md, or TASKS.md where the project uses it). Chat-to-chat notes go in scratch. No tracked HANDOFF.md.
+- Project work goes in the project's folder. Anything not tied to a project goes in `E:\Work\AI`.
 
-## Git
-- Commit without asking: one step, one commit, with a message that says what changed.
-- Commit before any risky step (moves, renames, bulk edits).
-- Push when a whole chunk is finished and the tests pass. Remote: `https://github.com/Wasumyon/war-idol`.
-- Canon, bible and outline edits are committed only after Wasu has said yes to them.
+### Audits & cleanup
+- For an audit, read `E:\Work\AI\ai-optimization\rules\audit.md` first.
 
-## Hand-off (end of every session)
-- Commit.
-- Update `STATUS.md`: what is done, what is next, what is blocked or waiting on Wasu.
-- Claude: log any decision made in the chat; mark the ticket done after checking the work.
-- Tell Wasu in plain words: what changed, how to see it in the game, what he needs to decide.
+### Hand-off (end of every session)
+- Run the full test suites and commit.
+- Update the status file: what's done, what's next, what's blocked or waiting on me.
+- List any branches awaiting my sign-off.
+- Log any decision made in the chat.
+- Tell me in plain words what changed, how to see it, and what I need to decide.
+- When the task is done and saved, say so and suggest a fresh session for the next one.
+<!-- /rule-module: core -->
 
-## Art work
+<!-- rule-module: story | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\story.md -->
+## Story & script text
+- **Propose only.** Never change dialogue or narration wording, not even typos, unless I or the story's writer has accepted it.
+- Write proposals with each cut and add on its own line, plus a one-line WHY, never inline:
+  ```
+  kept text
+  {-cut-}
+  {+added+}
+  [WHY: ...]
+  ```
+- Staging lines (`@` directives) may be edited directly, never touching story wording. Add a plain-words note on what changes on screen.
+- When converting script text, copy the words exactly. Flag anything odd in the report.
+- Canon changes as the story is written. Treat events, calendar placement and scene order as provisional until marked locked.
+- Story ideas I mention mid-task: note them in the project's story inbox in my words with the date, then go back to the task. Don't act on them.
+<!-- /rule-module: story -->
 
-Before any art task (BGs, CGs, concept images, character art, sprite repaints), read `E:\Work\AI\art-procedure.md` and follow it. Every BG or CG concept generation must come with a perspective/structure guide (horizon line, vanishing points, rough floor grid, gray boxes) for the author to sketch over.
+<!-- rule-module: art | updated 2026-11-22 | source: E:\Work\AI\ai-optimization\rules\art.md -->
+## Art
+- Before any art task (BGs, CGs, concepts, character art, sprite repaints), read `E:\Work\AI\art-procedure.md` and follow it.
+- Every BG or CG concept comes with a perspective/structure guide (horizon line, vanishing points, rough floor grid, gray boxes) for me to sketch over.
+- Look the subject up in the project's reference list first; attach its sheets and use its prompt and "never" lines. If a subject has no entry, ask; don't guess a design.
+- Give prompts and negative prompts in copyable code blocks.
+- A generated image is a candidate until I approve it.
+- Follow the project's art-dimensions doc for sizes. List anything generated or stand-in in the project's placeholders list.
+<!-- /rule-module: art -->
+
+<!-- rule-module: vn-engine | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\vn-engine.md -->
+## Shared VN engine
+The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not copied).
+- Read the engine's `docs/STATUS.md` before planning or building any VN feature.
+- Keep the engine general: no game-specific story, characters, UI skin or hacks. Behaviour goes in the engine; the look stays in the game.
+- Game code never reads engine fields starting with `_`; ask for a public function.
+- Engine changes are committed in the engine repo and logged in its `CHANGELOG.md`, never in a game repo.
+- The engine's own tests live in the Apocalypse Years repo, in `vn-engine\tests\`.
+- A change reaches every linked game: run every linked game's tests after one. Keep script, staging and save formats backward-compatible.
+- New behaviour is off by default, so every game plays exactly as before.
+- Engine code is written by one session at a time, in the engine's own checkout: the games link to that folder, so changes anywhere else are not what the tests run. The only exception is the small fix in core's session rules.
+- A fresh clone has no link; run the project's link script first.
+- Player-facing VN behaviour follows Ren'Py's defaults unless I say otherwise.
+<!-- /rule-module: vn-engine -->
+
+<!-- rule-module: delegation | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
+## Delegating & model choice
+| Tier | Models | Use it for |
+|---|---|---|
+| Fast/Cheap | Haiku, Flash | Mechanical or read-only work: renames, path fixes, searches, test runs, typos in non-story docs, crops. |
+| Everyday | Sonnet | Most build steps, everyday staging and engine work, docs. |
+| Deep | Opus, Pro | Hard stages: subtle logic, cross-system changes, save formats, voice/jokes/pacing reviews. Fable only for whole-project audits where a wrong guess is costly. |
+| GPT | Codex | Code offload (tasks I want off Claude's tokens) and image generation. |
+
+- Unsure: start one tier lower and move up if the result disappoints. Don't use a bigger tier on routine file work. If a job fits a cheaper tier, say so before starting.
+- Read-only subagents run freely. A subagent that writes needs a brief listing the files it may touch, and only one writer per file.
+- Big builds go to linked sessions I can see, one session per stage, not hidden background work.
+- A builder brief carries: the task, the files it may touch, what done looks like, and "commit nothing outside these files". No worktrees: every builder works in the repo's one checkout, so builders take turns, never working in the same repo at the same time.
+- Builders do only what the brief says. A builder that can't ask directly writes its question at the top of its report and stops.
+- The lead checks the diff and runs the tests before handing the work to me.
+<!-- /rule-module: delegation -->
