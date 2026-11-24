@@ -25,7 +25,7 @@ backgrounds, CGs and mission maps **16:9 landscape**; emblems **square 1:1**.
 - **Save to:** `characters/`
 
 ### Chip — VTuber, the narrator's partner
-- **Attach:** `characters/Chip 4 basecolors emotions.webp`, `characters/Chip bust and hip turnaround.png`
+- **Attach:** `characters/chip-character-sheet.png`, `characters/Chip 4 basecolors emotions.webp`, `characters/Chip bust and hip turnaround.png`
 - **Prompt:** A young woman with long, loose bubblegum-pink hair and an orange hair clip, cyan eyes, pink-flushed pale skin; a squared, cropped teal-and-green jacket with orange accents over a black bra top, bare midriff, dark shorts with a thigh strap, grey tights. Fidgety, leaning-in energy. Cool palette: teal, pink, orange, cyan.
 - **Never:** confused with Aysel (Aysel is tan, blonde, cream-and-crimson); no military uniform.
 - **Save to:** `characters/`
