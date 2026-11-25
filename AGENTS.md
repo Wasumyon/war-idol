@@ -43,7 +43,7 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 - A change to the engine reaches Apocalypse Years too: run its tests as well (see its `AGENTS.md`).
 
 
-<!-- rule-module: core | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+<!-- rule-module: core | updated 2026-11-25 | source: E:\Work\AI\ai-optimization\rules\core.md -->
 ## Core rules
 
 ### Working with me
@@ -74,6 +74,7 @@ Stop and ask me; don't guess and carry on, when:
 
 ### Source of truth
 - **Read the live files, not a snapshot.** claude.ai Project uploads fall behind fast. A session that can read live files checks them before saying something is missing or broken. A session with only uploads never states what the repo contains or its state.
+- **The local folder is the truth.** Google Docs, Ellipsus, other web editors and reading copies (read-files: plain text without code, staging or VN effects) are for quick writing. Bake their edits into the work files only when I ask; if a work file changed since, show me the clash first.
 - Every fact lives in one file. When files disagree, the project's AGENTS.md says which wins.
 - Don't infer decisions from old drafts; record decisions instead.
 - Inside a repo, files and folders starting with `_` are drafts, generated copies or archives, and so is `archive/`. Don't read, edit or use them as source unless asked.

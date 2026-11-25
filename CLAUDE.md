@@ -84,7 +84,7 @@ Godot **4.7.x**, GDScript, Forward Plus, 960×540. **The game is the root `game/
 - New playable content is a segment listed in `calendar_data.gd`. Never call
   `change_scene_to_file` in `game/`.
 - Files starting `_` are drafts or generated reading copies (`_read_*.txt`). Don't edit them or
-  use them as source.
+  use them as source unless asked (reading copies: see AGENTS.md, Source of truth).
 - Inside `game/`, move files in the FileSystem dock, or on disk with Godot closed (then run `godot --headless --path game --import` and `tools/run_tests.ps1`); elsewhere (`docs/`, `source_art/`, `tools/`) use `git mv`. Commit to git before each step.
 
 ## Working here
