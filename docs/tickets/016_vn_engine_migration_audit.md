@@ -4,14 +4,14 @@
 
 ## Goal
 A written plan for moving War Idol off its own VN fork (`game/story/vn.gd`) onto the shared engine
-(`game/vn_engine/`, a link to `E:\Work\AI\_vn-engine`), split into build stages Claude can turn into tickets.
+(`game/vn_engine/`, a link to `E:\Work\AI\vn-engine`), split into build stages Claude can turn into tickets.
 This ticket changes no code.
 
 ## Read first
 - `AGENTS.md` ("The shared VN engine"), `CLAUDE.md`, `STATUS.md`.
 - The fork: `game/story/vn.gd`, `vn.tscn`, `inline_marks.gd`, `script_effect.gd`; how Main loads and swaps the VN segment
   (`game/main/`), `GameState` (`game/autoload/game_state.gd`), the dossier (`game/dossier/`, `docs/dossier_spec.md`), the phone (`game/ui/phone.gd`).
-- The engine: `E:\Work\AI\_vn-engine\README.md`, `vn_engine/vn.gd` (header), `game.gd` (the `Game` autoload it expects),
+- The engine: `E:\Work\AI\vn-engine\README.md`, `vn_engine/vn.gd` (header), `game.gd` (the `Game` autoload it expects),
   `vn_config.gd`, `vn_save.gd`, `vn_rollback.gd`. Engine ticket 001 (`docs/tickets/001_flags_and_conditions.md` there) is being built at the same time.
 - `game/story/scenes/` (to see which syntax the written scenes actually use).
 

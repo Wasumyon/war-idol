@@ -2,7 +2,7 @@
 
 Ticket 016, written 2026-11-22. An audit: nothing in `game/` or the engine was changed.
 Compared: War Idol's fork (`game/story/vn.gd`, 1293 lines) against the engine at
-`E:\Work\AI\_vn-engine` commit `1cd8f15` (`vn_engine/vn.gd`, about 4000 lines). Engine ticket 001
+`E:\Work\AI\vn-engine` commit `1cd8f15` (`vn_engine/vn.gd`, about 4000 lines). Engine ticket 001
 (flags and conditions) was being built while this was written; this plan uses its syntax as that
 ticket describes it and does not count on its code.
 
