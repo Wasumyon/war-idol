@@ -1,0 +1,835 @@
+﻿WAR IDOL — LIGHT NOVEL WORKING DRAFT (J-NOVEL CLUB CONTEST — DEC 30, 2026)
+==========================================================================
+Target: 35,000–75,000 words | Standalone complete volume (beginning, middle, end)
+Baseline already written below: ~7,000+ words (verbatim from live repo files)
+Remaining to hit 35K floor: ~28,000 words (~1,150–1,250 words/day, ~1.5–2.5 hrs/day)
+
+WORKING LN CALLS (PROVISIONAL — DISCOVERY-FIRST):
+- Canon LN Ending: Ending A (Whistleblower — screen flips, Albrecht falls, Aysel inherits the rot)
+- MC Name: Mostly unnamed first-person ("Phoro" only if someone has to use a name)
+- Loanshark arc: Keep on the table (came first organically); cut/keep by feel
+- Structure: Treat beat headers as loose coat-hangers — write whichever scene has heat, stitch later.
+
+HOW TO USE THIS FILE:
+- Plain prose working copy (in docs/stories/, separate from game/story/scenes/). Game files are untouched.
+- Jump to ANY section marked [UNWRITTEN] and write scenes out of order.
+- Existing dialogue/narration is copied verbatim; don't worry about seam-matching until
+  the raw word count is down.
+
+
+================================================================================
+ACT 1: THE PROTECTIVE ILLUSION
+================================================================================
+
+===== BEAT 01: PROLOGUE — BATTLE OF CHAAC PATERA [WRITTEN: 00_prologue] =====
+
+A leg. 
+
+My leg. 
+
+It shouldn’t be there.
+
+That’s strange… I thought losing it’d hurt more.
+
+The eye is there. Always watching. The burning gaze of Jupiter.
+
+Gunfire. The bunker boys are still alive. Good. That’ll give me at least a minute to fix this… 
+I claw at the caustic dirt and pull.
+
+It smells like a pool.
+* * *
+My glove seal is blown. I can hear the chlorine hiss as it burns my skin, but I don’t feel it. 
+
+Bartok is screaming names on comms. 
+Roll call. 
+
+I know all of them. 
+Then mine. 
+
+But I can’t answer — can’t make a noise.
+Only a little… more.
+* * *
+I was prepared to give my life up for my comrades. 
+But… not my leg.
+
+I can still fight… I’m not going to let them take my home away. My dad fought for it, and his dad fought for it, and I’m sure his dad did too.
+
+I can hear it again. The suit comms are chaos again. Screams. Shouts. Swears. Orders from hundreds of miles away.
+
+I grab the leg. 
+
+I’ve got it now! Boys! Wait for me.
+Just gotta… put it back on.
+
+The ground buckles. Fissures rattle, spitting out realgar-red dust.
+
+There… shouldn’t be another landtide so soon?
+The ground buckles again.
+
+I hear the tortured scream of servos and look up.
+A calf like a tree trunk, knee bent backwards, rears *inwards* then pins my forearm to the dirt.
+Its toenails are fused at the ends into a long galv iron sickle. I dropped my leg again.
+
+You damned bugs…
+* * *
+In a single action, drilled to automation, I unsheathe my nanoknife and jam it into the insectoid’s tarsus.
+It shrieks and stumbles. Good. This one’s mine.
+
+We laughed when we were forced to take Combatives. Who needs a knife when you got guns and drones?
+
+But war’s not changed in a million years. Won’t change in the next million neither.
+
+A blow against my helmet and all is black.
+
+Good.
+* * *
+Visor’s down. Over comms, the chorus of screams cuts out momentarily. Mine breaks into a solo as I hack at the darkness.
+
+The backup feed kicks in — glitched — revealing, through a storm of artifacts and blood, a knife-rent shin split open. Someone is sobbing over the static.
+
+And I see… Wait, that’s not right. You’re not…
+
+
+===== BEATS 02–06: RECRUITER / STREET / OLD MAN / KENO'S / ALLEY / CONTRACT [WRITTEN: 01_intro] =====
+
+WAR IDOL
+
+
+
+
+Seven months since then. Four of those spent suspended on a torture rack resetting my spine. Another two for rehab. 
+
+Only three others made it out of the verdigris hellpits of Chaac Patera. And then one was gone a month later. 
+I'm sorry, buddy. I could have been there but... The brass didn't want me back. Is it just the leg?
+Anyway.
+
+The bald recruiter with the bespectacled, beady eyes has them pegged on the leg, then my file, then my face, then quickly back to the file. 
+Must have looked like hell. 
+
+Something snags his eye; he stiffens his posture and his arm begins to snap to attention before he catches himself and coughs.
+
+"First Loki Patera, Tarsus Regio, Prometheus, Uruk Sulcus, Second Loki Patera, Conamara Chaos, Argus Panoptes!" he whistles.  
+His tone becomes somber.
+"Chaac Patera... Lost a brother there."
+
+He drops the papers and leans in conspiratorially.
+
+Recruiter: "Sarge, what are you doing here? Somebody put you to this?"
+
+MC: "Enlisting." 
+
+Recruiter: "You knows what I-  Look behind you, we're not short on backlog. Hero's record like this, you should be living high on the hog on your VA benefits!"
+
+Phantom pain pulsates through my mechanical knee as I wait in silence. 
+He looks at the shoddy back-alley piece of work my leg is and stammers. Every word is punctuated with his hands. 
+
+Recruiter: "OK-OK! Maybe the Veterans' Assistance is swamped right now, but the boys upstairs are busy with winning this damn thing! Once we stomp all the bugs, all true Ionian patriots will get their just due, I'm sure!"
+
+MC: "I'm sure."
+
+He heats at my curt answer. 
+
+Recruiter: "Look! You knows what they're going to take back from the bugs for Io? A *REAL* sky! We'll have true terraformers like our grandfathers dreamed of! Grand Executor Albrecht is going to cut the red tape! A real port, water rights, kids will be born who never have to see a suit 'til they fly off-moon! It says so in the pamphlet." 
+
+He crosses his arms and puts on a solemn mask.
+
+"It's those bastard oligarchs that are screwing us fighting folk over! Probably they're the ones humping your pension!"
+
+MC: "Alright... Well, sign me up, and I'll fight for our water rights."
+
+Recruiter: "Oh, Uh... Sarge. Don't take this the wrong way. We're grateful for your service, truly. But, you're... Well... You ain't fresh from the barracks no more, you knows what I mean?" 
+
+He says it as a kindness.
+
+Recruiter: "If you need to make some dust to tide you over until victory day, I knows a guy. Vulkan Security, always hiring. And there's the mercs. I know them, they won't give a damn about your physical."
+
+I about-face. The cloak swings with me, and across it, the Triskelion Lion of Nemean Company proudly bares its fangs, swallowing Io, Europa, and Ganymede. It commands silence.
+The only sound in the room is the clack of my cane, all the way to the door.
+
+For a moment, I was satisfied that the show landed; but I landed harder on account of the stairs. For a moment, I shift my weight onto a leg that belongs to me. Then my cheek digs hard into the red pavement. 
+I turn over. It's watching me again. That Great Red Eye. 
+Well, laugh, damn you!
+
+* * *
+No one turns their head. People pass around me like a stream around stone. Good. A man who can't get up by himself is as good as dead on Io.
+
+Baldy was right on one thing. The boom times, when dad moved out to the Jovian moons, are long over.
+The Giant Leap Pioneer Project dream popped in the bubble. The lost children of that era lived as sycophants, freeters, and burnouts.
+The only place you could find a dream was at a brothel or through a gun barrel.
+
+I woke from mine to the breath of a gazestruck old man who shared the gutter.
+One of a gaggle of drunken marines stumbled and kicked over his collection pan, spilling the new Albrecht bills and old colony coins.
+He shook a fist at them, and that made them bend over with laughter.
+
+Marine: "Hey, be grateful, old man. We're saving you invalids from the invasion!"
+
+Still lying on my backside, I spin my cane and hook the grip around the lush's ankle as they turn to leave. The lion's jaw ornament bites in deep, and he goes down with a familiar hardness, cheek first into the realgar. Three is company. I roll onto my haunches.
+
+"What the fuck?!" His battle buddies pick him up and roll up their cuffs.
+
+Red-faced, he spits, studying me until he spots the emblem. His face does something complicated.
+
+Marine: "Y-you're Nemean? You're *Nemean*!"
+
+Marine: "Please! I saw you, well, your raiders at Conamara! The way you took the gap!"
+
+He lunges at me with a ferocity I've never seen even on the bugs, and I fall back on my ass. He pulls his cloak around. The Swan and Spear. Achilles Battalion, Cycnus Company.
+
+Marine: "You gotta sign it, uh... sir!"
+
+He eyes the two gold bars on my epaulette.
+
+Marine: "Please sign it, Dekarchos!"
+
+Instinctively, I pat my pockets. He pats his, swears, then snaps his fingers and pulls his las-pistol. I put up my dukes, but he thumbs the cell half out of its carrier till the charge light gutters.
+
+I smirk. Now that's real grunt brain. Best way to light a cigarette when you want to impress the bonnies. He flips it around and offers me the grip. I pull the slide and catch the recuperator so it doesn't kick on me like it did that one time at The Lethe. I squeeze the trigger and burn it in under the Swan:
+
+N.Co. 9625.
+
+Signed the only way I know how.
+
+His friends crack him over the head, haul him up, and all three snap a salute. I return it from the pavement. As they turn away, giggling like schoolboys, I clear my throat and point at the collection pan. The three flush and empty their pockets for the codger of Callisto Street.
+
+Who's laughing now, Jupiter?
+
+* * *
+The old man hasn't moved. He can't have seen any of it. But his ruined eyes have found me.
+
+"Dekarchos?" he says and smiles.
+
+Old Man: "Is that what Albrecht calls his nancy boys now? You were there, weren't you, *Decanus*? You know."
+
+He points at the recruitment center.
+
+Old Man: "Invasion! Infestation! Pah! Those shiny boys just talk, talk, talk! The Feed! The Ministry! Passing out their damn literature!"
+
+Old Man: "They know nothing; I was out there. I saw... You saw!"
+
+He spits a dark glob onto the red pavement.
+
+Old Man: "It's the Revelation! The End of the World! I was there at Argos, the colony's pride! I was drowning in the fire sea when the Giants raped her! Boy! I saw before the water burned my eyes out!"
+
+He lunges forward, his hands gripping the empty air, trying to hold on to someone.
+
+Old Man: "I called for the Lord at Loki Patera but, he judged me! Oh! I heard the horn and he judged me! Proclaim not your judgement on me! Oh Lord Why! We are sorry, the ash is on my brow. We are broken!"
+
+His blind prosthetic eyes had no more tears to shed as he sobbed, the internal lenses clicking and whirring fruitlessly in their sockets.
+
+MC: "Old man... shut your mouth. The patrols will pick you up for sedition."
+
+The hysterics stop dead. He cranes his leathery neck and spotlights his sparking eyeholes at me. He tilts his head back sniffs at my sulfur-sodden cloak like a hound of heaven.
+
+Old Man: "I smell you... Decanus. Chaac! You saw! You heard! You smelled!"
+
+He breaks into a wild, howling laugh like the Hyena of the ice deserts.
+
+Old Man: "Let them come! Will their visors wipe my memory? *Something* down there made the poor bastards' topside suits bore right into their bodies! *Something* changed their flesh into screaming horrors of metal and muscle! Their bodies bloated and swelled! Chitin grew over their skin like plates... Flesh stretched like a film over the joints! Twisted machines burst right through their skulls, fusing into their helmets...!"
+
+He lunges, his calloused, trembling fingers bunching into the fabric of my shirt.
+
+Old Man: "**Something** gave them horns! You saw it! You know what they really are though! They're not real! I'm not real! You're not real!"
+
+I took a fistful of old Argos obols and punched them into his chest. He felt and turned each heavy coin in his hand with the joy of a child.
+I heave myself onto my cane, quickly turning away from the spectre. The pain shot from my real hip down to my false ankle.
+
+Some called them bugs, others bots, but giants?
+I reckon what they called them told you more about the person than about the abominations.
+Nobody knows what caused it, everyone blames the water. Always the water!
+
+End times or not, life goes on. The fear jacked up prices and under that all-seeing eye, and everyone's still gotta make a buck.
+Or get drunk and punch someone.
+* * *
+
+Can't remember the first two bars - or was it three? I had to get it out of my system. I had to win, even if the win was Pyrrhic.
+It felt good, getting cracked with that gazelle hook. Both the bastard and I learned that the cane is not just for the aura. 
+
+War is a fool's market, and whenever the bull comes to charge: sex, drink, and violence are the top sellers. 
+And retards like me inevitably flow to Keno's gutter. Best damned dive bar in the new capital, Juno. 
+Technically it's the "White Cow."
+If you ask the barman why, Keno will give you the line:
+"Io, one of Jupiter's harem. It's what he turned her into to hide her from his ever-jealous wife, Juno."
+But everyone calls it after the owner, Captain Keno himself. 
+* * *
+Next thing I know, I'm nursing an old-fashioned, trying to endure the cacophony from a little pink-haired girl with her phone shining in my face.
+
+Strange Pink Girl: "Privetstuyu vas! Konbanwa! Nei hou ma~! Chip here, reporting to you from this *coooool* bar in the seedy underbelly of Io!"
+
+Strange Pink Girl: "But the decor is so fun and kitschy! It's like I walked into one of my great (great) grandpa's movies! Did you know, chat? They call places like this 'saloon', I think. Look how fancy the glasses are, like little crystals, not like the poly-plastics we have on Earth!"
+
+I can feel Keno bristling, but also brimming with pride.
+
+She leans in and whispers to her phone camera.
+
+Strange Pink Girl: "Everyone looks so stern and forlorn, I bet they're all mean killers! Look at this *tall, dark, and handsome hunk*, ladies - I bet he killed someone~"
+
+She catches herself and gasps. She shakes her head vigorously and pitches her voice into a higher register.
+
+Strange Pink Girl: "N-Not that I'm into that sort of thing, guys! Your little Chip is as pure as ever~!"
+
+She turns her phone to me and bombards me with questions.
+
+Strange Pink Girl: "Say, was it loud out there? Like actually loud? Or does it all just become white noise?"
+
+She leans in closer and tugs at my arm.
+
+Strange Pink Girl: "About the smell - is it true what they say? Say, teach me some Ionian swears! Say~ How many people have you killed?~"
+
+MC: "Lady, you've got no gun, no muscle, and no dictionary. What's a tart like you doing out here?"
+
+Strange Pink Girl: "Content!"
+
+I pull out my las-pistol and level it at her small chest.
+
+MC: "This the content you were looking for?"
+
+She bites down on a shriek and lets out a croak.
+Maybe a harsh lesson for such a young girl, but best to learn it now before she gets in *real* trouble.
+
+I can see the sweat bead on her brow as she raises her hands. Her smile curdles, but she holds strong.
+She presses her ribcage into the cold steel.
+
+Strange Pink Girl: "Oh, deary me! Chat, you see what rapscallions will do to a damsel out in these boondocks!? Constable! Call the thesaurus police!~"
+
+Eyes turn towards us. It's my turn to feel sweat on my brow. I move to put the gun away. Her ruby eyes gleam.
+Like a viper, she catches my hand, thrusts her slim arm over my elbow, and turns her back into my chest.
+
+She holds my hand with the gun barrel up to her lips and snaps a selfie of her miming blowing smoke off it. 
+The phone explodes reading out the donations.
+
+Strange Pink Girl: "See! Heheh. I know how to shoot too, hotshot."
+
+I push the goblin off and she transfers the momentum into a spin and curtsies with her tongue out.
+
+MC: "Hump it, pipsqueak."
+
+She doesn't. 
+
+Strange Pink Girl: "Oh, is that the local slang?!"
+
+She slides back into the stool beside me like we've known each other for years, thumb already scrolling.
+On the Feed is the clip of us and our... dance. Notifications ring out of her phone and she starts reading off donations and comments.
+
+Strange Pink Girl: "Fifty. Seventy. Two-hundred! Oh~ Thank you chat! Sounds like drinks are on me today, old man!"
+
+She taps in a bunch of cocktails on the touch monitor and begins to swipe her phone over it.
+I grab her wrist. Not hard, just enough to stop her.
+
+MC: "You saying I can't pay for my own? _and I ain't an old man..._"
+Strange Pink Girl: "I'm saying a *lady* sometimes feels generous."
+MC: "Generous ladies are dangerous. And guys pay for the first date. It's common sense."
+
+She doesn't pull away and instead searches my face for something.
+
+Strange Pink Girl: "Old-fashioned, huh? But I don't mind that."
+
+She plays with the word on her tongue and gnaws on the syllables with her teeth and finishes it off with a wink. 
+She lifts her martini glass, her second or third, and pours the will-o'-the-wisp down her gullet.
+
+She props her phone up against the empty glass, aiming it at the two of us. It takes a couple of tries. 
+
+She reaches out to buy another bounty. I grab her wrist again.
+
+Strange Pink Girl: "Hey! What gives?"
+
+MC: "Newbie, this is Io. And the goddess herself brought you to the best dive on the whole stinking moon. This is how you do it."
+
+Strange Pink Girl: "I have a name, OK! It's Chip!"
+
+She gestures her thumbs at herself and I ignore her.
+
+I select a flight, the four jewels of Io, in order: the White Cow, and the Peacock, the Gadfly, and the Metamorphosis.
+
+I order a [choice] for myself.
+[House and Red, Old Fashioned, Brimstone, White Cow, Peacock, the Gadfly, Metamorphosis, Will-o-the-Wisp]
+
+Chip: "Something special about these?"
+
+MC: "Maybe. They say if even a heifer drinks these in the right order she'll turn into a princess."
+I return her wink. She puffs out her cheeks and lightly drums me with her fists. It tickles.
+
+Chip: "Hey~!"
+
+Captain Keno lines up the drinks like he's done a million times before: 
+creamy milkstone-hued liquor in a short tumbler over ice, 
+thick lavender, olive, and blue sapphire liquors layered like an opal in a tall pousse-café straight-side, 
+a fizzy peridot draught that smells like a struck match in a highball, 
+and lastly, a topaz-specked syrup which looked like the surface of our home, in a stemmed bulbous glass with a dose line cut in it — served with a spoon, sugar, and the Kiss in a scrambler.
+
+He gestures to the last drink.
+
+Keno: "Try mixing those. That one's a Pontarlier — the water in the brouilleur goes in it, slow. The spoon-"
+
+Poured right it comes out as one colour. When the water goes through the sugar, slow, it settles white and flat as snowy Europa. That's how everyone drinks it. That's the drink.
+
+Swaying on her stool, she pours the Kiss in before he finishes — 
+
+— and it goes wrong. The topaz goes emerald. Rivers of blue branch in it and are gone. Then it billows with white clouds. And then they too vanish until all that is left is Chip's reflection on the surface. 
+
+Chip claps.
+
+Ever the professional, Keno whistles. He lifts the scrambler, looks at what's left, and sets it back.
+
+She reaches for the closest drink to her right. 
+
+Keno: "*Cough!*"
+Keno gestures with a turn of the head to the left. 
+That old softie. 
+
+He does this three more times and even I start feeling sorry for him. 
+I laugh. It's been a while.
+
+Oblivious, she downs each savoring them like a happy calf at her mother's udders.
+
+Some princess. 
+
+Chip: "Thanks for showing me a good time~!"
+
+I turn to settle with old Keno in his vintage aloha shirt and prosthetic pince-nez working night shift. He has never raised his prices. Not since his own father's time.
+Never gouging, treating you like you're alive. That's the simple trick to fill the seats with every guttersnipe in the city. But only Keno gets it.
+
+He shakes his head.
+
+Keno: "Already paid."
+
+She's already at the door smiling with her phone raised on a silly stick, waving it like she's won something. The bright screen reads in big letters: **~PAID~ ~PAID~ ~PAID~**
+
+MC: "You little-!"
+
+I grab from my pocket a bunch of old colonial lead chips, the ones before they had Albrecht's face on them, and slam them on the bar table.
+
+Keno: "Hey! What!?-"
+The Captain shrugs then rings a bell.
+"Free round for everyone on the Nemean!"
+
+Ex-Nemean, I think to myself.
+
+The crowd erupts in roaring and hooting as I push past them. Lads in the corner slam their beers in rhythm and chant:
+
+"THE THREE RETURNED! **ROAR** THE THREE RETURNED! **ROAR** THE THREE RETURNED!" **ROAR**
+
+I push past the bouncer and, scanning, find no sign of the pink pixie.
+* * *
+A week later I hear her again before I see her. Same bit, more practiced and bombastic. The idiot took the wrong lesson from our night. 
+She's pulled a crowd in the slum-quarters alley three men deep. I shoulder in to see her and men crush in behind me.
+
+A bald thug with a neck of metal and plastic slaps the phone out of her hand. The screen audibly cracks. Before she can yelp, another punk with a Cassini Company emblem tattooed on his face comes up from the crowd opposite me, behind her. He pins her arms up in a Nelson and covers her face.
+The baldie retrieves the shattered phone, whips it around, and seeing the donations roll in, reads them aloud. Playing host.
+
+Thug: Now, let's show you boys what you *really* came to see. 
+The laughter pools like a bubbling sewer.
+
+Before he even places a big paw on her top, the pings fire off wildly. The counter climbs higher and higher as she screams. 
+None come to her rescue.
+
+Instead, she sees before her a growing mass of lecherous eyes, mocking fangs, and lashing tongues.
+He pulls hard.
+
+I don't remember deciding it. Three recoils. A pipe across my back. Flow with the blow and swing. The heft of the tantalum cane through a neck, an ankle, and my gun, heavy, level on a third.
+Scatter. 
+
+Nobody but me and the girl.
+I hobble to her and look down at her crumpled figure. She doesn't look up at me.
+I unfasten my cloak and drape her in it. The phone, though broken, still rings out tallies of booty. I give it to her.
+She snatches it away and holds it close to her chest as she starts to cry.
+I hold her shoulders.
+
+MC: Don't do that.
+
+She shakes her head, transmuting her pain into anger, and holds it down. Only a whimper escapes. Good girl.
+
+I look at the aftermath. Two burned-out craters in the chest of the fat bald one, one dead center in the forehead of the Cassini punk. 
+Three more meteors for Io. I spit.
+
+MC: Not even the bugs do this.
+
+MC: I told you that you'd get killed pulling stunts like this! Unless you're in a legit crowd, no one's gonna save you. Your little tricks won't work. 
+
+MC: The moon will eat you up and spit you out!
+
+Chip: But... it did work though, didn't it?
+
+I don't have an answer for that, but I feel a flash of anger. 
+
+Airhead. Fresh meat. Dead by Wednesday. Too loud, too shiny. If you stand out like that you'll only get hammered. Not my problem. 
+
+I turn to leave but feel a tug on my sleeve. 
+
+I turn back to see her holding a gleaming glass badge of an eye. 
+
+A Civilian War Journalism License. Anyone can film whatever they want on Io. No one can stop them.
+One random voice on the Feed is just a curio, could be a scam, could be a rumor. 
+But when the Ministry of Logistics and Public Relations sanctions individuals to cover the plight on Io, it gives them authority.
+Not power in politics or capital, nor in the barrel of a gun, but something... softer, more subtle. 
+
+Faith. Legitimacy. Belief.
+
+Chip: I know what you want. I know people like you.
+Chip: *You're a dead man!*
+
+...
+There's something strange about this girl that makes me forget... everything.
+
+An acid storm flashes as sulfur rain audibly pelts the glass dome. Sprinklers activate, mirroring the weather outside. Her V-Filter drops frames. The neon hair and shining skin shell shed in hypnotic, pulsing scanlines, revealing the bare flesh underneath in waves.
+
+With a jolt, she looks up at me and stands, breaking through waves of white as if piercing a cocoon.
+She is Cicero addressing the senate. She lengthens through her fingers towards Jupiter obscured by the rain. Her other hand is splayed towards her solar plexus, tendons cording the back of her hand.
+My cloak falls open off her as if in slow motion as she moves. She doesn't notice. The artificial rain beads on her alabaster skin. 
+Next she is Bernini's Daphne, and something older underneath — I haven't got a name for it.
+For a brief moment nothing exists but us: theatre and audience. Tears well at the inner corners of her eyes. Are these artificial too?
+
+Chip: You want to go back out there, right? Because you are only alive out there among the corpses. 
+Chip: Heh. Bodies don't even rot on Io; you live forever out there! 
+Chip: You boys think you're so clever and romantic!
+
+Like a figure skater, she closes her sad doe eyes and squeezes her arms into her core. Then she extends her hand with a desperate smile.
+
+Chip: I can give it to you. 
+
+
+The faux weather system echoes a powerful flash of lightning outside.
+For a split second half her face takes the appearance of a skull... Or am I seeing things?
+
+MC: Dangerous...
+
+But I don't mind that neither. 
+
+I pull the cloak over her soaked body. She flushes and looks away.
+
+I accept her trembling hand.
+
+Our contract: I keep her breathing and she brings me out there and in the bacon. We cut it all fifty-fifty, profit and expense. 
+Death clause: All the belongings of the deceased transfer to the surviving member - after a Space Vultures Guild investigation confirms no foul play.
+
+For once in a long while, the path is clear if not bright:
+
+*Stay alive and elbow out the competition.* 
+**Those are the rules of the War Idols.**
+
+
+===== BEATS 07–09: TANK'S GARAGE, THE LOAN, THE RIG & FIRST STREAM [RAW VN SCRIPT — NEEDS PROSE] =====
+[NOTE: Decide chronological (Garage -> First Stream) vs in media res (First Stream -> Flashback to Garage).
+ Raw VN scripts from 02_stream, 03_car, and 04_mission_clear pasted verbatim below.]
+
+--- From 02_stream ---
+[Static]
+[Banging on the camera, cartoon noises]
+[Waving at camera, beaming but sweating under a face mask]
+Chip: Boungiorno~ Privet~ Ni Hao~ my little Chippers! How's the weather at home?
+Chip: It's another mind-melting hot and toxic foggy day on Io! If you ask me, the pioneers did a little too well on the terraformers. Augh~
+Chip: But still, let's kick some Sectoid ass today so we can finally turn down those sulphur spitters.
+[Stress sigh]
+[Feigned crying, rubbing eyes]
+Chip: But the front line is sooooo slow today.
+Chip: I don't want to bore you, my loyal, hunky, sexy audience - or else you'll abandon poor Chipper on the street corners of Tarsus Regio.
+Chip: And I'll be forced to do this... and do that... and you wouldn't want that, would you~!?
+[Peeks one eye]
+[Angry]
+Chip: Mods!!! Ban them!!! Ban my chatttt!!!~
+[Ahem, clears throat]
+Chip: But don't worry. Don't ever say lil Chipper didn't do anything for chat.
+Chip: A little birdie told me a big push is on its way at 0400 in L2.
+Chip: Who's the birdie? I can't tell you about Ottenok, chat. It's a secret~!
+Chip: Anyways, it's going to be the biggest action we've had in months. Bombs like da-da-da-da, and shrapnel, kaboom~ I can't wait, can you?
+[Hearts in eyes, steaming, excited]
+Chip: Remember, if we hit five thousand subs today I can afford that new Textra-Life body armour!
+Chip: And if we hit the "fuck the optics" goal at ten thousand, I can finally replace this trash with some real polycarbon and you can see your oshi's charming smile in 4K~
+Chip: And remember, we have to hit the ten-thousand-dollar "kill the taxman" goal every five days to keep this operation afloat. So be generous, chat!!
+[Hand on camera, cuts the feed]
+
+--- From 03_car ---
+[Sigh]
+Player: Didn't I tell you ixnay on the Ottenokay?
+Chip: Hah! You worry wort! Normies are dumb, there's no way they'd pick up on that. What would you do without me holding your hand through the Nu-net?
+Player: [i]You never know who's going to be watching. We're dead without our opsec.[/i]
+[Winds up a punch]
+Chip: (Wait! Wait! Let me explain, you brute!)
+Chip: Don't be such a sourpuss! With a mysterious handle like that, we'll be the first result for SOE on his name from now on.
+Chip: And now that he'll get hundreds of hits for his info, we'll capture all that future hype and can press for better prices from that cheapskate.
+Player: What if we get him caught? We'd paint a target on our backs.
+Chip: Angry at us? He's going to be R-I-C-H, RICH!
+Player: [i]You have a point there. Just try to be more careful.[/i]
+Chip: And we'll be R-I-C-H too! You oughta trust me more, meathead.
+Player: ...
+Player: Alright, I'll admit you got some business chops. But remember - without me, you'd be without a head.
+[Sticks tongue out]
+Chip: Just don't drive us into a ditch. A lover's suicide is so last millenia~
+[She holds out a hand.]
+Chip: So what do I call you, partner?
+[Starts up the engines and turrets]
+Chip: See that scout drone? Get it in frame before it clears the ridge. One shot, partner.
+
+--- From 04_mission_clear ---
+Chip: Right in the frame! Chat's clipping it already. Check your phone, musclebrains.
+-> mission_clear
+
+Chip: Aaaand there it goes. Chat tipped anyway. Check your phone before they change their minds.
+-> mission_clear
+
+Player: [i]Cake walk.[/i]
+[Holds his fist out]
+Chip: Not bad, musclebrains.
+[Pleading]
+Chip: Buy me a round at the canteen for a job well done?
+
+? Anything for you babe
+-> c_babe
+
+? Alright, but just ONE this time
+-> c_one
+
+? Heh, you BUM!
+-> c_bum
+
+Chip: Haha, what the hell is that? Never mind, I take it back!
+->
+
+Chip: WAHOO~! BOOZE!
+->
+
+Chip: You cheapskate!
+->
+
+
+===== BEAT 10: AFTERMATH AT KENO'S [UNWRITTEN] =====
+[Cue: Celebrating Day 1 survival and split. Chip orders the Four Jewels again — acting less like a tourist, more like an operator.]
+
+
+===== BEAT 11: ENTER THE RIVAL — AYSEL, KATHAY, LANGLEY & THE BAR BRAWL [UNWRITTEN] =====
+[Cue: Aysel #1 War Idol stream on screens, then in person at Keno's. Loud stranger (Kathay) jabs at Aysel/Albrecht; Chip snaps back; Kathay lets slip Terpsichore scandal; Aysel swings; Langley steps out of shadow and eats the punch; bar erupts while Keno tallies damages.]
+
+
+===== BEAT 12: WATCHER 6 INTERVIEW — FINDING A CONNECTION [WRITTEN: Finding a Connection.txt] =====
+[NOTE: Written in 3rd-person / POV shift to the astronaut — huge tonal setpiece! Keep as an interlude chapter.]
+
+===== Finding a Connection =====
+
+The above words flash off the screen into Chip's tired eyes, still sparkling pink. She sits grumbling at her cramped terminal on interview duty. She presses her ear to the speaker and surfs the radio frequencies for a new victim of journalism. Nothing but pops, electronic strobes, and distorted screams followed by static. She frowns and bangs on the receiver.
+
+"Was this thing always this creepy?" she says to no one and slumps on her workstation.
+
+A klaxon shocks her to attention.
+
+The connection stabilizes, showing an astronaut from internal and external camera views. She beckons and taps gently, then haphazardly, on her microphone.
+
+"Hellooo…! Is this thing on?" she says. Static crackles over the transmission.
+
+The astronaut nods in response, his head bobbing, indifferent and stiff as his sealed spacer helm. Chip waits until she picks up the minuscule movement on her screen.
+
+"Haha! Well, that's good. Wow! It's like they say, up there no one can hear you scream! Hahaha!" She bellows, slapping her bare belly.
+
+The interviewer's guest stares bleary-eyed into the void, yearning for the aforementioned silence his host glibly destroyed.
+
+"So who are you?" asks Chip.
+
+"My name is…" he responds, and sighs at the absurdity. "Well, I worked on that space station just there, circling Jupiter in tandem with Io. Routine EVA maintenance. Now…? I guess I just float around in low orbit."
+
+"I see~! And how long have you done that for?"
+
+He reads the strobing red error lights on his visor. "About thirty minutes, and I plan to do so until I run out of air."
+
+"I meant work on the station," she clarifies.
+
+"Oh. I got the job after my wife died. The offer made it to my desk before, but I had prior commitments on the moon and to my family."
+
+"So, because you didn't feel as tied down anymore, you ended up floating your way up here?"
+
+The spaceman briefly considers puncturing his suit, but finds his tools dull and his will soft.
+
+"Yeah, that's one way to put it."
+
+"What do you think about the war on Io?"
+
+"I never understood it, even less so with those women running around filming the whole thing, or rather, filming themselves in front of it. The situation looks so ridiculous from up topside; it's easy to forget it's affecting people's lives even here."
+
+"It's certainly affected yours now, hasn't it?"
+
+"It was only a matter of time. Not that long ago my wife was able to die a peaceful death away from all this." Particles of space trash clink against his suit. He watches the stars glitter in far-off worlds.
+
+"You called the conflict ridiculous — what makes it different from the other alien invasions?"
+
+"The frivolity of it. People have always been fighting, but there was a reason for it. I don't think anyone knows what this war is about."
+
+"We're fighting the Bugs!"
+
+"I understand!" Irritation starts to show on the astronaut's face. "But people remember what a shithole Io was before! There's a reason why it wasn't a juicy offer before my… Damn it! It's not just these little colonies; the whole smoking galaxy is just… waiting to die! And there's not a damn thing anyone can do about it."
+
+"Oh! Well… What do you think about the v-tubers covering the invasion?"
+
+"I…!?" He hears the O2 warnings and slows his breathing. He bats pieces of space debris away from his face.
+
+"Sorry, busy day at work out here… The so-called war idols?" he snorts. "I understand them even less. Vapid whores finding the latest fad to line their pockets off pathetic men. So, that's all."
+
+The insult doesn't faze Chip at all; in fact, she is loving the drama.
+
+"You don't think their journalism has contributed anything?"
+
+"Hah!" he spits. Hot blood returns to the doomed man's veins. "If you can even call it that! I haven't seen a single person tune into their streams who wasn't watching for them."
+
+Something larger than the rest drifts into view, turning slow. He reaches for it without thinking: a glove, a sleeve, a shoulder. A man. He knows the suit before he knows the face. His boss, Han. His shriveled eyeballs, frozen wide, are clouded like dirty stained glass. They see nothing now. The sun, a million million miles away, rakes across his helmet, and the light is everywhere.
+
+He finds his entire life inside the gleam. His point of view spirals out of his body into scattered colours of memories, years long past, lost in a kaleidoscope. Bright carmine shards of hopeful and brutal days with his dad and brothers on Mars. Dull purples and greens of more time behind the desk than he'd like to have spent. And… shining gold… A play button? Video messages from his wife. She is fixed in the center of the frame of whatever she looked forward to sharing with him that day. He remembers even the stupid nickname of the personal channel she posted her unlisted videos on. He remembers all of it, consumed by the frivolity of the woman he is watching for. Her little cartoon character is dancing with cats. They laugh and laugh and laugh forever, despite how unfunny it is.
+
+And as the moment fades, laughter. He laughs. He laughs until his tears pool and break free in zero gravity. He grabs himself and moans and sputters like the day he was born.
+
+"Uhm… hello? Are you OK!? Not now! I just got started!" Chip pleads with the receiver. "I-I think you're breaking up!" For the first time, the war, the world, does him a favour and spares his dignity.
+
+But the cosmic magnanimity is short-lived — or backhanded: through the gale of debris, a blade of viewport glass careens and cuts his oxygen tube. Fate turns; he turns faster. The image of the pink pixie shuts off. His HUD displays:
+
+===== Connection Lost =====
+
+The man roars like the space lion and wrestles the air tube until he rights himself in a sea of corpses. He paws past Han, past gentle Clare, past that banshee Nancy-Jones, and launches himself out of the kill zone. His old life recedes behind him. At long last he raises his bowed head and sees the devastation of Watcher Station 6 — his home. Its shorn segments are now in a burning arc around Io. A reactor explodes noiselessly far ahead. Adrenaline enters his blood; he must find his bearings! His head darts left and right until he finds them: the massive red "12" and "14" marking the observation and habitation bays behind him. Bay 17's escape pods can't be far! Luck! Finally, some luck!
+
+Humans come up this far to find that great vault spangled with star-eyed angels, or maybe to hear the ghosts of their loved ones, but all they find is this silence. This damned stupid, humming void! Another segment explodes, firing debris towards him. He pushes off another floating corpse, dodging in a spiral around charred pieces of another segment tearing the heavens with the speed of bullets. Looking at one of the pieces, he sees "15"! Almost there.
+
+He will survive. He will find that stupid girl who asked all those annoying questions. And tell her… Tell her what?
+
+Silence. After my wife died, all those days at the station melted together: up at 5:00 universal time, feed at 12:00, lights out at 20:00 universal time. Toil and meetings and talk. Talking, talking, talking, but all I heard was the buzz of silence.
+
+Until that stupid girl! War? Aliens? I couldn't give less of a damn about such nonsense! I could have finally had peace blanketed in stars. I could have had the real quiet all men openly and secretly yearn for. "16"! Fifty seconds of air left, and the emergency sirens send the mad pulse to his heart. Seventeen! He squeezes the air tube between his legs and lets out the last of the oxygen to reach the bay doors.
+
+"EMPTY! EMPTY! EMPTY!" The klaxons blare.
+
+"SHUT UP!" I don't care if it's empty. I don't care if the whole damn universe is empty.
+
+I will find her! And I will tell her!
+
+
+Thank you, I'm your biggest fan now.
+
+
+===== Io Colony News =====
+
+"Good evening. The wreckage of Watcher Station 6 is still falling over Loki Patera, and if you step outside, you will see it — a slow rainbow across the caldera: vermilion, lilac, sulfur-green, and gold. Officials call it 'a glorious memorial to honour the fallen, in the colours of our honoured flag.' Residents watching from across the rim report that it is 'like the beauty of life passing overhead.'
+
+But it is also the enemy's ghastly calling card. A reactor meltdown, triggered by an insectoid infestation, is the latest atrocity in a war the Bugs brought to our doorstep. You are watching a solemn reminder that we must all unite against our common foe, and that our sacrifices will never be in vain. No survivors are expected.
+
+The lone voice from the disaster came from a maintenance engineer on routine EVA, spared the initial attack by working overtime. Footage shows him rushing back into danger in a heroic attempt to save a segment of the station — but the infestation was too great. His final and only interview, memorialized by the up-and-coming war idol "Chip," is now the most-watched segment in the history of the colonial feed. We salute her, as all Io patriots salute her, for bringing a hero back home to our hearts. The network has called him a fan — a true fan to the end, and proud to sacrifice. A memorial fund opens tonight. More, after the break."
+
+
+===== BEAT 13 / 13A: THE COLLECTOR — FINE PRINT [SNIPPET ONLY — LN KEEP OR CUT?] =====
+[NOTE: Beat 13's Gazestruck veteran is already in 01_intro above. Below is the Beat 13A Collector snippet from outline.md.]
+
+Collector: "Sure Dekaros. You can destroy me, that is your function. In addition, you are quite able at it. But what good will that do you?" He removes his head, showing that he is an automaton, then snaps it back on.
+Collector: "You call us usurers. Yes, we are. We exist because people require our services. Business, my dear, hasn't changed in a million years. It won't in a million either."
+Narrator: "You call this business? Rip off a greenhorn" (gesturing to Chip) "and then what? Sell her organs. Why not drink her blood while you're at it?" He pushes him and releases his grip, but never takes his gun or his eyes off the collector's vitals.
+Collector: "We're usurers, not devils."
+Narrator: "What's the difference?"
+The collector unzips and reaches into his jacket. The narrator tenses. He pulls out a holodisc. It shows the solar system, then Jove, then Io, then an area on it, then the schematics of a base.
+Collector: "It is in the subsection of that clause, you and your partner's services we find... unconventional and brash."
+Chip: "Thanks!"
+Collector: "Go to these coordinates, put your... rare abilities to my master's use, and we'll forgive this... mistake."
+Narrator, scoffing: "Devils make deals too. Ok, but this is the last time, you scam artist."
+Collector, dusting off his cloak: "Next time, get someone to read the fine print."
+Chip: "Looks like we made a new fan!"
+
+
+===== BEATS 14–16: KATHAY'S BANNED STREAM / OTTENOK'S LEAK / KATHAY AT THE LZ [UNWRITTEN] =====
+[Cue: Chip pulls up banned stream -> realizes bar loudmouth is Kathay. Ottenok sells staging-zone leak. Crew pulls Kathay out of a patrol at an LZ (or fold straight into Beat 18 ambush).]
+
+
+================================================================================
+ACT 2: THE CRACKING FACADE
+================================================================================
+
+===== BEAT 17: TOO DEEP — ALBRECHT'S RESCUE [UNWRITTEN] =====
+[Cue: Crew pushes too deep for views and gets cornered. Albrecht personally pulls them out. Cryptic double-meaning lines — earns narrator's loyalty.]
+
+
+===== BEATS 18–19: OTTENOK'S TRAP & OTTENOK DEAD [UNWRITTEN] =====
+[Cue: Staging-zone leak is a death trap. Escape on foot through caverns of dead "bugs" with Kathay (Nephilim/prion lore dump). Reach Ottenok's relay: executed, planted Terpsichore pistol. Find shaking Aysel hidden in a locker with an encrypted drive; she bolts. Ministry tells her the crew did it.]
+
+
+===== BEATS 20–25: ICE TOWERS / RAIDERS / LANGLEY / ONSEN / CONVOY BREAKOUT [UNWRITTEN] =====
+[Cue: Rig freezes -> Ice Raiders ambush -> Langley reveal (tracking her father's Watcher 6 signal) -> staged capture -> geothermal spring downtime -> Terpsichore convoy raid -> hijack hauler + booster manifests back to Juno.]
+
+
+===== BEAT 26: REORGANIZING THE CREW [SNIPPET ONLY] =====
+[Cue: Tank's garage. Langley joins; MC becomes Executive Producer; Kathay takes Ottenok's info-dealer chair badly + hacks for them. Below: raw dialogue snippet from story_inbox.md.]
+
+"I get it you're a danger junkie, I'd be a hypocrite if I blamed you. But the first rule of getting paid is being alive" (Warren Buffett: to succeed you must survive).
+C: *points at the debt clock* If we don't pay that off we're dead anyways!
+MC: Look! people love seeing explosions, but if they see it everyday they're going to switch to watching cats being dumb on video! (maybe a more scifi term than cat? felinid?)
+C: Watching cats!? I'm more-!... Wait... You might have a point there...
+*she starts looking through analytics*
+C: You're... right... Look at all these dead subs.
+MC: Yeah! People get fatigued at the same stuff! Sometimes you gotta dry em out, let them want to get back on the tit.
+C: Hype... Yeah we gotta keep it fresh.
+MC: Heh. I tell you what, I'll never get fatigued by you admitting you're wrong though.
+C: Hey! That's because it so rarely happens!
+MC: hahah, yeah yeah.
+
+
+===== FLOATING SETPIECE: CHIP'S CONCERT [WRITTEN: Chip's Concert.txt] =====
+[NOTE: Ideal mid-Act 2 peak — shows Chip at full stardom right before the EMP shatters the illusion.]
+
+===== Chip's Concert =====
+
+The crowd is a mesmerizing sea of softly glowing cherry blossom light-sticks. It explodes into a whirlwind of petals calling forth:
+
+“oooo~OOH! Give us the War Idol! HEY HEY! oooo~OOH! Give us the War Idol! HEY HEY!”
+
+I stand two paces behind her, framing her avatar, steady-cam rig heavy on my shoulder. Through my lens, she is without flaw. Her digital twintails bounce in a perfect rhythm with her race horse gait. She smiles a high-fidelity smile that cost her agency millions to render.
+
+A boy breaks out of the crowd and bounds the velvet ropes. Chip bends gracefully at the hip to meet the surprise, her neon avatar leaning forward to rustle the hair of the young man. I blink, adjusting the focal length on my lens. My bare eyes see a child in an oversized costume, pauldrons drooping over his small frame, but my mind knows better. 
+
+He's a young man, I remind myself. A proper honourable recruit. He's old enough to defend his home.
+
+“Playing soldier, sweetie?”
+He puffs up his cheeks and bats the hand away, impetuous, but gentle.
+“I’m a E-2 now! I hated school and had nothing to do until I saw you on the Feed! I’m doing my part to crush those bugs!”
+The boy looked like he had never even nicked on a razor, much less seen blood. His immaculate face is free from sulfur scars and ammo grease. 
+The recognition punched Chip in the plexus, but she recovered.
+“O-oh! That’s… That’s my brave soldier! Don’t forget to keep supporting your favourite War Idol!” 
+“I’m a gold member! Remember D4rK-P4l1id4n? Those are my super chats!”
+I heard the breathing change and be instantly edited out by filters. I felt her heart sink, but Chip was always pro first, big sister last. 
+“Remember to tune in Saturday, I’ll give you a special song request”
+“On my first- er my next deployment! It’ll be my good luck charm. Do you know “One More Time?”
+“One more time~ We’re going to celebrate~ Oh Yeah~! Big sis will keep you safe out there!”
+
+She drops down low, her avatar’s face inches from his actual, human face. The boy’s ears flush a violent, burning red. With a wave of her hand she shuts off her microphone feed, leaning directly into his ear to whisper a line that the mob will never hear:
+
+“Stay alive, okay? Or else Chip is going to make fun of you forever.”
+
+Then he gives him a kiss on the forehead. He will never forget this day. He stares at her as she smiles and waves and walks to the next guest.
+
+
+===== BEATS 27–28: TERPSICHORE GALA & THE HARDWARE [UNWRITTEN] =====
+[Cue: Counterfeit media pass into Aysel's family gala. Kathay cracks servers, Chip runs interference, MC finds synchronized mass-driver procurement + Terpsichore boosters (hardware only, not Albrecht's plan). Chip leaks it live.]
+
+
+===== BEAT 28A: ANANKE — LOANSHARK RAID [UNWRITTEN — LN CUT CANDIDATE?] =====
+[Cue: Optional for LN unless loanshark arc stays load-bearing.]
+
+
+===== BEATS 29–33: AYSEL'S VENDETTA / THE BAIT / EMP / THE VISOR FALLS / CAPTURED [UNWRITTEN] =====
+[Cue: Aysel baits Kathay with fake coordinates for Langley's father -> crew follows -> EMP mine fries all visors, comms, AND MC's prosthetic leg -> one-legged raw brawl against an ordinary human miner -> the monster was the render, roars were screams -> Aysel sees it too -> Albrecht's elite troops capture everyone on the spot.]
+
+
+================================================================================
+ACT 3: INTERROGATION, HEIST & FINALE CONCERT
+================================================================================
+
+===== BEATS 34–35: ALBRECHT'S INTERROGATION (THE DEAL) & OUT OF CUSTODY [UNWRITTEN] =====
+[Cue: Albrecht's one Grand Inquisitor scene — numbers, elite rot, Io-into-Europa -> Eden plan. Wants agreement, not obedience. Crew accepts out loud + secretly records him. Aysel held separately (still thinks someone around Albrecht did it). Open: how they leave custody & meet separatists.]
+
+
+===== BEAT 36 / 36A: INADMISSIBLE TRUTH & LETHE GETAWAY [SNIPPET ONLY] =====
+[Cue: Tank's blackout bunker. Ministry scrubs raw footage as deepfakes; Kathay cracks Ottenok's locker drive -> way into Ministry. Below: Beat 36A getaway snippet (keep if loanshark arc stays).]
+
+MC: "Don't film!"
+Chip: "I-I'm not live! M-maybe we could sell this reel to our slavemaster."
+MC: "Oh hells!"
+Chip: "PLEASE! I need to do this, ok? Or my heart is going to explode!"
+MC: "Just...! Just be careful ok?"
+Chip: "Haha... You know Chip, Ms. Careful... Always!"
+
+
+===== BEATS 37–39: THE ASSEMBLY / MINISTRY HEIST / RECRUITER STANDOFF / ESCAPE [UNWRITTEN] =====
+[Cue: Keno's back room assembly -> breach Ministry HQ during orbital alignment -> find the filter logistics trail from Albrecht's desk (Aysel's real reveal) -> standoff with Beat 02 Recruiter offering a military pardon (counterfeit legitimacy) -> bloody escape with separatist help.]
+
+
+===== BEAT 40: THE FINALE CONCERT & CANON LN ENDING [UNWRITTEN] =====
+[Cue: Huge idol concert staged by Aysel/Chip. Pick ONE canonical ending for the LN:
+ - Ending A (Whistleblower): Screen flips monsters -> humans; Albrecht falls; Aysel becomes Grand Executor; stagnation slowly returns.
+ - Ending B (Complicit): Concert sells Eden; shelters lift off; Io hits Europa; Aysel opposes them; decorated hero + dead-eyed avatar.]
