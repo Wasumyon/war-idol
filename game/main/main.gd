@@ -138,15 +138,25 @@ func _load_save(load_it: Callable, failure: String) -> void:
 	await _next()
 
 
-## The in-game menu's Save: copies the campaign save (written at the start of the segment in
-## play) into manual slot `number`. Refused while the transition is busy.
+## True when the segment on screen is a VN on a line that a manual save can capture.
+func can_capture_vn_line() -> bool:
+	return current_id != "" and not current_id.begins_with("debug:") \
+		and is_instance_valid(current) and current.has_method("can_capture_line") \
+		and current.can_capture_line()
+
+
+## The in-game menu's Save: copies the campaign save into manual slot `number`, attaching
+## the exact VN line on screen when in a scene (ticket 019). Refused while the transition is busy.
 func save_manual(number: int) -> Error:
 	if transition.is_busy():
 		return ERR_BUSY
 	var info := {}
 	if current_id != "":
 		info = CALENDAR.restore_info(CALENDAR.segment(current_id), GameState.day)
-	var error := GameState.save_manual(number, info)
+	var line := {}
+	if can_capture_vn_line():
+		line = current.capture_line()
+	var error := GameState.save_manual(number, info, line)
 	if error != OK:
 		push_warning("Manual save not written: %s" % error_string(error))
 	return error
@@ -239,7 +249,10 @@ func _complete(id: String, result: Dictionary) -> void:
 # ---------------------------------------------------------------------------
 func _show_vn(file: String) -> void:
 	var vn := VN_SCENE.instantiate()
-	vn.begin({"file": file})
+	var args := {"file": file}
+	if not GameState.vn_line.is_empty():
+		args["vn_line"] = GameState.vn_line
+	vn.begin(args)
 	var id := current_id
 	vn.finished.connect(func(result: Dictionary) -> void:
 		# The engine's copy of stats, flags and name goes to GameState here, then the one save.

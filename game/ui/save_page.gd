@@ -2,8 +2,8 @@ extends VBoxContainer
 ## The Save page of the in-game menu (not on the title). Ticket 013 step 2: six manual slots,
 ## each shown like a restore point; an empty one says "Empty slot". Choosing a slot asks
 ## first ("Overwrite this save?") if it holds something, then emits `chosen(number)` and the
-## menu has Main write it. Saves are segment-based, so while a segment is in play the page
-## says the save holds the start of that scene or run.
+## menu has Main write it. When saving cannot capture the exact line (e.g. a minigame run),
+## `segment_in_play` shows a note that the save holds the start of that scene or run.
 
 signal chosen(number: int)   ## the slot to write (1 to GameState.MANUAL_SLOTS)
 

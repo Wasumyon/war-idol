@@ -34,6 +34,7 @@ signal menu_requested
 
 const PLAYER_SCENE := preload("res://vn_engine/vn.tscn")
 const PLAYER := preload("res://vn_engine/vn.gd")
+const VN_SAVE := preload("res://vn_engine/vn_save.gd")
 const VN_GAME := preload("res://autoload/vn_game.gd")
 const CAMPAIGN_PHONE := preload("res://ui/phone.gd")
 const SETTINGS := preload("res://ui/settings.gd")
@@ -43,11 +44,14 @@ const HISTORY := preload("res://ui/history.gd")
 var player: Control
 var mode := "file"          ## "file", "campaign" or "chain"
 var dry_run := false        ## true: nothing is written to the save
+## Non-empty when restoring a mid-scene save fell back (e.g. VNSave.CHAPTER_UPDATED).
+var restore_issue := ""
 var _files: Array[String] = []
 var _file_index := 0
 var _label := ""
 var _first_shot := "capture"
 var _path := ""             ## the scene file playing
+var _saved_line := {}       ## VNSave.capture() passed in by begin({"vn_line": ...})
 var _phone: CAMPAIGN_PHONE
 var _phone_button: Button
 var _quick: HBoxContainer
@@ -59,6 +63,8 @@ var _done := false
 
 
 func begin(args: Dictionary) -> void:
+	if args.get("vn_line") is Dictionary:
+		_saved_line = (args.vn_line as Dictionary).duplicate(true)
 	if args.has("files"):
 		mode = "chain"
 		for f in args.files:
@@ -88,6 +94,24 @@ func _ready() -> void:
 	if first.path != "":
 		player.play_file(first.path, first.label)
 		_path = first.path
+	if _saved_line.is_empty() or first.path == "":
+		_connect_player()
+		add_child(player)   # its music plays on Music, its effects on SFX (vn_config.tres)
+		player.choices.child_entered_tree.connect(_on_choice_added)
+		_build_ui()
+	else:
+		# Restoring a mid-scene save: let the player initialise without emitting
+		# beat 1's calls, directives or history entries, then restore the saved line.
+		add_child(player)
+		player.choices.child_entered_tree.connect(_on_choice_added)
+		_build_ui()
+		_connect_player()
+		_restore_saved_line(first)
+	if first.path == "":
+		_end.call_deferred()
+
+
+func _connect_player() -> void:
 	player.finished.connect(_on_player_finished)
 	player.call_requested.connect(_on_call)
 	player.directive.connect(_on_directive)
@@ -96,8 +120,9 @@ func _ready() -> void:
 	player.ui_hidden_changed.connect(_on_ui_hidden)
 	player.skip_mode_changed.connect(_on_skip_changed)
 	player.auto_forward_changed.connect(_on_auto_changed)
-	add_child(player)   # its music plays on Music, its effects on SFX (vn_config.tres)
-	player.choices.child_entered_tree.connect(_on_choice_added)
+
+
+func _build_ui() -> void:
 	_build_phone()
 	_build_quick_menu()
 	_notice = Label.new()
@@ -106,8 +131,59 @@ func _ready() -> void:
 	_notice.hide()
 	add_child(_notice)
 	_refresh_phone_button()
-	if first.path == "":
-		_end.call_deferred()
+
+
+## True when a mid-scene save can reopen on the exact line on screen.
+func can_capture_line() -> bool:
+	return not _done and not dry_run and not is_phone_open() and is_instance_valid(player) and player.can_capture()
+
+
+## Snapshot of the current line (the engine's VNSave.capture), or {} when none can be taken.
+func capture_line() -> Dictionary:
+	if not can_capture_line():
+		return {}
+	return VN_SAVE.capture(player)
+
+
+## Restores a saved mid-scene line (ticket 019). If the scene file was edited since the
+## save, the engine's CHAPTER_UPDATED rule restarts the scene from its top.
+func _restore_saved_line(first: Dictionary) -> void:
+	var saved := _saved_line
+	_saved_line = {}
+	# Undo any side effects from player._ready()'s throwaway start beat before restoring.
+	_game().copy_in()
+	_game().visits.clear()
+	_game().once_picked.clear()
+	if str(saved.get("chapter", "")) != first.path:
+		restore_issue = "Saved line belongs to another scene."
+		push_warning("VN: %s Starting from the top." % restore_issue)
+		player.music_player.stop()
+		player.sfx_player.stop()
+		player.play_file(first.path, first.label)
+		_path = first.path
+		_refresh_phone_button()
+		return
+	var check := VN_SAVE.validate(saved, player)
+	if not VN_SAVE.loadable(check):
+		restore_issue = check
+		push_warning("VN: saved line could not be restored (%s); starting from the top." % check)
+		player.music_player.stop()
+		player.sfx_player.stop()
+		player.play_file(first.path, first.label)
+		_path = first.path
+		_refresh_phone_button()
+		return
+	if check == "":
+		# Entries filed earlier in this scene live in the saved engine flags; put them in
+		# GameState (in memory only, no toast) so the restored line underlines their terms.
+		var saved_flags: Variant = saved.get("state", {}).get("flags", {})
+		if saved_flags is Dictionary:
+			for key in saved_flags:
+				if str(key).begins_with("file:") and bool(saved_flags[key]):
+					GameState.set_flag(str(key), true)
+	restore_issue = VN_SAVE.restore(saved, player)
+	_path = VN_SAVE.line_file(saved) if restore_issue == "" else first.path
+	_refresh_phone_button()
 
 
 func _process(_delta: float) -> void:

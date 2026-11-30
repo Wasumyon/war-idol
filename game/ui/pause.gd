@@ -90,7 +90,7 @@ func _warning() -> String:
 ## is then rebuilt to show it. Nothing happens while the transition is busy.
 func _open_save() -> void:
 	var main := _main()
-	var page: Node = SAVE_PAGE.make(self, main.current_id != "")
+	var page: Node = SAVE_PAGE.make(self, main.current_id != "" and not main.can_capture_vn_line())
 	page.chosen.connect(func(number: int) -> void:
 		if main.transition.is_busy():
 			return

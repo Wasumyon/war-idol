@@ -7,7 +7,7 @@ const STARTING_RIG_DEBT := 600
 const FIRST_INSTALLMENT := 40
 const CAPTURE_RECEIPT := {"followers": 120, "cash": 180}
 const MISS_RECEIPT := {"followers": 15, "cash": 60}
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const SLOTS_PER_DAY := 2
 ## The cold open. A version 1 save was only ever written after it.
 const OPENER_SEGMENT := "d01_opener"
@@ -46,6 +46,8 @@ var day := 1
 ## segment in play, so a relaunch resumes it. `done_segments` counts completions.
 var slot := 0
 var active_segment := ""
+## The engine's VNSave.capture() of the line on screen when saved mid-scene, or {}.
+var vn_line := {}
 var done_segments := {}
 var flags := {}
 var rig_debt := STARTING_RIG_DEBT
@@ -177,6 +179,7 @@ func advance_chapter() -> Error:
 		return ERR_UNAVAILABLE
 	var state := _snapshot()
 	state.chapter_index = chapter_index + 1
+	state.vn_line = {}
 	return _commit(state)
 
 
@@ -187,6 +190,7 @@ func start_first_shot() -> Error:
 		return OK
 	var state := _snapshot()
 	state.first_shot_pending = true
+	state.vn_line = {}
 	return _commit(state)
 
 
@@ -203,6 +207,7 @@ func record_first_shot(captured: bool) -> Error:
 	state.followers = followers + int(receipt.followers)
 	state.money = money + int(receipt.cash)
 	state.chapter_index = AFTERMATH_CHAPTER
+	state.vn_line = {}
 	return _commit(state)
 
 
@@ -237,6 +242,7 @@ func begin_segment(id: String) -> Error:
 		return OK
 	var state := _snapshot()
 	state.active_segment = id
+	state.vn_line = {}
 	return _commit(state)
 
 
@@ -245,6 +251,7 @@ func begin_segment(id: String) -> Error:
 func complete_segment(id: String, outputs: Dictionary, slots_used: int) -> Error:
 	var state := _snapshot()
 	state.active_segment = ""
+	state.vn_line = {}
 	state.done_segments[id] = int(state.done_segments.get(id, 0)) + 1
 	for key in outputs.get("flags", {}):
 		state.flags[key] = bool(outputs.flags[key])
@@ -264,6 +271,7 @@ func jump_to_day(target: int) -> Error:
 	state.day = maxi(1, target)
 	state.slot = 0
 	state.active_segment = ""
+	state.vn_line = {}
 	return _commit(state)
 
 
@@ -294,10 +302,13 @@ func _checked(state: Variant) -> Dictionary:
 	if not state is Dictionary:
 		return {}
 	if state.get("version") == 1:
-		state.version = SAVE_VERSION
+		state.version = 2
 		state.slot = 0
 		state.active_segment = ""
 		state.done_segments = {OPENER_SEGMENT: 1}
+	if state.get("version") == 2:
+		state.version = 3
+		state.vn_line = {}
 	if state.get("version") != SAVE_VERSION:
 		return {}
 	var expected := _snapshot()
@@ -319,7 +330,7 @@ func _restore_file(index: int) -> String:
 ## `reason`: "checkpoint" | "big_choice" | "debt_wall" | "finale". `info`: what the calendar
 ## knows ("location", "wall_in"); see calendar.gd restore_info(). Keeps the newest
 ## SETTINGS.restore_points and deletes the rest.
-func make_restore_point(reason: String, info := {}) -> Error:
+func make_restore_point(reason: String, info := {}, line := {}) -> Error:
 	if load_error != OK or not has_checkpoint:
 		return ERR_UNAVAILABLE
 	var points := restore_points()
@@ -334,7 +345,10 @@ func make_restore_point(reason: String, info := {}) -> Error:
 		"debt": rig_debt,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
 	}, true)
-	var error := _write_slot(_restore_file(index), meta, _snapshot())
+	var state := _snapshot()
+	if not line.is_empty():
+		state.vn_line = line.duplicate(true)
+	var error := _write_slot(_restore_file(index), meta, state)
 	if error != OK:
 		return error
 	trim_restore_points()
@@ -427,10 +441,10 @@ func load_restore_point(index: int) -> Error:
 	return _load_slot_data(_read_restore(index))
 
 
-## Manual saves (ticket 013): MANUAL_SLOTS numbered files beside the restore points
-## (<base>.manual_N.save), same format, never rotated or trimmed. A manual save copies the
-## campaign save on disk, which is written when a segment starts and ends, so one made
-## mid-scene or mid-run holds the start of that segment.
+## Manual saves (ticket 013; mid-scene VN line added in ticket 019): MANUAL_SLOTS numbered
+## files beside the restore points (<base>.manual_N.save), same format, never rotated or
+## trimmed. A manual save copies the campaign save on disk and attaches `line` (the engine's
+## VNSave.capture() when made mid-scene, or {} at the hub / in a minigame).
 const MANUAL_SLOTS := 6
 
 
@@ -441,7 +455,8 @@ func _manual_file(number: int) -> String:
 
 ## Saves the campaign into manual slot `number` (1 to MANUAL_SLOTS), replacing what was there.
 ## `info`: what the calendar knows about the segment in play ("location", "wall_in").
-func save_manual(number: int, info := {}) -> Error:
+## `line`: the engine's VNSave.capture() when saving mid-scene, or {}.
+func save_manual(number: int, info := {}, line := {}) -> Error:
 	if number < 1 or number > MANUAL_SLOTS:
 		return ERR_PARAMETER_RANGE_ERROR
 	if load_error != OK or not has_checkpoint:
@@ -453,6 +468,7 @@ func save_manual(number: int, info := {}) -> Error:
 	file.close()
 	if state.is_empty():
 		return ERR_FILE_CORRUPT
+	state.vn_line = line.duplicate(true)
 	var meta := info.duplicate()
 	meta.merge({
 		"serial": int(Time.get_unix_time_from_system()),
@@ -514,6 +530,7 @@ func _snapshot() -> Dictionary:
 		"day": day,
 		"slot": slot,
 		"active_segment": active_segment,
+		"vn_line": vn_line.duplicate(true),
 		"done_segments": done_segments.duplicate(),
 		"player_name": player_name,
 		"stats": stats.duplicate(),
@@ -533,6 +550,7 @@ func _restore(state: Dictionary) -> void:
 	day = state.day
 	slot = state.slot
 	active_segment = state.active_segment
+	vn_line = state.vn_line.duplicate(true)
 	done_segments = state.done_segments
 	player_name = state.player_name
 	stats = state.stats
