@@ -2,7 +2,7 @@
 
 Every AI agent reads this file first, whatever tool it runs in. `CLAUDE.md` is the map of the
 project (engine, folders, code rules). `STATUS.md` says what is being worked on now.
-Rule modules from E:\Work\AI\ai-optimization: core, story, art, vn-engine, delegation.
+Rule modules from E:\Work\AI\ai-optimization: core, story, art, ui, vn-engine, delegation.
 
 Main branch: `master`. Remote: `https://github.com/Wasumyon/war-idol`. Tests: `powershell -File tools/run_tests.ps1`.
 Ticket work, how a feature moves, builder rules and the engine migration notes: `docs/process.md`. Read it before ticket work.
@@ -33,22 +33,19 @@ The writing is provisional until whole chunks are written out. Do not "fix" cano
 or a draft to match canon, without asking Wasu. Canon, bible and outline edits are committed only after Wasu says yes.
 
 ## This project
-- Session start: read this file, `CLAUDE.md` and `STATUS.md`. Claude also reads the decisions log. Never load `_archive/`.
+- Session start: read this file and `CLAUDE.md`; Claude also reads the decisions log.
 - Story inbox: `docs/story_inbox.md`. Claude sorts it into the decisions log in a story chat.
 - Tickets: one file per job in `docs/tickets/` (from `TEMPLATE.md`), tracked in git, carrying every decision the builder needs. When Claude marks one done, `git mv` it into `docs/tickets/done/`.
-- Engine link: `game/vn_engine/` is a link to `E:\Work\AI\vn-engine\vn_engine`, git-ignored. A fresh clone has no link: run `powershell -File tools/link_engine.ps1` once.
-- War Idol needs something the engine lacks: stop and write it in the report and in the engine's `docs/STATUS.md` ("Not built anywhere yet"). Only the small fix allowed in core may be made here.
-- A ticket that moves a feature onto the engine updates its row in the engine's `docs/STATUS.md`, committed in that repo on its own (docs only).
-- Keep the engine free of War Idol things (dossier, phone, Hype, GameState). At each export, note the engine commit (`git -C E:\Work\AI\vn-engine log -1 --format=%h`) in `STATUS.md`.
-- A change to the engine reaches Apocalypse Years too: run its tests as well (see its `AGENTS.md`).
+- Engine link: `game/vn_engine/` links to `E:\Work\AI\vn-engine\vn_engine` (git-ignored; fresh clone runs `powershell -File tools/link_engine.ps1`). At each export, note the engine commit (`git -C E:\Work\AI\vn-engine log -1 --format=%h`) in `STATUS.md`.
+- Engine gaps & migrations: if War Idol needs an engine feature, log it in the report and engine `docs/STATUS.md` ("Not built anywhere yet"). Moving a feature onto the engine updates its row in engine `docs/STATUS.md` in its own docs-only commit.
 
 
-<!-- rule-module: core | updated 2026-11-25 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+<!-- rule-module: core | updated 2026-11-29 | source: E:\Work\AI\ai-optimization\rules\core.md -->
 ## Core rules
 
 ### Working with me
 - I'm wasu / wasumyon. I'm the director and playtester, not a coder. Explain in plain words; don't ask me to review code or diffs.
-- Verification has two tiers. **Tier 1** (small, static visual changes): run it, take a screenshot, check it yourself, and share the screenshot with me. **Tier 2** (motion, timing, sound, pacing, feel, or big features): give me a playtest checklist (which scene or screen to open, what to do, what I should see) and wait for my OK before calling it done.
+- Verification has two tiers—**never hand me a broken build to test.** **Tier 1** (mechanical / static visual): run it, confirm zero errors and the core path works, screenshot static visual changes, check them yourself, and share the screenshot. **Tier 2** (human feel: motion, timing, sound, pacing, big features): pass Tier 1's mechanical check first, then give me a playtest checklist (where to open, what to do, what I should see) and wait for my OK.
 - If a request is too big or bundles several jobs, say so and suggest how to split it.
 - In story, design and planning content, mark anything not established by the docs as **[proposed]** or **[open]**. Never present guesses as settled.
 - When I settle an open question, update the doc it belongs in. Writing down a decision I just made counts as my OK.
@@ -131,6 +128,11 @@ Stop and ask me; don't guess and carry on, when:
 - Follow the project's art-dimensions doc for sizes. List anything generated or stand-in in the project's placeholders list.
 <!-- /rule-module: art -->
 
+<!-- rule-module: ui | updated 2026-11-27 | source: E:\Work\AI\ai-optimization\rules\ui.md -->
+## UI & presentation
+- Before building or revising UI, HUD, menus, or windows, read `E:\Work\AI\production\craft\ui-feel.md` and apply it (eased transitions, 5-state animated controls, deliberate window framing—no sudden jumps or bare default widgets). Motion/feel ships only after Tier 2 playtest OK.
+<!-- /rule-module: ui -->
+
 <!-- rule-module: vn-engine | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\vn-engine.md -->
 ## Shared VN engine
 The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not copied).
@@ -146,13 +148,13 @@ The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not c
 - Player-facing VN behaviour follows Ren'Py's defaults unless I say otherwise.
 <!-- /rule-module: vn-engine -->
 
-<!-- rule-module: delegation | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
+<!-- rule-module: delegation | updated 2026-11-27 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
 ## Delegating & model choice
 | Tier | Models | Use it for |
 |---|---|---|
 | Fast/Cheap | Haiku, Flash | Mechanical or read-only work: renames, path fixes, searches, test runs, typos in non-story docs, crops. |
-| Everyday | Sonnet | Most build steps, everyday staging and engine work, docs. |
-| Deep | Opus, Pro | Hard stages: subtle logic, cross-system changes, save formats, voice/jokes/pacing reviews. Fable only for whole-project audits where a wrong guess is costly. |
+| Everyday | Sonnet, Carbon | Most build steps, everyday staging and engine work, docs, lighter step-check reviews. |
+| Deep | Opus, Neon | Hard stages: subtle logic, cross-system changes, save formats, design/narrative grills, voice/pacing reviews, and high-stakes step checks. Fable only for whole-project audits where a wrong guess is costly. |
 | GPT | Codex | Code offload (tasks I want off Claude's tokens) and image generation. |
 
 - Unsure: start one tier lower and move up if the result disappoints. Don't use a bigger tier on routine file work. If a job fits a cheaper tier, say so before starting.
@@ -161,4 +163,10 @@ The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not c
 - A builder brief carries: the task, the files it may touch, what done looks like, and "commit nothing outside these files". No worktrees: every builder works in the repo's one checkout, so builders take turns, never working in the same repo at the same time.
 - Builders do only what the brief says. A builder that can't ask directly writes its question at the top of its report and stops.
 - The lead checks the diff and runs the tests before handing the work to me.
+
+### Step checks by another model (reviews, audits, second opinions)
+- **Cross-family tandem (Claude ↔ Gemini):** Pair across families so blind spots don't overlap—check at **two gates only** (after a major plan/spec, and after a big build). When Opus/Sonnet leads, review with Neon (or Carbon for lighter checks); flip roles when Gemini leads. Skip reviews on routine edits.
+- Give the reviewer a brief file naming one report file (the only file it may write; no other edits or commits, so both never edit the same repo). Run it in a session with live read access to the workspace (e.g., its own app with a one-line paste); if it can't read needed files, it stops and reports that instead of guessing.
+- Mark every finding **seen** (exact `file:line`, search, or listing checked) or **inferred**—never claim a file exists or is missing without checking. End the report with **What I did** (files read, files written, commands run, anything skipped/unreadable), and reply in chat with only the report path, top 3 findings, and any blockers.
+- Before acting, the lead checks that nothing outside the report changed (`git status` in git repos), verifies every finding against the live files (even **seen** ones), and appends a verdict table (`accept` / `partial` / `reject` + why) under the report. Never apply an unverified finding, however confident it sounds.
 <!-- /rule-module: delegation -->
