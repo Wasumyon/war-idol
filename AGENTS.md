@@ -98,7 +98,7 @@ Stop and ask me; don't guess and carry on, when:
 - List any branches awaiting my sign-off.
 - Log any decision made in the chat.
 - Tell me in plain words what changed, how to see it, and what I need to decide.
-- When the task is done and saved, say so and suggest a fresh session for the next one.
+- When the task is done and saved, say so and suggest a fresh session for the next one. If the same task continues but the session has grown long, save progress first, then suggest /compact.
 <!-- /rule-module: core -->
 
 <!-- rule-module: story | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\story.md -->
