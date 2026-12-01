@@ -40,7 +40,7 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 - Engine gaps & migrations: if War Idol needs an engine feature, log it in the report and engine `docs/STATUS.md` ("Not built anywhere yet"). Moving a feature onto the engine updates its row in engine `docs/STATUS.md` in its own docs-only commit.
 
 
-<!-- rule-module: core | updated 2026-11-29 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+<!-- rule-module: core | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\core.md -->
 ## Core rules
 
 ### Working with me
@@ -58,9 +58,8 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 2. Read the project's status file (STATUS.md / TASKS.md).
 3. Say the task back in one sentence before starting.
 4. One main task per session. Only one AI session writes in a repo's checkout at a time.
-   A game session may make a small engine fix only if all of these hold: no engine ticket session is running; it touches 1-2 engine files; it changes no script or save format; it is committed in the engine repo; both games' tests run afterwards. Anything bigger is an engine ticket.
 5. Load only the files the task needs. Find line numbers with search/grep first and read targeted line ranges; do not dump whole multi-hundred-line files. Never load `.import` or `build/`, and don't load art files unless the task is an art task.
-6. While working, run targeted tests with quiet flags. Run the full suites at hand-off and after any engine change. When a test fails, quote the first error and the lines that matter, not the whole log.
+6. While working, run targeted tests with quiet flags. When a test fails, quote the first error and the lines that matter, not the whole log.
 
 ### Stop and ask
 Stop and ask me; don't guess and carry on, when:
@@ -90,8 +89,8 @@ Stop and ask me; don't guess and carry on, when:
 - Progress lives in the tracked status file (STATUS.md, or TASKS.md where the project uses it). Chat-to-chat notes go in scratch. No tracked HANDOFF.md.
 - Project work goes in the project's folder. Anything not tied to a project goes in `E:\Work\AI`.
 
-### Audits & cleanup
-- For an audit, read `E:\Work\AI\ai-optimization\rules\audit.md` first.
+### On-demand rules (in `E:\Work\AI\ai-optimization\rules`)
+- Audit or cleanup: read `audit.md` first. "Stretch mode" or a radical target ("halve it"): `stretch.md`. A review by another model: `review.md`.
 
 ### Hand-off (end of every session)
 - Run the full test suites and commit.
@@ -102,7 +101,7 @@ Stop and ask me; don't guess and carry on, when:
 - When the task is done and saved, say so and suggest a fresh session for the next one.
 <!-- /rule-module: core -->
 
-<!-- rule-module: story | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\story.md -->
+<!-- rule-module: story | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\story.md -->
 ## Story & script text
 - **Propose only.** Never change dialogue or narration wording, not even typos, unless I or the story's writer has accepted it.
 - Write proposals with each cut and add on its own line, plus a one-line WHY, never inline:
@@ -115,6 +114,7 @@ Stop and ask me; don't guess and carry on, when:
 - Staging lines (`@` directives) may be edited directly, never touching story wording. Add a plain-words note on what changes on screen.
 - When converting script text, copy the words exactly. Flag anything odd in the report.
 - Canon changes as the story is written. Treat events, calendar placement and scene order as provisional until marked locked.
+- For a Sanderson, "rules of writing" or other craft critique, read `E:\Work\AI\production\craft\story-craft.md` first.
 - Story ideas I mention mid-task: note them in the project's story inbox in my words with the date, then go back to the task. Don't act on them.
 <!-- /rule-module: story -->
 
@@ -133,7 +133,7 @@ Stop and ask me; don't guess and carry on, when:
 - Before building or revising UI, HUD, menus, or windows, read `E:\Work\AI\production\craft\ui-feel.md` and apply it (eased transitions, 5-state animated controls, deliberate window framing—no sudden jumps or bare default widgets). Motion/feel ships only after Tier 2 playtest OK.
 <!-- /rule-module: ui -->
 
-<!-- rule-module: vn-engine | updated 2026-11-23 | source: E:\Work\AI\ai-optimization\rules\vn-engine.md -->
+<!-- rule-module: vn-engine | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\vn-engine.md -->
 ## Shared VN engine
 The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not copied).
 - Read the engine's `docs/STATUS.md` before planning or building any VN feature.
@@ -143,12 +143,13 @@ The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not c
 - The engine's own tests live in the Apocalypse Years repo, in `vn-engine\tests\`.
 - A change reaches every linked game: run every linked game's tests after one. Keep script, staging and save formats backward-compatible.
 - New behaviour is off by default, so every game plays exactly as before.
-- Engine code is written by one session at a time, in the engine's own checkout: the games link to that folder, so changes anywhere else are not what the tests run. The only exception is the small fix in core's session rules.
+- Engine code is written only in the engine's own checkout: the games link to that folder, so changes anywhere else are not what the tests run.
+- A game session may make a small engine fix only if no engine ticket session is running, it touches 1-2 engine files, and it changes no script or save format. Anything bigger is an engine ticket.
 - A fresh clone has no link; run the project's link script first.
 - Player-facing VN behaviour follows Ren'Py's defaults unless I say otherwise.
 <!-- /rule-module: vn-engine -->
 
-<!-- rule-module: delegation | updated 2026-11-27 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
+<!-- rule-module: delegation | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
 ## Delegating & model choice
 | Tier | Models | Use it for |
 |---|---|---|
@@ -158,15 +159,9 @@ The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not c
 | GPT | Codex | Code offload (tasks I want off Claude's tokens) and image generation. |
 
 - Unsure: start one tier lower and move up if the result disappoints. Don't use a bigger tier on routine file work. If a job fits a cheaper tier, say so before starting.
-- Read-only subagents run freely. A subagent that writes needs a brief listing the files it may touch, and only one writer per file.
 - Big builds go to linked sessions I can see, one session per stage, not hidden background work.
-- A builder brief carries: the task, the files it may touch, what done looks like, and "commit nothing outside these files". No worktrees: every builder works in the repo's one checkout, so builders take turns, never working in the same repo at the same time.
+- Read-only subagents run freely. Any subagent or builder that writes gets a brief: the task, the files it may touch (one writer per file), what done looks like, and "commit nothing outside these files". No worktrees: builders take turns in the repo's one checkout.
 - Builders do only what the brief says. A builder that can't ask directly writes its question at the top of its report and stops.
 - The lead checks the diff and runs the tests before handing the work to me.
-
-### Step checks by another model (reviews, audits, second opinions)
-- **Cross-family tandem (Claude ↔ Gemini):** Pair across families so blind spots don't overlap—check at **two gates only** (after a major plan/spec, and after a big build). When Opus/Sonnet leads, review with Neon (or Carbon for lighter checks); flip roles when Gemini leads. Skip reviews on routine edits.
-- Give the reviewer a brief file naming one report file (the only file it may write; no other edits or commits, so both never edit the same repo). Run it in a session with live read access to the workspace (e.g., its own app with a one-line paste); if it can't read needed files, it stops and reports that instead of guessing.
-- Mark every finding **seen** (exact `file:line`, search, or listing checked) or **inferred**—never claim a file exists or is missing without checking. End the report with **What I did** (files read, files written, commands run, anything skipped/unreadable), and reply in chat with only the report path, top 3 findings, and any blockers.
-- Before acting, the lead checks that nothing outside the report changed (`git status` in git repos), verifies every finding against the live files (even **seen** ones), and appends a verdict table (`accept` / `partial` / `reject` + why) under the report. Never apply an unverified finding, however confident it sounds.
+- **Step checks by another model:** pair across families (Claude ↔ Gemini) at two gates only: after a major plan/spec and after a big build. Skip routine edits. Follow `rules/review.md` (in the ai-optimization folder).
 <!-- /rule-module: delegation -->
