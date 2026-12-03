@@ -1,0 +1,23 @@
+GLASS BADGE OF AN EYE - the Civilian War Journalism License (file card art)
+==========================================================================
+For: the file card (ticket 021), object layout. Canon: docs/canon/10_props.md ("the glass badge
+of an eye"), style guide §12 (the licence is in the graphic, legible register).
+Not in source_art/REFERENCES.md yet: add an entry once Wasu picks a version.
+Draft brief, written 2026-12-02. Shape and metal are proposals; canon only says glass and an eye.
+
+Attach: nothing (no character on it). Optional: the mockup crop of the stand-in badge.
+
+Prompt:
+A single prop for a dark military sci-fi visual novel: a press licence badge made of thick
+glass, about the size of a palm, held upright. An elongated hexagonal glass plate set in a thin
+worn brass rim; inside the glass, an engraved almond-shaped eye with a dark iris, catching the
+light. Gleaming but not new: a scuff on the rim, a fine scratch across the glass, a little
+yellow sulfur dust in the rim's edge. Flat, graphic rendering with bold silhouette, a few hard
+highlights on the glass, limited palette (pale glass, dull brass, near-black). Centred, front
+view, slight tilt, on a transparent background. Square 1:1, 1024x1024, the badge filling about
+70% of the height.
+
+Never: glowing, holographic or neon; cyan tech lights; text, logos or real-world police or
+government insignia; a hand holding it; a busy background; glossy over-rendered CG.
+
+Save to: source_art/props/ (Wasu picks what goes into game/assets/img/).
