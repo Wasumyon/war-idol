@@ -71,6 +71,25 @@ individuals out here on purpose, and they are not all running from something.
 the capital, respirators and jointed shacks on the fringe, open air for the people who
 have decided the air is survivable enough.
 
+### Juno's domes (decided 2026-12-05)
+
+Juno climbs **Boösaule Montes**, and like Khazad-dûm it runs massively up and down the
+mountain. The first domes grew out of **cave enclosures**, swelling outward like little
+bubbles up and down the slopes. The **largest dome spans the mountain's mouth**, so the
+city keeps its view left and right instead of a dome tucked into one side and blinding it;
+the two sides join where the mountain narrows. The look: *The Big O*'s domed city, growing
+out of the mountain like Minas Tirith, with geodesic framing for stability. **The Tholos** is the
+big dome at the base, over the mouth; **Juno Regina** ("the Regina") is the dome at the top.
+Mood references:
+`source_art/environment_concept_art/juno_domes/`.
+
+**The trunks.** The first settlers carved their halls around the **stalactites and
+stalagmites**, and as they cut further in they kept the rock stable by leaving **spiralling
+"trunks"** standing: one column per chamber, its ribs spiralling out across the ceiling like
+a palm vault, branching like the Sagrada Família's columns, organic like Rivendell, to remind
+them of home. The newer domes rest their glass on the same trunks. Seeded in the panorama at
+the start of the Opiconsivia chapter (LN 07).
+
 ### Ice pillars
 
 The Kiss arrives as **ice**, not as a slug of water. A mass driver can put a block on Io
