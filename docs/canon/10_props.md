@@ -16,6 +16,26 @@ The story bible owns the big picture and **wins any conflict**.
   roof hatch lifts her into a roof cage: **the ring**. She owns the roof and the paint,
   he owns the hull and the gun. Paint states track the campaign (Day 1 bare grey → Day 3
   wrap → Day 20 cover-up → Day 25 stripped and anonymous).
+  - **Its name: Arion (decided 2026-12-03).** Tank names it and burns the name into the
+    hull; the crew never agree. Tank first jokes **Phaeton** (the boy who crashed the sun's
+    chariot); Phoroneus gets it and quips back; she laughs and gives it the auspicious name
+    instead. Phoroneus wants **Isabella**, Chip calls it **Big Chip** ("the name is what we
+    give it, not what's on it"), and Phoroneus, who complains it's confusing people, keeps
+    muddying it himself. The argument runs forever in dialogue while the hull has already
+    settled it. Arion is
+    Adrastus's immortal horse: Heracles rode it against Cycnus, it won the first Nemean Games,
+    and it carried the king of Argos out alive from the Seven against Thebes. Each link lands
+    on this cast (Argos → Phoroneus, Nemean → his old unit, Cycnus → the Swan and Spear
+    marine). The narrator recognises the chain and never explains it (§4). The myth's Arion
+    could also speak.
+  - **The sun's other horses** — Pyrois ("fiery"), Aethon ("blazing"), Eous ("of the dawn"),
+    Phlegon ("burning") — are free for the Feed's chat to suggest as names, or for other rigs
+    Tank names later. Not decided.
+  - **Isabella (decided 2026-12-03).** Isabella was his Cheiro at Chaac. He tipped Tank to
+    where the wreck lay (there might be something left to take as a keepsake, and cheaper);
+    Langley salvaged its blast engine on a merc job and brings it to the garage with the
+    serials ground off. It now sits in Arion, so his name for the rig is the old Cheiro's.
+    Tank knows why he holds out for it; Chip and Langley don't. He never says so (§4).
 - **The engineer — Tank.** The prosthetic vendor whose upgrade
   the player refuses. Female, cold palette (steel, off-white, charcoal, teal) against Chip's
   warm pink and yellow. Teal hose, oversized welding torch. Round **toothed pauldrons** — the
@@ -56,5 +76,11 @@ The story bible owns the big picture and **wins any conflict**.
     (`source_art/enemy_models/`, README's "drone, buggy, tank"), but on the page a vehicle is a
     cheirosiphon or *Cheiro*, never a tank. (Where the name came from on the sheets: a black
     tank top and a gas canister on her belt.)
+  - **She breaks into Latin (decided 2026-12-03).** Out of nowhere, mid-job, a short tag:
+    *Audentes fortuna iuvat.* Never translated, never explained (§4). It comes from the same
+    place as her name: a father who was a military enthusiast. Keep it rare (a few times
+    across the book) and short; the joke is that nobody asks. Phoroneus catches some of it
+    (the famous tags, the myth names), but her Latin runs deeper than his; when she goes
+    past what he knows, he lets it go rather than admit it.
 - **The prologue** — one painted plate, the camera does the work. `leg_pool`, `stomp`,
   `black`. `arm_crawl` and `grab_leg` were cut, and their assets deleted.

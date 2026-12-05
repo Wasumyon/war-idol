@@ -117,7 +117,7 @@ Comms (Bartok?) relays the net throughout as background orders.
 | random spawner | an **authored wave timeline** (below) |
 
 **The blast engine callback.** At Chaac the engine gives boost *and* super armor. Later, the
-engine salvaged from the Chaac wreck goes on Isabella (outline, "boost vs super-armor
+engine salvaged from the Chaac wreck goes on the rig (Arion; he calls it Isabella, the name of this Cheiro) (outline, "boost vs super-armor
 trade-off") and makes you choose.
 
 **Wave timeline.** A list of timed entries the spawner plays instead of rolling dice:

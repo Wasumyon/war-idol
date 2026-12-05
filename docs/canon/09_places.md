@@ -149,3 +149,44 @@ and some leave a crater. Nothing arrives where it was aimed.
   straight at the springs.
 - **A permanent open-air spring is the most valuable thing on Io** — an unlicensed
   paradise. Its location is currency, and it gives the endings somewhere to aim.
+
+### Seasons of Io (decided 2026-12-04)
+
+Io has almost no axial tilt (~3°), so it has no Earth-style summer or winter. Instead, its
+calendar pairs real **geological and orbital cycles** (tidal flexing and Kiss delivery windows)
+with **named civic/ritual seasons** (official ceremonial titles alongside street names):
+
+1. **The Surge** *(official/ceremonial: **Season of Brimstone**, also called Season of Embers)* —
+   tidal flexing peaks, vents run hot, fresh mineral seams push up, and armies and miners push
+   hard across the flats while cisterns still hold water from the last Icefall. Harvest and
+   campaigning season in one (miners call the work shift "dredging the Surge").
+2. **Opiconsivia** *(festival — old Latin name; Byzantine equivalent **Brumalia** slips into
+   speech)* — one-day blowout at the end of the Surge once the spoils and remaining water are
+   sealed in Juno's cisterns. Hierarchy flattens and reverses for one Ionian day.
+3. **The Lean** *(official/ceremonial: **Season of Ashes**)* — the orbital alignment shifts so
+   the Kiss becomes hard and risky to catch; water rations tighten and ash/venting thickens.
+   Begins with the **forty days of penance** (fasting, ashes, sackcloth, desert pilgrimage),
+   turning a real scarcity stretch into civic piety.
+4. **The Icefall** — the orbital window reopens and the Kiss rains ice pillars onto the flats
+   again; seasonal springs thaw, water returns, and bandits, smugglers, and mercs rush the
+   drop zones (the backdrop for Langley's bandit Icefall arc).
+
+### The far outer sphere (decided 2026-12-04)
+
+The outer sphere runs past Saturn: **Uranus, Neptune, and the Kuiper Belt's dwarf planets**,
+in order of distance from the Sun **Pluto, Haumea, Makemake, Eris**. They are the outer-sphere
+pioneers' far frontier.
+
+**Seeded, never built** (the hollow iceberg): they are named, never visited, and given **no
+politics, factions or plot of their own**. Each tip is one concrete thing — an object, a rumour,
+a name in somebody's mouth — and each is shown a different way. Never list them together on the
+page.
+
+- Fair uses: a Kuiper-made trinket at Keno's; a pioneer song that names the far worlds; a drunk
+  whose cousin went to Makemake; the deep-sleep colony ships of the debt epilogue heading out
+  beyond Neptune.
+- Echoes the names already carry (use, don't explain): **Pluto** is Melpomene's sign and the
+  PLUTO facility; **Eris** is discord and the golden apple (the Showman, the Hesperian apple);
+  **Haumea**, Hawaiian, sits next to Keno's aloha shirt; **Makemake**, Rapa Nui's creator, is an
+  isolated people's god (Io's lean years).
+- If one ever needs weight, build that one then.
