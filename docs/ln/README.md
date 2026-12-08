@@ -11,6 +11,7 @@ The LN is a separate book built from the same story as the VN. This folder is it
 ## What is in this folder
 - `snapshots/` — cheap UTF-8 Markdown copies of working-doc tabs, for agents to read and search. Name: `<tab>_working_<date>.md`. Claude's red text shows as **bold**. Re-take a snapshot before relying on it; Wasu edits the doc daily.
 - `chapters/` — approved manuscript chapters, one file each (`ch00_chaac.md`, ...), copied from the manuscript doc once approved.
+- `outline_vol1.md` — Volume 1 (the contest entry): parts, chapter order, status, word budget. The game's beat list stays in `docs/outline.md`.
 - `notes.md` — typo fixes, open questions and proposals per chapter.
 
 ## File rules

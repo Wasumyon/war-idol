@@ -149,15 +149,17 @@ Every element serves the licence. If a beat does not touch this, it is decoratio
 Four streamers, one per side of how a culture consumes a war:
 * **Chip** — above.
 * **Langley** — the only one who talks to soldiers as a soldier. A bad interviewer who bonds through
-  shared experience. Mercs off-rotation. Believes her missing father is alive.
+  shared experience. Mercs off-rotation. Believes her missing father is alive, and **he is**: he is
+  the voice from Watcher 6, whom the colony news writes off as dead (canon §8).
 * **Aysel** — Chip's polished rival; a gyaru idol and grifter propagandist with inflated kill counts who
   cheers on sacrifice. A cute chibi avatar over cruelty; secretly an ex-child soldier. Albrecht's
   coup wiped out her family and she blames the bugs. She doesn't know it was Albrecht until her
   own EMP trap for the team knocks out the AR. **Then she turns** and joins the team for a while.
   Detail: `canon/08_cast.md`.
 * **Kathay** — an underground conspiracy broadcaster with real hacking skills; bombastic, talks over
-  guests, sells supplements and Faraday helmets. After Ottenok dies she takes over his position as
-  the info dealer — badly — and joins the crew as its hacker on top of it.
+  guests, sells supplements and Faraday helmets. **A guy, often mistaken for a girl**; many still
+  call him "she". After Ottenok dies he takes over Ottenok's position as the info dealer — badly —
+  and joins the crew as its hacker on top of it.
 
 Supporting cast — Tank, Keno, the Gazestruck soldier, the recruiter and others: `canon/08_cast.md`.
 
@@ -171,7 +173,7 @@ The campaign runs **40 in-game days**, with checkpoints every five. Loop and eco
 ### Act 1: The protective illusion (0–25%)
 * Establish the gritty reality of Io and the popular worship of Albrecht through money, pamphlets
   and soundbites.
-* **The inciting red flag:** a Gazestruck homeless veteran raves that the monsters are just men.
+* **The inciting red flag:** a Gazestruck homeless veteran, **Ty Ge**, raves that the monsters are just men.
   The MC shoves money into his hand to silence him — and gets a violent spike of phantom pain.
 
 ### Act 2: The cracking facade (25–75%)

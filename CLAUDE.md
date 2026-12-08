@@ -35,7 +35,8 @@ Godot **4.7.x**, GDScript, Forward Plus, 960×540. **The game is the root `game/
 |---|---|
 | `docs/io_story_bible.md` | **the big picture and the source of truth** — premise, twist, characters, Albrecht, acts, endings |
 | `docs/canon.md` → `docs/canon/NN_*.md` | detailed rulings a scene must obey, one topic per file ("canon §4" = `docs/canon/04_narrator.md`) |
-| `docs/outline.md` | the beats in order |
+| `docs/outline.md` | the game's beats in order; up to the bandits' cell the LN's Volume 1 outline leads |
+| `docs/ln/outline_vol1.md` | **the LN's Volume 1** (the contest entry): parts, chapters, status, word budget. The LN leads the story; the VN follows it once the LN is done |
 | `claude/decisions.md` (Claude Project, not the repo) | settled decisions not yet applied to their home files; "Still open" is the to-do list |
 | `docs/style_guide.md` | how to write: tense, voice, register, engine syntax |
 | `docs/game_design.md` | the game design doc: overview, target experience, the day, the runner (filming, snaps, slow motion, failure), other minigames in brief, money and debt walls, Hype and the dials, flags, ending models, what the player sees, teaching, saving, scope |

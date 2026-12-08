@@ -4,6 +4,12 @@
 (`io_story_bible.md`, "Structure"); day placement is `main_spec.md` §2; open story questions
 are in `punchlist.md` §B. Beats marked *proposed* fill a gap the bible leaves and wait on a yes.
 
+> **The light novel leads (Wasu, 2026-12-08).** The VN's story waits until the LN is done, then follows it.
+> For the story up to the bandits' cell, `docs/ln/outline_vol1.md` leads; where the two differ, the LN wins
+> (e.g. Ottenok's trap, ARGUS as the first raid, the rig's name). This file still holds the beats after that,
+> and the references the game docs cite; they get re-pointed once, when the VN switches to the LN.
+> The minigames (runner, stealth, Tunnel, concert) are built as standalone pieces until they are hooked into the story.
+
 ## Structure Overview
 The story follows the narrator (an amputee veteran seeking legitimacy and absolution) and Chip (a broke, neurotic VTuber seeking viral popularity as armor against abandonment) as they navigate the counterinsurgency media-industrial complex on Io.
 
