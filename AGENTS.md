@@ -40,7 +40,7 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 - Engine gaps & migrations: if War Idol needs an engine feature, log it in the report and engine `docs/STATUS.md` ("Not built anywhere yet"). Moving a feature onto the engine updates its row in engine `docs/STATUS.md` in its own docs-only commit.
 
 
-<!-- rule-module: core | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+<!-- rule-module: core | updated 2026-12-03 | source: E:\Work\AI\ai-optimization\rules\core.md -->
 ## Core rules
 
 ### Working with me
@@ -71,6 +71,7 @@ Stop and ask me; don't guess and carry on, when:
 ### Source of truth
 - **Read the live files, not a snapshot.** claude.ai Project uploads fall behind fast. A session that can read live files checks them before saying something is missing or broken. A session with only uploads never states what the repo contains or its state.
 - **The local folder is the truth.** Google Docs, Ellipsus, other web editors and reading copies (read-files: plain text without code, staging or VN effects) are for quick writing. Bake their edits into the work files only when I ask; if a work file changed since, show me the clash first.
+- **Reading a Google Doc:** read clean Markdown/text only—never raw formatting JSON—and bring only the tab you need into the main chat (whole doc only if I ask). Read one tab directly if your tool can; otherwise have a helper export as Markdown (Claude: Drive connector, not Docs read) and pull the tab into scratch.
 - Every fact lives in one file. When files disagree, the project's AGENTS.md says which wins.
 - Don't infer decisions from old drafts; record decisions instead.
 - Inside a repo, files and folders starting with `_` are drafts, generated copies or archives, and so is `archive/`. Don't read, edit or use them as source unless asked.
@@ -149,14 +150,14 @@ The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not c
 - Player-facing VN behaviour follows Ren'Py's defaults unless I say otherwise.
 <!-- /rule-module: vn-engine -->
 
-<!-- rule-module: delegation | updated 2026-11-30 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
+<!-- rule-module: delegation | updated 2026-12-07 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
 ## Delegating & model choice
 | Tier | Models | Use it for |
 |---|---|---|
 | Fast/Cheap | Haiku, Flash | Mechanical or read-only work: renames, path fixes, searches, test runs, typos in non-story docs, crops. |
 | Everyday | Sonnet, Carbon | Most build steps, everyday staging and engine work, docs, lighter step-check reviews. |
 | Deep | Opus, Neon | Hard stages: subtle logic, cross-system changes, save formats, design/narrative grills, voice/pacing reviews, and high-stakes step checks. Fable only for whole-project audits where a wrong guess is costly. |
-| GPT | Codex | Code offload (tasks I want off Claude's tokens) and image generation. |
+| GPT | Codex | **Paused (GPT sub lapsed): don't call Codex or gpt-image until Wasu says he resubscribed.** Was: code offload and image generation. |
 
 - Unsure: start one tier lower and move up if the result disappoints. Don't use a bigger tier on routine file work. If a job fits a cheaper tier, say so before starting.
 - Big builds go to linked sessions I can see, one session per stage, not hidden background work.
