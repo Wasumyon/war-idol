@@ -97,6 +97,12 @@ bandits by choice**; the ambush is at Lerna's Icefall drop zones.
     leaving P as well as the danger). She is a human-sized preview of Albrecht's Act 3 argument.
   - [open] Whether she is why PLUTO is empty; whether she knows the prank is the Showman's; whether she
     knows P (his tube is two floors up); whether the shutter in 18 is hers.
+  - [proposed] Esagila mirrors P in this chapter: both have just stood before a tube holding someone they
+    can't have back. P has to not look, and the book never touches it again; she looks every day. He
+    forgets to keep going; she remembers, which is why she can't leave.
+  - [open] Whether Kathay learns about her husband: if he does, the prank's sting lands on him in the scene;
+    if only the reader learns it (e.g. through her words to P), Kathay leaves thinking she's just a tired
+    official, and the reader knows he's wrong.
 - **18. The Separation** (≈2.2–2.5k). [proposed] Lockdown seals the way they came; the tube-worm tunnels;
   a shutter drops and neither side can go back; Chip passes Ott's drive through to Kathay, who chooses to
   go on alone to Ott (his apprenticeship; Kathay's spotlight ends); P and Chip force another way up and
