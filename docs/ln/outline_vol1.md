@@ -78,10 +78,25 @@ Kathay learns about the Showman's job in the corpser ("You're henching for the S
 ## Part 4 — Conclusion (to write, ≈8–9.5k)
 Settled 2026-12-08: Volume 1 ends with P and Chip captured by the Icer Bandits; **Langley is with the
 bandits by choice**; the ambush is at Lerna's Icefall drop zones.
-- **17. The Prank** (≈2–2.5k). [proposed] P takes out the Showman's cube in the bottom ops room (he is
-  back in control after Processing); the reverse smuggle, something childish and annoying; the Logothete
-  walks in (`Logethe is here.`) — [open] why she is there and why PLUTO is empty; they break contact
-  (the Dingshen breaker or Tank's leg) as the alarms wake.
+- **17. The Prank** (≈2–2.5k).
+  - The Showman's prank looks puerile, and it is exactly what Kathay wants to do (Wasu).
+  - It lands on the desk of **Esagila**, the Logothete, who lost her husband and family. She knows the
+    whole thing has gone awry (MYRMIDON, the AR war), but she is pressed into a role where things could
+    be much worse without her keeping some stability (Wasu).
+  - **Her husband is in the hall of faces**, like every Ionian, and very few come through the process with a
+    sound mind. She waits on a hope she knows won't be answered. It's the stick in the craw of her reason
+    for staying: even without her, the world would be as broken and moving on as before, just differently
+    (Wasu).
+  - [proposed] Beats: P takes out the Showman's cube (back in control after Processing); the drop;
+    Kathay cheers it; Esagila walks in (`Logethe is here.`) and reads it; her retort to Kathay — she
+    agrees with him privately and tells him to drop it anyway; P understands her (a legitimist, "it could be
+    worse without me" is how a sergeant talks), Kathay can't stand that he does, Chip is caught between
+    them; they break contact as the alarms wake (the Dingshen breaker or Tank's leg).
+  - [proposed] Kathay's arc in three steps: Interlude B (the old wound) → her retort (the same wound from
+    a living adult he can't hate) → his choice at the shutter in 18 (he goes on alone with the truth,
+    leaving P as well as the danger). She is a human-sized preview of Albrecht's Act 3 argument.
+  - [open] Whether she is why PLUTO is empty; whether she knows the prank is the Showman's; whether she
+    knows P (his tube is two floors up); whether the shutter in 18 is hers.
 - **18. The Separation** (≈2.2–2.5k). [proposed] Lockdown seals the way they came; the tube-worm tunnels;
   a shutter drops and neither side can go back; Chip passes Ott's drive through to Kathay, who chooses to
   go on alone to Ott (his apprenticeship; Kathay's spotlight ends); P and Chip force another way up and
