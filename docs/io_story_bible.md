@@ -30,6 +30,10 @@ Every element serves the licence. If a beat does not touch this, it is decoratio
   claims to save humanity from existential decay.
 * **Tone.** Dark humour from the gap between viewers with 24/7 access to the war and the people
   actually fighting it.
+* **Heroes are villains** (the author's own theme, across all his work). Whoever can push past
+  ordinary human life is both; isolate a great man's acts and the verdict is only where you stand
+  (Napoleon, Hitler, Mao). The exception is the one who is acted upon without his centre moving,
+  and moves the centre of others instead (Christ, Plato, Laozi).
 
 ---
 
@@ -46,9 +50,14 @@ Every element serves the licence. If a beat does not touch this, it is decoratio
 
 ## The lie
 
-* **There is no pathogen and no alien.** The infestation is a fabrication.
-* **The enemy are just humans** — the lower-class workforce: miners, terraformers, hard-rock
-  labour, in industrial exosuits, cybernetic prosthetics and bulky hazard gear. Nothing has fused,
+* **There is no pathogen and no alien.** The infestation is a fabrication. *(Scope, 2026-12-06:)* this
+  rules out aliens **behind the infestation**, and nothing wider. Io's engineered life (the tube
+  worms and the rest) is alien-looking; real creatures may have existed in the Pioneer era, hunted
+  out or nearly so, and survive now as myths and jokes; the far frontier still has real, dangerous
+  life (canon §9). The lie borrows from those half-remembered stories.
+* **The enemy are just humans** — the soldiers still under the old command, and the lower-class
+  workforce: miners, terraformers, hard-rock labour, in industrial exosuits, cybernetic
+  prosthetics and bulky hazard gear. Nothing has fused,
   grown or turned. Their bodies are ordinary.
 * **The visor makes the monster.** Military AR visors, issued through the Ministry's logistics
   branch, render those people as feral, 9-foot insectoid-robo-human mutants: the gear scaled up and
@@ -59,6 +68,34 @@ Every element serves the licence. If a beat does not touch this, it is decoratio
 * **Only the soldiers see bugs.** The colonists wear no filter; they know they are fighting men.
 * Some of Albrecht's old loyalists are among them, caught in the crossfire (see Albrecht).
 * Scene rules for writing the lie — the tells, who has seen what: `canon/02_the_lie.md`.
+
+---
+
+## The war
+
+* **What it is for: the war is the coup.** Calliope and most of the functioning government,
+  corrupt as it was, stood against the collision plan, and Albrecht had very few institutional
+  allies. A conspiracy this wide was the only way to break the old order's hold on most of the
+  military: shown the grotesque illusion, the army turned on its own command, and Albrecht took
+  it over as the heads were cut off.
+* **The other side holds.** The old generals and many surviving soldiers are still under the old
+  command, dug in alongside the workforce. Even at a huge disadvantage a dug-in enemy can
+  withstand a great deal, more so when the attacker is not using all of his advantage.
+* **Albrecht holds back.** He does not cut the other side off from clean water, power and the
+  rest. He wants the conspiracy to last only as long as it must, and believes that once it is won
+  the chaos can be controlled without a complete siege.
+* **Two clocks.** He means the side he painted as aliens to be **reformed** once the old command's
+  institutional hold over them is broken, or until the moon thrusters are complete. After that he
+  deems this mercy a lost cause, and whoever is still on the other side is left behind (Ending B).
+* **The cure, his way out.** When it is won, the Ministry declares it has found a cure. Planes
+  blast the sky with visible pyrotechnic gases and paper over the story; on camera the AR shows
+  the mutations melting off (only the soldiers are in the field, and he will probably call them
+  back first), and after that the AR shows no infestation at all. Many will find the story
+  unbelievable and full of holes, and the other side will say: *"You attacked us for no reason!"*
+  It does not matter. Whatever the evidence for or against a history, institutional power and
+  education shape what people, and the next generations, believe about a conflict and about
+  themselves. And by then they will all be on the colony ships, watching the terraforming. There
+  is not much anyone can do afterwards.
 
 ---
 
@@ -84,11 +121,22 @@ Every element serves the licence. If a beat does not touch this, it is decoratio
 ### Albrecht — the antagonist and fallen reformer
 * **Backstory, in order:**
   1. A charismatic political and military leader who pushed the Europa–Io collision plan.
-  2. Purged by corrupt elites. He surrendered rather than start a civil war, and was demoted to a
-     **logistics officer** — supply chains, gear fabrication, the visor filters.
-  3. From that invisible desk he built **the visor twist** and used it to stage a **coup**.
-  4. Most of the other functionaries died. He took **Grand Executor** from the remnants.
-  5. Not everyone is all right with this, but in the chaos his results speak for themselves.
+  2. Purged by corrupt elites: Calliope and most of the government opposed the plan. He
+     surrendered rather than start a civil war, and was demoted to a **logistics officer** —
+     supply chains, gear fabrication, the visor filters.
+  3. **In exile he worked on MYRMIDON in seclusion.** When the purge came to wrap up loose ends,
+     he felt his time coming: he found the research, continued it, corrected as much as he could
+     and prepared it in advance for himself, not knowing whether he would come back a zombie like
+     so many others. **The purge executed him and his family** (he is a widower).
+  4. **He came back through MYRMIDON**, as Ottenok does. Rumour has it he is a man who died and
+     came back to life. He kept his sanity, unlike many, but
+     **he is not the original Albrecht**: he is a construction of the old Albrecht's recorded
+     memories, and of what the old Albrecht wanted the new one to know, feel and understand as
+     his mission. He feels a **whole-body phantom pain**.
+  5. From the logistics desk he built **the visor twist** and used it to stage a **coup** (see
+     "The war").
+  6. Most of the other functionaries died. He took **Grand Executor** from the remnants.
+  7. Not everyone is all right with this, but in the chaos his results speak for themselves.
 * **His loyalists are in the crossfire.** Some who supported him stayed at their posts and are
   caught in his war. He could not openly manoeuvre to save them without telegraphing the coup. It is
   a cost he accepted, not a purge he ordered.

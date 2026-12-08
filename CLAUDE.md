@@ -48,6 +48,9 @@ Godot **4.7.x**, GDScript, Forward Plus, 960×540. **The game is the root `game/
 | `docs/tickets/` | jobs Claude hands to the builders, one file each (`TEMPLATE.md`); checked ones move to `done/` |
 | `scratch/` | git-ignored throwaway notes (hand-offs, scratch plans, pasted briefs); see `AGENTS.md`, Tickets |
 | `docs/story_inbox.md` | story ideas noted mid-build, waiting to be sorted |
+| `docs/songs/` | **every song's lyrics**, one file each; start at `docs/songs/README.md` (the index). Working copy: the Google Doc "Wasumyon — Songs" (https://docs.google.com/document/d/1Xdpvd9uNkfnrXywVxpNXb0RoLWnCtOBqJtkrhgvqhDE/edit) (all of Wasu's songs, one tab each; War Idol's are listed under "In War Idol"); the doc wins if they disagree |
+| `docs/ln/` | **the light novel**: local mirror of the LN Google Docs ("War Idol — LN working" for writing, "War Idol — LN manuscript" for converted chapters; the docs win). UTF-8 `.md` tab snapshots, approved chapters, notes, and the script-to-prose conversion rules. Start at `docs/ln/README.md` |
+| `docs/voices/` | character voice profiles for writing lines (`ottenok.md`: Ott/Faceless) |
 | `docs/` | every design doc: bible, canon, outline, specs, punchlists, `game_design.md`, the design-doc `.docx`, `stories/`, `boundarypush/` |
 | `source_art/` | unshipped art and prompts (characters, backgrounds, enemy models, concept art, UI base, raw sources, review thumbnails, source music). Not part of any Godot project. `source_art/REFERENCES.md` says which sheets count for image generation |
 | `docs/tunnel_port_plan.md`, `docs/tunnel/` | the tunnel port: plan, steps and inventory; the jam project's own design docs |

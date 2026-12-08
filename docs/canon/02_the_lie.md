@@ -5,7 +5,7 @@ The story bible owns the big picture and **wins any conflict**.
 
 ---
 
-The premise — no pathogen, no alien, ordinary humans in work gear, the visor makes the
+The premise — no pathogen, no alien *behind the infestation* (the scope note is in the bible), ordinary humans in work gear, the visor makes the
 monster, the audio and hitbox tells — is in the **story bible, "The lie"**. This file holds
 the rules for writing it.
 

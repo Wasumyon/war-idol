@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Io globe — War Idol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a war-room hologram, quiet and exact.
+   IDEA: the Ministry's holo-globe of Io in the briefing room.
+   PICTURE: a spinning sulfur moon, near side lit by Jupiter, story places pinned.
+   COLOUR and TYPE: night only; deep space ground, sulfur yellow, lava red accent; Cinzel titles, Inter text.
+   LAYOUT: globe left large, place list right; stacks on phones. */
+:root{color-scheme:dark;--bg:#0b0c10;--ink:#e9e6da;--mut:#9c998c;--sul:#d9c45a;--lava:#e0623a;--line:#2a2b33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:500 clamp(30px,4vw,46px)/1.05 Cinzel,serif;margin:0 0 8px;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,44px) max(4vw,16px)}
+.lede{color:var(--mut);max-width:70ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;aspect-ratio:1/1;max-height:78vh;margin:0 auto;width:100%;cursor:grab;touch-action:none}
+.fig:active{cursor:grabbing}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:#16171d;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#4a4b55}button:focus-visible{outline:2px solid var(--sul);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--sul);color:var(--sul)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list button{all:unset;display:block;width:100%;padding:12px 4px;cursor:pointer;box-sizing:border-box}
+.list button:focus-visible{outline:2px solid var(--sul)}
+.list b{font-weight:500}.list .k{float:right;font-size:13px;color:var(--mut)}
+.list p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.list li.on b{color:var(--sul)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+</style>
+<div class="wrap">
+<h1>Io, as the Ministry sees it</h1>
+<p class="lede">Drag to turn the moon. The lit half always faces Jupiter; on the dark half Jupiter never rises, so the Eye can't be blamed there. Juno sits right on the line between them.</p>
+<div class="grid">
+<div>
+<div class="fig" id="fig"><svg id="g" role="img" aria-label="Spinning globe of Io with War Idol locations"></svg></div>
+<div class="ctrl">
+<button id="spin" aria-pressed="true">Spinning</button>
+<button data-go="jup">Face Jupiter</button>
+<button data-go="far">Far side</button>
+</div>
+<div class="key"><span><i style="background:var(--lava)"></i>Story place</span><span><i style="background:#c9c6b8;border-radius:2px"></i>Real volcano</span><span><i style="background:#f2e6a0"></i>Point under Jupiter</span></div>
+</div>
+<div>
+<ul class="list" id="list"></ul>
+<p class="note">Positions: IAU / USGS Gazetteer, west longitude. Region circles are to scale. Status follows canon §9, Map of Io.</p>
+</div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const P=[
+{id:'juno',n:'Juno',w:269.09,a:-3.68,k:'story',s:'canon',t:'New capital, climbing Boösaule Montes, Io’s tallest mountain. Sits on the edge of the near side: Jupiter hangs on the horizon.'},
+{id:'old',n:'Argos',w:205.01,a:1.63,k:'story',s:'canon',r:37,t:'The old capital, on Colchis Regio, on the far side: Jupiter never rises here, so Argus Panoptes watches it from orbit. First place \u201cinfected\u201d.'},
+{id:'lerna',n:'Lerna',w:291.86,a:-62.35,k:'story',s:'pending',r:9,t:'Old warrens, Ottenok’s den, PLUTO, the Lernaean Hydra’s recruits. Jupiter low, ~10° up.'},
+{id:'loki',n:'Loki Patera',w:308.8,a:12.97,k:'story',s:'canon',t:'Io’s largest caldera. The battle that made Albrecht “Hero of Loki”; ANANKE in its haze.'},
+{id:'chaac',n:'Chaac Patera',w:157.43,a:11.88,k:'story',s:'canon',t:'The prologue battle, where the narrator was maimed. Far side.'},
+{id:'prom',n:'Prometheus',w:153.93,a:-1.52,k:'story',s:'proposed',t:'Foundry city; the rail line runs Prometheus → Juno → the front. Far side.'},
+{id:'tarsus',n:'Tarsus Regio',w:55.14,a:-39.69,k:'story',s:'in drafts',t:'Chip’s “street corners of Tarsus Regio”. Near side, Jupiter ~26° up.'},
+{id:'pele',n:'Pele',w:255.28,a:-18.72,k:'geo',s:'in a song',t:'Juno’s volcanic neighbour, just southeast of Boösaule. “Pele Street”.'},
+{id:'pillan',n:'Pillan',w:243.25,a:-12.33,k:'geo'},{id:'tvash',n:'Tvashtar',w:123.53,a:62.77,k:'geo'},
+{id:'amir',n:'Amirani',w:114.68,a:24.47,k:'geo'},{id:'mard',n:'Marduk',w:209.73,a:-29.28,k:'geo'},
+{id:'masu',n:'Masubi',w:56.18,a:-49.6,k:'geo'},{id:'ra',n:'Ra',w:324.7,a:-8.67,k:'geo'},{id:'cul',n:'Culann',w:160.17,a:-20.22,k:'geo'}
+];
+const ll=p=>[-p.w,p.a];
+const svg=d3.select('#g'),fig=document.getElementById('fig');
+const proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj);
+let rot=[290,-10,0],spinning=true,last=performance.now(),sel=null;
+const near=d3.geoCircle().center([0,0]).radius(90)();
+const grat=d3.geoGraticule10();
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight,R=Math.min(W,H)/2-34;
+ proj.translate([W/2,H/2]).scale(R).rotate(rot);
+ const c=[-rot[0],-rot[1]],vis=q=>d3.geoDistance(q,c)<Math.PI/2-0.03;
+ let h=`<defs><radialGradient id="sh" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#e4cf63"/><stop offset="1" stop-color="#6f6224"/></radialGradient></defs>`;
+ h+=`<circle cx="${W/2}" cy="${H/2}" r="${R+14}" fill="none" stroke="#d9c45a" stroke-opacity=".12" stroke-width="10"/>`;
+ h+=`<path d="${path({type:'Sphere'})}" fill="url(#sh)"/>`;
+ h+=`<path d="${path(near)||''}" fill="#fff6c8" fill-opacity=".16" stroke="#f2e6a0" stroke-opacity=".7" stroke-dasharray="5 4"/>`;
+ h+=`<path d="${path(grat)}" fill="none" stroke="#1d1a08" stroke-opacity=".28" stroke-width=".7"/>`;
+ P.filter(p=>p.r).forEach(p=>{const d=path(d3.geoCircle().center(ll(p)).radius(p.r)());if(d)h+=`<path d="${d}" fill="#e0623a" fill-opacity=".14" stroke="#e0623a" stroke-opacity=".7" stroke-dasharray="4 3"/>`});
+ if(vis([0,0])){const [x,y]=proj([0,0]);h+=`<circle cx="${x}" cy="${y}" r="5" fill="#f2e6a0" stroke="#0b0c10"/><text x="${x+9}" y="${y+4}" font-size="12" fill="#2a2508">Jupiter overhead</text>`}
+ const lab=[];
+ P.forEach(p=>{if(!vis(ll(p)))return;const [x,y]=proj(ll(p));
+  if(p.k==='geo')h+=`<path d="M${x},${y-6}L${x-5},${y+3}L${x+5},${y+3}Z" fill="#c9c6b8" stroke="#2a2508" stroke-width=".6"/>`;
+  else h+=`<circle cx="${x}" cy="${y}" r="${p.id===sel?8:6}" fill="#e0623a" stroke="#fff" stroke-width="1.2"/>`;
+  lab.push(`<text x="${x+10}" y="${y+4}" font-size="${p.k==='geo'?12:14}" font-weight="${p.k==='geo'?400:500}" fill="${p.k==='geo'?'#2a2508':'#140a05'}" paint-order="stroke" stroke="${p.k==='geo'?'#e4cf63':'#f2e6a0'}" stroke-width="3">${p.n}</text>`)});
+ svg.html(h+lab.join(''));
+}
+function tick(t){if(spinning){rot[0]+=(t-last)*0.006;draw()}last=t;requestAnimationFrame(tick)}
+function go(w,a){spinning=false;setSpin();const i=d3.interpolate(rot.slice(),[w,-a,0]);d3.transition().duration(1100).tween('r',()=>k=>{rot=i(k);draw()})}
+function setSpin(){const b=document.getElementById('spin');b.setAttribute('aria-pressed',spinning);b.textContent=spinning?'Spinning':'Paused'}
+document.getElementById('spin').onclick=()=>{spinning=!spinning;setSpin()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='jup'?go(0,0):go(180,0));
+const L=document.getElementById('list');
+L.innerHTML=P.filter(p=>p.t).map(p=>`<li data-id="${p.id}"><button><span class="k">${p.s}</span><b>${p.n}</b><p>${p.t}</p></button></li>`).join('');
+L.querySelectorAll('li').forEach(li=>li.querySelector('button').onclick=()=>{const p=P.find(q=>q.id===li.dataset.id);sel=p.id;L.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));go(p.w,p.a)});
+d3.select(fig).call(d3.drag().on('start',()=>{spinning=false;setSpin()}).on('drag',e=>{const k=75/proj.scale();rot[0]+=e.dx*k;rot[1]=Math.max(-90,Math.min(90,rot[1]-e.dy*k));draw()}));
+const ro=new ResizeObserver(draw);ro.observe(fig);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){spinning=false;setSpin()}
+draw();requestAnimationFrame(tick);
+}
+</script>
+</body></html>

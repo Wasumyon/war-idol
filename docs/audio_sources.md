@@ -168,6 +168,25 @@ pack, whose terms the track then inherits.
 - The one thing it should do: be **the only warm thing in the chapter.** Warmth in the
   timbre, not in the harmony.
 
+### The brief for Opiconsivia: the rite and Aysel's lament (LN 07 / 07B)
+
+- **Job:** the festival sounds ancient and alien, not like a 1900s orchestra (the Dune rule).
+  **Chip's set stays modern**; the old sound belongs to Aysel and the state ritual, so the music
+  alone tells you which idol belongs to the Ministry.
+- **Mode: the old Phrygian.** Mind the name swap: ancient Greek *Phrygian* is, as a scale, the
+  modern **Dorian** (white keys D to D), sung over a **drone**, with **quarter-tone** bends (the
+  enharmonic genus). If the team wants it darker, modern Phrygian or Phrygian dominant
+  (the flat 2nd, hijaz) reads as "ancient and mournful" to most ears; Byzantine chant's modes
+  have the same step.
+- **No chords.** One melody, the voices and pipes drifting slightly apart around it
+  (heterophony), over the drone.
+- **Palette:** double aulos (Sardinian launeddas or benas are the closest living sound), frame
+  drum, clappers (krotala), small cymbals, salpinx for the procession, bull-headed lyre and a
+  kettle drum for the Babylonian hymn; a water organ for Albrecht's stage if anything.
+- **References:** Iosif Lazaridis's *Bacchae* entrance-ode reconstruction (Phrygian quarter-tone
+  tuning, auloi, goatskin drums; YouTube, Dec 2026); Armand D'Angour's ancient Greek music
+  performances; the Hurrian hymn (Ugarit, c. 1400 BC) for the Babylonian colour.
+
 ### Fallbacks, if the above fails
 
 1. **OpenGameArt** filtered CC0 — search *jazz*, *blues*, *cocktail*, *noir*.

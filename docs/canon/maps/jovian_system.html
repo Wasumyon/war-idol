@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jovian system — War Idol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same war-room hologram as the Io globe, quiet and exact.
+   IDEA: an orrery on the briefing table, ticking through Io's days.
+   PICTURE: Jupiter and the four big moons in true rhythm, the Kiss flashing at each Io-Europa lineup.
+   COLOUR and TYPE: night only; deep space, sulfur Io, ice Europa, banded Jupiter, lava accent; Cinzel + Inter.
+   LAYOUT: orrery left large, clocks and facts right; stacks on phones. */
+:root{color-scheme:dark;--bg:#0b0c10;--ink:#e9e6da;--mut:#9c998c;--sul:#d9c45a;--ice:#a9d6e8;--lava:#e0623a;--line:#2a2b33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:500 clamp(30px,4vw,46px)/1.05 Cinzel,serif;margin:0 0 8px;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,44px) max(4vw,16px)}
+.lede{color:var(--mut);max-width:72ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;aspect-ratio:1/1;max-height:80vh;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:#16171d;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#4a4b55}button:focus-visible{outline:2px solid var(--sul);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--sul);color:var(--sul)}
+.clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.clock div{background:#121318;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.clock small{display:block;color:var(--mut);font-size:13px}.clock b{font:500 24px Inter;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:400}
+td.n{text-align:right;white-space:nowrap}
+.facts{margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.facts li{margin:0 0 9px}.facts b{color:var(--ink);font-weight:500}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+<div class="wrap">
+<h1>Jupiter and its moons, on the Kiss clock</h1>
+<p class="lede">Top-down view, true orbital rhythm. Io laps Europa about every 3.5 days; at each lineup the mass drivers throw, and the Kiss flashes across. Jupiter spins under them every 10 hours, carrying the Eye past Io about every 13. Io keeps one face to Jupiter, so Juno always sits on its trailing edge.</p>
+<div class="grid">
+<div>
+<div class="fig" id="fig"><svg id="g" role="img" aria-label="Animated top-down view of Jupiter with Io, Europa, Ganymede and Callisto orbiting"></svg></div>
+<div class="ctrl">
+<button id="play" aria-pressed="true">Playing</button>
+<button data-sp="0.25">Slow</button><button data-sp="1" aria-pressed="true">1 day/s</button><button data-sp="4">Fast</button>
+<button id="next">Next Kiss</button>
+<button id="scale" aria-pressed="false">True distances</button>
+</div>
+</div>
+<div>
+<div class="clock">
+<div><small>Day</small><b id="day">0.0</b></div>
+<div><small>Io orbits</small><b id="orb">0</b></div>
+<div><small>Kisses</small><b id="kiss">0</b></div>
+<div><small>Next Kiss in</small><b id="nk">–</b></div>
+<div><small>Eye over Io in</small><b id="ne">–</b></div>
+<div><small>Jupiter turns</small><b>9 h 56 m</b></div>
+</div>
+<table>
+<thead><tr><th>Moon</th><th class="n">Orbit</th><th class="n">Distance</th><th>In the story</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<ul class="facts">
+<li><b>1 : 2 : 4.</b> Io, Europa and Ganymede are locked in the Laplace resonance: four Io orbits to two of Europa's to one of Ganymede's. The three never line up all at once.</li>
+<li><b>The water beat.</b> Io catches Europa about every 3.53 days, every second Io orbit: two tides, then the water (canon §12).</li>
+<li><b>Jupiter spins, fast.</b> One turn every 9 h 56 m, the quickest day of any planet. Io takes 42.5 h to go round, so the Eye swings past Io about every 13 hours: "several times a day" in Io days. The red mark on Jupiter’s rim shows which way the Eye faces.</li>
+<li><b>Every big moon is tidally locked.</b> Io, Europa, Ganymede and Callisto each keep one face to Jupiter, like Io.</li>
+<li><b>The tide.</b> One Io orbit is 42.5 hours, and the tide clock follows it.</li>
+<li><b>Jupiter's shadow.</b> Io passes through it once an orbit, about two hours of eclipse. The shaded wedge is the night side of the system.</li>
+</ul>
+<p class="note">Periods and distances are the real values. Moon sizes are enlarged; with "true distances" off, the orbits are spread on a square-root scale so Io isn't lost against Jupiter.</p>
+</div>
+</div>
+</div>
+<script>
+{
+const M=[
+{n:'Io',p:1.769,a:421.7,c:'#d9c45a',r:9,ph:0,st:'Home. The battlefield; Juno, Argos, Lerna.'},
+{n:'Europa',p:3.551,a:671.0,c:'#a9d6e8',r:8,ph:60,st:'The water. Mass drivers throw the Kiss; Conamara Chaos.'},
+{n:'Ganymede',p:7.155,a:1070.4,c:'#9b8f7e',r:11,ph:180,st:'Uruk Sulcus, in the recruiter’s battle list.'},
+{n:'Callisto',p:16.689,a:1882.7,c:'#6d6a66',r:10,ph:250,st:'Outermost; not yet used.'}
+];
+const syn=1/(1/M[0].p-1/M[1].p),JP=0.41354,esyn=1/(1/JP-1/M[0].p),EOFF=1.3;
+const eyeA=tt=>(2*Math.PI*tt/JP+EOFF)%(2*Math.PI);
+document.getElementById('tb').innerHTML=M.map(m=>`<tr><td><span style="color:${m.c}">●</span> ${m.n}</td><td class="n">${m.p.toFixed(2)} d</td><td class="n">${Math.round(m.a).toLocaleString()}k km</td><td>${m.st}</td></tr>`).join('');
+const svg=document.getElementById('g'),fig=document.getElementById('fig');
+let t=0,sp=1,play=true,trueScale=false,last=performance.now(),flash=0,kisses=0;
+const ang=(m,tt)=>((m.ph+360*tt/m.p)%360)*Math.PI/180;
+function sep(tt){let d=(ang(M[0],tt)-ang(M[1],tt))%(2*Math.PI);if(d<0)d+=2*Math.PI;return d}
+function toNext(){const d=sep(t);return (2*Math.PI-d)/(2*Math.PI)*syn}
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-22;
+ const amax=M[3].a,jr=71.5;
+ const sc=a=>trueScale?R*a/amax:R*(0.16+0.84*Math.sqrt((a-jr*4)/(amax-jr*4)));
+ const JR=trueScale?Math.max(R*jr/amax,6):R*0.1;
+ let h=`<defs><linearGradient id="jb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b98c"/><stop offset="1" stop-color="#8a6a4a"/></linearGradient></defs>`;
+ h+=`<polygon points="${cx},${cy-JR} ${cx+R+30},${cy-JR*0.9} ${cx+R+30},${cy+JR*0.9} ${cx},${cy+JR}" fill="#000" fill-opacity=".45"/>`;
+ h+=`<text x="16" y="${cy-JR-10}" font-size="12" fill="#9c998c">← to the Sun</text>`;
+ M.forEach(m=>h+=`<circle cx="${cx}" cy="${cy}" r="${sc(m.a)}" fill="none" stroke="${m.c}" stroke-opacity=".28" stroke-dasharray="2 5"/>`);
+ h+=`<circle cx="${cx}" cy="${cy}" r="${JR}" fill="url(#jb)"/>`;
+ {const ea=eyeA(t),er=JR*(trueScale?1:0.78);h+=`<circle cx="${cx+er*Math.cos(ea)}" cy="${cy-er*Math.sin(ea)}" r="${Math.max(3,JR*0.17)}" fill="#d0442a" stroke="#0b0c10" stroke-width=".8"/>`}
+ const pos=M.map(m=>{const a=ang(m,t),d=sc(m.a);return[cx+d*Math.cos(a),cy-d*Math.sin(a),a]});
+ if(flash>0){const[ix,iy]=pos[0],[ex,ey]=pos[1];h+=`<line x1="${ex}" y1="${ey}" x2="${ix}" y2="${iy}" stroke="#a9d6e8" stroke-width="3" stroke-opacity="${flash}"/><text x="${(ix+ex)/2+8}" y="${(iy+ey)/2-8}" font-size="14" font-weight="500" fill="#a9d6e8" fill-opacity="${flash}">the Kiss</text>`}
+ const lab=[];
+ M.forEach((m,i)=>{const[x,y,a]=pos[i];const shade=Math.cos(a)>0&&Math.abs(Math.sin(a))*sc(m.a)<JR;
+  h+=`<circle cx="${x}" cy="${y}" r="${m.r}" fill="${m.c}" fill-opacity="${shade?.35:1}" stroke="#0b0c10"/>`;
+  lab.push(`<text x="${x+m.r+5}" y="${y+4}" font-size="13" fill="#e9e6da" paint-order="stroke" stroke="#0b0c10" stroke-width="3">${m.n}</text>`)});
+ const[ix,iy,ia]=pos[0];
+ const jx=cx-ix,jy=cy-iy,jl=Math.hypot(jx,jy);
+ h+=`<line x1="${ix}" y1="${iy}" x2="${ix+jx/jl*9}" y2="${iy+jy/jl*9}" stroke="#f2e6a0" stroke-width="2"/>`;
+ const tx=Math.sin(ia),ty=Math.cos(ia);
+ h+=`<circle cx="${ix+tx*9}" cy="${iy+ty*9}" r="3.2" fill="#e0623a" stroke="#fff" stroke-width=".8"/>`;
+ lab.push(`<text x="${ix+tx*9+6}" y="${iy+ty*9+14}" font-size="11" fill="#e0623a" paint-order="stroke" stroke="#0b0c10" stroke-width="3">Juno</text>`);
+ svg.innerHTML=h+lab.join('');
+ document.getElementById('day').textContent=t.toFixed(1);
+ document.getElementById('orb').textContent=Math.floor(t/M[0].p);
+ document.getElementById('kiss').textContent=kisses;
+ {let d=(eyeA(t)-ang(M[0],t))%(2*Math.PI);if(d<0)d+=2*Math.PI;const e=(2*Math.PI-d)/(2*Math.PI)*esyn*24;document.getElementById('ne').textContent=e.toFixed(1)+' h'}
+ const n=toNext();document.getElementById('nk').textContent=n<1?Math.round(n*24)+' h':n.toFixed(1)+' d';
+}
+function step(dt){const before=sep(t);t+=dt;const after=sep(t);if(after<before||dt>syn){kisses+=Math.max(1,Math.floor(dt/syn));flash=1}}
+function tick(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(play){step(dt*sp)}flash=Math.max(0,flash-dt*0.7);draw();requestAnimationFrame(tick)}
+const pb=document.getElementById('play');
+const setPlay=v=>{play=v;pb.setAttribute('aria-pressed',v);pb.textContent=v?'Playing':'Paused'};
+pb.onclick=()=>setPlay(!play);
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{sp=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b));setPlay(true)});
+document.getElementById('next').onclick=()=>{step(toNext()+0.0005)};
+const sb=document.getElementById('scale');sb.onclick=()=>{trueScale=!trueScale;sb.setAttribute('aria-pressed',trueScale)};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)setPlay(false);
+draw();requestAnimationFrame(tick);
+}
+</script>
+</body></html>

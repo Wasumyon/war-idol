@@ -10,13 +10,19 @@ detail and the supporting cast. The original design doc's cast table is the sour
 
 - **The player character** is nicknamed **Meathead** or **Blockhead** and handles admin
   and security; the streamers handle media. (The player enters his name at New Game, before the Chaac briefing.)
-- **Langley** — says she's poor; **1,807 kills** on blurring fingers. **From Europa**
-  (2026-11-17): a daughter of early pioneers, always on the fringes, fighting bandits and
-  raiders in the wastes with her family. When the invasion cut off her father (and maybe
-  killed him), she enlisted for revenge. E-4 pay is too low, so she mercs off-rotation.
+- **Langley** — says she's poor; **1,807 kills** on blurring fingers (updated 2026-12-05: her Io
+  bug kill count is much smaller; the huge number is her **lifetime** total across all frontier
+  alien life she has killed since childhood). **From Uranus** (updated 2026-12-05; outer-sphere
+  pioneer frontier, §9): a daughter of early pioneers, always on the fringes, fighting bandits,
+  pirates, and frontier threats with her family. She ended up on **Europa** tracing her father's
+  footsteps (even getting lost along the way), which explains why she is buried in transit debt.
+  Being from Uranus gives her street cred and mystique when people find out. Carries a Uranian
+  frontier "varmint rifle" — a **Hyperborean Forge `HPR TXN-8 "Toxon"`** she nicknames **"Harpe"**
+  (§10). When the invasion cut off her father
+  (and maybe killed him), she enlisted for revenge. E-4 pay is too low, so she mercs off-rotation.
   **Believes her father is alive.**
   - **Her father is the voice from Watcher 6** (added 2026-11-17): the ragged sole
-    survivor of the fallen outpost, Watcher Station 6, whom Chip interviews over the
+    survivor of the fallen outpost, Watcher Station 6 (a Vigla station, §15; he is Vigla, military), whom Chip interviews over the
     long-range radio (outline Beat 12; prose in `docs/stories/Finding a Connection.txt`).
     Chip doesn't know who he is. The colony news writes him off as dead; **he lives**.
     He took the station job only recently, to get away from the grief after his wife,
@@ -82,11 +88,19 @@ detail and the supporting cast. The original design doc's cast table is the sour
     if they refuse, Albrecht tries, and the player may stop him. Each changes the epilogue.
   - Wealthy and miserly; cute chibi avatar over the cruelty.
   - Visual design: `source_art/characters/aysel_design.md`.
+- **Cy** (added 2026-12-05) — running-gag **Cycnus** marine (Swan and Spear cloak, `N.Co. 9625`),
+  nicknamed **Cy** in prose and dialogue. Carries an offworld Saturnine **Dioscuri Arms
+  `SAR-17 "Sarissa"`** (§15).
 - **Kathay is a handle, not a name.** Nobody in this world goes by a real one — Chip,
-  Aysel, Langley are all brands. She has an ordinary name nobody has used in years.
-- **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) she
+  Aysel, Langley are all brands. He has an ordinary name nobody has used in years.
+  - **Gender & POV (decided 2026-12-05):** **Kathay is a guy**, mistaken for a girl early on.
+    First-person narration uses `she` while Phoroneus genuinely assumes he is a girl, then flips
+    to `he` once P finds out.
+  - **Persona (decided 2026-12-05):** Cranks up the loud conspiracy-broadcaster talk when he knows
+    he is being filmed; off camera he still talks about conspiracies, just much less performatively.
+- **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) he
   is both the info dealer in Ottenok's chair and a member of the crew, its hacker on the jobs
-  that need one, the loanshark's raids included. Her own business comes first when it suits her.
+  that need one, the loanshark's raids included. His own business comes first when it suits him.
 - Unwritten stubs: Aysel's stream, **Issac Thermidor** (intelligence officer), special
   ops, a wartuber, the bartender, duelling fans, a jaded soldier, a contented officer, a
   stoic soldier, a fake pioneer.

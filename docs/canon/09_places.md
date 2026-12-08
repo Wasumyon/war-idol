@@ -15,7 +15,15 @@ The story bible owns the big picture and **wins any conflict**.
   slang for the same thing. "Moon-touched" is retired.
 - **Juno** — the new capital, and the home of **Keno's**.
 - **Argos** — the old capital, and the first place "infected". **Held back.** It is a
-  *place*, not a fact, and it pays off when somebody goes there.
+  *place*, not a fact, and it pays off when somebody goes there. *(Decided 2026-12-06:)* Named
+  for Io's homeland in the myth (her father Inachus was Argos's river god). It sits on
+  **Colchis Regio**, on the far side, where Jupiter never rises. Watched from orbit by
+  **Argus Panoptes**, the Vigla's network of Watcher stations (§15): Hera's hundred-eyed
+  watchman, serving Juno, watching where the Eye can't. On the page, **"Argos" is always the
+  city and "Argus" or "the Panoptes" always the network**, so the two never blur.
+  **[proposed]** The recruiter's "Argus Panoptes" is the space battle where the network fell;
+  Watcher Station 6's slow rainbow over Loki is one of its scattered eyes (Hera set Argus's
+  eyes in the peacock's tail).
 - **Chaac Patera** — where the narrator was maimed. Verdigris hellpits.
 - **Keno's** — best dive bar in the new capital. Technically *the White Cow*, named for
   the myth: Io, Jupiter's harem-girl, hidden as a cow from Juno's jealousy. Everyone
@@ -196,10 +204,11 @@ The outer sphere runs past Saturn: **Uranus, Neptune, and the Kuiper Belt's dwar
 in order of distance from the Sun **Pluto, Haumea, Makemake, Eris**. They are the outer-sphere
 pioneers' far frontier.
 
-**Seeded, never built** (the hollow iceberg): they are named, never visited, and given **no
-politics, factions or plot of their own**. Each tip is one concrete thing — an object, a rumour,
-a name in somebody's mouth — and each is shown a different way. Never list them together on the
-page.
+**Seeded first, built when the story needs it** (the hollow iceberg). *(Softened 2026-12-06,
+Wasu: "never" was a warning against staying in worldbuilding mode, not a ban.)* They start as
+names, unvisited, without politics of their own; build one out as soon as a story thread calls
+for it. Each tip is one concrete thing (an object, a rumour, a name in somebody's mouth), and
+each is shown a different way. Never list them together on the page.
 
 - Fair uses: a Kuiper-made trinket at Keno's; a pioneer song that names the far worlds; a drunk
   whose cousin went to Makemake; the deep-sleep colony ships of the debt epilogue heading out
@@ -208,4 +217,46 @@ page.
   PLUTO facility; **Eris** is discord and the golden apple (the Showman, the Hesperian apple);
   **Haumea**, Hawaiian, sits next to Keno's aloha shirt; **Makemake**, Rapa Nui's creator, is an
   isolated people's god (Io's lean years).
+- **Uranus & Neptune frontier texture (decided 2026-12-05):** still no full political system,
+  but their habitations feel like **early Pilgrim / 13 Colonies / early Spanish conquistador
+  frontier forts** — small, hardy, extremely remote, with many failing outright like Jonestown.
+  Out here live **mysterious, genuinely dangerous alien life** that even people in the closer outer
+  spheres dismiss as myths, and the most elusive **pirates** hide in the dark. The colonists driven
+  out there are fiercely religious, independent, resourceful, attuned to survival, collaborative
+  with their in-group and suspicious of out-groups; they rarely war with each other because they
+  can simply pack up and move. Being from Uranus carries street cred and mystique when people find
+  out (Langley, §8).
 - If one ever needs weight, build that one then.
+
+### Map of Io (added 2026-12-06)
+
+**Maps:** `docs/canon/maps/io_map.svg` (flat) and `docs/canon/maps/io_globe.html` (spinning globe) and `docs/canon/maps/jovian_system.html` (Jupiter and the four big moons on the Kiss clock); open the .html files in a browser. Real IAU positions (USGS Gazetteer of Planetary
+Nomenclature), west longitude. Io keeps one face to Jupiter: **0°W faces Jupiter, 180°W
+faces away.** Io's radius is 1,821 km, so 1° of arc is about 32 km.
+
+| Place | Real feature and position | In the story | Status |
+|---|---|---|---|
+| **Juno** | Boösaule Montes, 4°S 269°W; Io's tallest mountain (~17.5–18 km) | new capital; Keno's; the domes (above) | canon |
+| **Argos** | sits on **Colchis Regio**, 2°N 205°W (~2,400 km across); no real Io feature is called Argos | old capital, first "infected"; watched by Argus Panoptes | canon (2026-12-06) |
+| **Lerna** | Lerna Regio, 62°S 292°W (~580 km across) | old warrens, Ottenok's den, PLUTO, the Lernaean Hydra's recruits | decisions log 2026-12-01, pending |
+| **Loki Patera** | 13°N 309°W; Io's largest caldera | the battle ("Hero of Loki and Boösaule"); ANANKE in its haze; Watcher Station 6's wreckage | canon / ANANKE proposed |
+| **Chaac Patera** | 12°N 157°W | the prologue battle; where the narrator was maimed | canon |
+| **Prometheus** | 2°S 154°W | foundry city; rail Prometheus → Juno → the front | **[proposed]** (mission map spec) |
+| **Tarsus Regio** | 40°S 55°W | Chip's "street corners of Tarsus Regio" | used in drafts |
+| **Pele** | 19°S 255°W, just southeast of Boösaule | Juno's volcanic neighbour; "Pele Street" in a song | name in use |
+
+**Distances from Juno** (over the surface): Lerna ~1,950 km; Loki ~1,350 km;
+Argos ~2,050 km; Chaac ~3,550 km; Prometheus ~3,650 km.
+
+**Where Jupiter's Eye can be seen (physics, follows from the positions):**
+- **Juno sits on the limb**, about 91° from the point under Jupiter, so Jupiter hangs on the
+  horizon and never moves. The upper domes (Juno Regina) see more of it than the Tholos.
+- **Loki** (Jupiter ~39° up) and **Tarsus** (~26° up) are near-side. **Lerna** sees it low,
+  ~10° above the horizon.
+- **Argos (Colchis Regio), Chaac and Prometheus are on the far side: Jupiter never rises there.** If madness
+  is laid at the Eye, the far side is the one place it can't be blamed on it.
+
+**Other real volcanoes** (geology only, for future use): **Pillan Patera** (12°S 243°W, next to
+Pele); **Tvashtar Paterae** (63°N 124°W, high-north lava fountains); **Amirani** (24°N 115°W);
+**Marduk** (29°S 210°W); **Culann Patera** (20°S 160°W); **Masubi** (50°S 56°W); **Ra Patera**
+(9°S 325°W).
