@@ -8,6 +8,10 @@ The story bible owns the big picture and **wins any conflict**.
 The four streamers and their arcs are in the **story bible, "Characters"**. This is the
 detail and the supporting cast. The original design doc's cast table is the source both draw on.
 
+- **Shared cast thread (decided 2026-12-08):** What links all the characters is a deep sense of
+  personal betrayal and deception from the world around them — broken promises and shattered
+  expectations. Each character's persona is how they cope with it.
+
 - **The player character** is nicknamed **Meathead** or **Blockhead** and handles admin
   and security; the streamers handle media. (The player enters his name at New Game, before the Chaac briefing.)
 - **Langley** — says she's poor; **1,807 kills** on blurring fingers (updated 2026-12-05: her Io
@@ -27,6 +31,15 @@ detail and the supporting cast. The original design doc's cast table is the sour
     Chip doesn't know who he is. The colony news writes him off as dead; **he lives**.
     He took the station job only recently, to get away from the grief after his wife,
     **Langley's mother, died** not long ago. Langley hears of the invasion and fears for him.
+    *(Updated 2026-12-08:)* Even the father she believes in has sides she never saw — the frontier
+    made him simple, hiding the loss, grief, and cynicism about the society he left behind. That
+    shows in his rough, unvarnished talk, lacking the theatrical flair of almost every other
+    character on Io (even Ty Ge).
+  - **Innocence and being used (decided 2026-12-08):** The most naive of the group — only now
+    beginning to experience the world's betrayal, which is why she starts less developed and most
+    in need of the others' help. Like a country bumpkin entering the big city, she carries an
+    innocent child's faith in her father while everyone around her uses her muscle and frontier
+    hardiness for their own purposes.
 - **Sola O'Freyarovich** — 3rd Separate Light Assault Brigade. Luna-born, Mars-raised
   military brat. Swore with drinking buddies to avenge Io; only one who showed up. Likes
   the routine. On his first kill he felt **"the recoil."**
@@ -100,6 +113,12 @@ detail and the supporting cast. The original design doc's cast table is the sour
     he is being filmed; off camera he still talks about conspiracies, just much less performatively.
   - **Calm when others wig out (decided 2026-12-08):** Despite his jumpy streak, he becomes the
     calm, steady one when everyone else is losing their nerve (e.g. PLUTO 08–08b).
+  - **Psychology & armor (decided 2026-12-08):** Carries the inferiority/superiority complex of an
+    exile and stranger to society. Lacks the ability to compartmentalize; holds strong, principled,
+    abstract ideals in a world-jungle with no place for romanticism or consistent
+    interior/exteriority. His devil-may-care attitude is armor for a genuine need to find and share
+    the truth as best he can sense it — at odds with Io society and adult socioeconomic life,
+    finding expression only on the niche pirate net.
 - **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) he
   is both the info dealer in Ottenok's chair and a member of the crew, its hacker on the jobs
   that need one, the loanshark's raids included. His own business comes first when it suits him.
