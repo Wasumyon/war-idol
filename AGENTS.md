@@ -38,10 +38,11 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 - Tickets: one file per job in `docs/tickets/` (from `TEMPLATE.md`), tracked in git, carrying every decision the builder needs. When Claude marks one done, `git mv` it into `docs/tickets/done/`.
 - Engine link: `game/vn_engine/` links to `E:\Work\AI\vn-engine\vn_engine` (git-ignored; fresh clone runs `powershell -File tools/link_engine.ps1`). At each export, note the engine commit (`git -C E:\Work\AI\vn-engine log -1 --format=%h`) in `STATUS.md`.
 - File types: prose and docs (the LN, design docs, notes, snapshots) are UTF-8 `.md`; engine scenes are `.txt` in the engine's own script format. The story is written LN-first in Google Docs ("War Idol — LN working"; converted chapters in "War Idol — LN manuscript"); the Docs win any conflict. Local `.md` snapshots and the LN conversion rules: `docs/ln/README.md`. Script scenes are adapted from the LN afterwards (tags, `@` staging, choices), never the other way round.
+- LN doc: in "War Idol — LN working", never read the **Overflow** tab (Wasu's recycle bin, for his reference only): don't open it, quote it or use it as source.
 - Engine gaps & migrations: if War Idol needs an engine feature, log it in the report and engine `docs/STATUS.md` ("Not built anywhere yet"). Moving a feature onto the engine updates its row in engine `docs/STATUS.md` in its own docs-only commit.
 
 
-<!-- rule-module: core | updated 2026-12-03 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+<!-- rule-module: core | updated 2026-12-07 | source: E:\Work\AI\ai-optimization\rules\core.md -->
 ## Core rules
 
 ### Working with me
@@ -68,11 +69,12 @@ Stop and ask me; don't guess and carry on, when:
 - the task would change a source-of-truth doc (except recording a decision I just made);
 - the task description and the code disagree, or the task is unclear;
 - a test fails for a reason outside the task. Report it; don't fix it on the side.
+- the same step fails twice (a tool error, a rejected or stale write). Don't loop or retry another way; report it and ask.
 
 ### Source of truth
 - **Read the live files, not a snapshot.** claude.ai Project uploads fall behind fast. A session that can read live files checks them before saying something is missing or broken. A session with only uploads never states what the repo contains or its state.
 - **The local folder is the truth.** Google Docs, Ellipsus, other web editors and reading copies (read-files: plain text without code, staging or VN effects) are for quick writing. Bake their edits into the work files only when I ask; if a work file changed since, show me the clash first.
-- **Reading a Google Doc:** read clean Markdown/text only—never raw formatting JSON—and bring only the tab you need into the main chat (whole doc only if I ask). Read one tab directly if your tool can; otherwise have a helper export as Markdown (Claude: Drive connector, not Docs read) and pull the tab into scratch.
+- **Reading a Google Doc:** read only what the task covers. When the task is one tab or chapter of a big multi-tab doc, never read the whole doc to get at it (Claude: no Docs `read_doc`, not even into a file or through a helper): ask me to paste it, or export that tab in the browser (`/export?format=txt&tab=<tab id>`), and review it in chat (red marks in the doc need a whole-doc read for positions). Read the whole doc only when the task is the whole doc.
 - Every fact lives in one file. When files disagree, the project's AGENTS.md says which wins.
 - Don't infer decisions from old drafts; record decisions instead.
 - Inside a repo, files and folders starting with `_` are drafts, generated copies or archives, and so is `archive/`. Don't read, edit or use them as source unless asked.
