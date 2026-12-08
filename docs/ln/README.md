@@ -13,9 +13,12 @@ The LN is a separate book built from the same story as the VN. This folder is it
 - `chapters/` — approved manuscript chapters, one file each (`ch00_chaac.md`, ...), copied from the manuscript doc once approved.
 - `outline_vol1.md` — Volume 1 (the contest entry): parts, chapter order, status, word budget. The game's beat list stays in `docs/outline.md`.
 - `notes.md` — typo fixes, open questions and proposals per chapter.
+- `fix_notes/` — the notes behind the yellow ⟦?N⟧ marks in the working doc, one file per tab (`fix_notes_<tab>.md`: mc-chip, kathay, kathay_warrens, langley, collector). Moved out of `scratch/` 2026-12-08.
+- `war_idol_ln_tracker.xlsx` — progress tracker per arc (drafted / converted / approved, pace to the deadline). Its max target is set to 65k; the 2026 contest allows 75k.
+- Older sources, outside this folder: `docs/stories/` holds the pre-Google-Doc drafts (`war-idol-ln-draft.txt`, *Finding a Connection*, *Chip's Concert*, `test.txt`); canon and the scene files cite them there.
 
 ## File rules
-- Markdown (`.md`), UTF-8. (Older tab copies in `scratch/` are UTF-16; convert them with `iconv -f UTF-16 -t UTF-8` before searching.)
+- Markdown (`.md`), UTF-8.
 - VN scene scripts stay `.txt` in `game/story/scenes/`: the engine reads those, not this folder.
 
 ## Converting VN script to LN prose (Wasu's rules, 2026-12-05)
