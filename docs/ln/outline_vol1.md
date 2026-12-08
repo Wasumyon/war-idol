@@ -43,8 +43,24 @@ Vigla tower-and-spectacles patch on his suit (canon §8, §15: he is Vigla, mili
 | 07 | Chip's Concert | Chip 07B | 1,540 | — |
 | 08 | Keno's: After the Festival | Chip 08 | ≈3,300 | rewrite the old corporate-Aysel opening (≈780 words, up to "Aysel's Interrogation Stream"); keep one version of Ty Ge's lament (prose or verse); "COPYING HUH!?" is Aysel's line, not Kathay's |
 | 09 | The Alleyway & the Debtobot | Chip 09 | 920 | debt is **one million obols** (settled) |
-| — | Interlude B — H3R3T1C | new, from the OLD Wartubers block in Kathay 01 | ≈0.5–1k | [proposed] Kathay's banned stream as a transcript; replaces the seams in Kathay 01 |
+| — | Interlude B — H3R3T1C | new; the OLD Wartubers block in Kathay 01 is raw material | ≈1–1.5k | **Told from Kathay's point of view, like Watcher 6, centred on a brief event from before** (Wasu, 2026-12-08). Also replaces the seams in Kathay 01. See "Kathay's interior" below |
 | 10 | The Call, the Rescue & the Fall | Kathay 01–02 | 1,720 | close the seams; "Do you know how big Io is lady" is P's line; **write the fall** (surrounded on the sand → underground; P loses the holster) ≈0.5–0.7k; the rig's name (`Stagetank`, `[vehicle name]`) [open] |
+
+### Kathay's interior (Wasu, 2026-12-08; brief for Interlude B)
+Kathay's insecurities haven't been shown yet; the interlude is where. A pure outsider, the exile's
+inferiority/superiority complex. Gifted, and believes in his gifts (technical skill, abstract imagination),
+but they find no outlet in the new world, and he feels deeply incompetent at dealing with the world itself.
+He can't compartmentalize; he holds strong, abstract guiding principles in a jungle with no room for
+romanticism, and is the same inside and out. The devil-may-care attitude is armour over a need to find
+and share the truth as best he can sense it, which puts him at odds with Io and with adult economic life;
+only the niche pirate net lets him say it. He doesn't mind being seen as feminine. The friction is Holden
+Caulfield's: he sees the truths the adult world won't admit so that things keep running (the bible names
+*The Catcher in the Rye* as an inspiration). Seeded at Uz: "Kathay you have to be grateful for our
+sacrifice! Get a job!" [open] the event: the "get a job" talk, the first ban, the brother from the old docs,
+or another.
+
+**What links the cast** (Wasu): a deep sense of personal betrayal and deception by the world around them,
+broken promises, shattered expectations. Langley, the most naive, has only begun to feel it.
 
 ## Part 3 — Twist: Hades (done, ≈8.7k)
 | # | Chapter | Source | Words | To do |
@@ -83,6 +99,12 @@ bandits by choice**; the ambush is at Lerna's Icefall drop zones.
   recording, cut off by Ministry jammers; Watcher 6 salvage; other); [proposed] Chip recognises his voice
   from her interview. [proposed] the secret base under Juno is the old PLUTO site "deep under High Juno",
   free since PLUTO moved to Lerna (decisions log 2026-11-30).
+  **Langley hears the whole interview** (Wasu), and isn't surprised by what he says, only by how: he never
+  talked that way with her. At the table she heard grumbling about the past, but he was focused on
+  surviving the wilderness with his Bible and his gun. Grief and cynicism about the society he left, and
+  brought his family to the frontier to escape, are the side of him she never saw; his rough talk sets him
+  apart from the rest of the cast's theatrical flair. Langley is the innocent who believed in her father,
+  now the country girl in the big city whom everyone uses for her muscle and frontier hardiness.
 
 ## Held for later volumes
 - Albrecht's rescue when they push too deep (Beat 17) [open: keep it now that he meets P at Opiconsivia?].
