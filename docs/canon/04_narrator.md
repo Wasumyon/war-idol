@@ -23,6 +23,10 @@ The story bible owns the big picture and **wins any conflict**.
 - **Boredom is the engine — the one he admits to.** He goes back out because nothing at home
   can kill him or make him care. Not revenge. That is why the pitch lands: she sells him a
   **calling**. The trauma is real, but it is not a motive he can see; it lives in the leg.
+- **Sharp under fire, fragile in the quiet.** The second he senses a concrete threat, the
+  veteran snaps back online — effective, survival-focused, protective. Alone with his
+  thoughts, ambiguity, or existential dread, he is surprisingly weak at holding together and
+  spirals hard (e.g. PLUTO 07b–08b, snapping back the instant a door opens behind them).
 - **The phantom pain is the tell.** The missing leg flares when he gets close to the truth of
   what he saw at Chaac — not when he is in danger, not when he is sad. When the visor or his own
   mind glosses over something, the body answers for it. It is the one instrument he carries that

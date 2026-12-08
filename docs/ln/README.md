@@ -3,7 +3,7 @@
 The LN is a separate book built from the same story as the VN. This folder is its local mirror.
 
 ## Where the text lives
-- **Writing happens in the Google Doc "War Idol — LN working"** (id 1QdW9UXBso-h3bhZ4nNmt3XYDHkKXyW6AaFJrSQ8rw5M). Tabs: Phoroneus (prologue to the contract), Chip, Kathay, Langley, Aysel, Albrecht, Assorted Interviews. It is ~3 million characters: never read it whole through the Docs API if a snapshot here will do.
+- **Writing happens in the Google Doc "War Idol — LN working"** (id 1QdW9UXBso-h3bhZ4nNmt3XYDHkKXyW6AaFJrSQ8rw5M). Tabs: Phoroneus (prologue to the contract), Chip, Kathay, Langley, Aysel, Albrecht, Assorted Interviews. It is ~3 million characters: never read it whole through the Docs API if a snapshot here will do. Never read **Overflow**; for LN word counts, count only the six story-arc tabs (exclude **Overflow** and **Assorted Interviews**).
 - **Converted chapters go to the Google Doc "War Idol — LN manuscript"** (id 1oUY3Hm0lyQPhqgCy26u6SC1kDI-LIRzpk_rDIXiszBU), one tab per arc, matching the working doc's tabs. Claude's additions are red until Wasu approves a chapter; then the red comes off.
 - **Manuscript layout: web style** (2026-12-05): a 10 pt gap after each paragraph, no first-line indent. Centred `* * *` only for a jump in time or place.
 - **The Google Docs win** if they disagree with anything in this folder.

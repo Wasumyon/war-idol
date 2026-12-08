@@ -37,3 +37,6 @@ The story bible owns the big picture and **wins any conflict**.
   first, and that is the point; it should read a little foreign even to the narrator (and the
   author). Don't chase it to keep it current or explain it to the reader. Like Pope's card games and
   makeup, the dated detail is what preserves her; the lock still becomes a star.
+- **Steps up when Phoroneus is in trouble** (added 2026-12-08). For all her bratty act, she can
+  take charge the moment he is faltering or compromised — blocking his view, pulling the drive,
+  taking point (e.g. PLUTO 08–08b).

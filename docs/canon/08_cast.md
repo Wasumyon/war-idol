@@ -98,6 +98,8 @@ detail and the supporting cast. The original design doc's cast table is the sour
     to `he` once P finds out.
   - **Persona (decided 2026-12-05):** Cranks up the loud conspiracy-broadcaster talk when he knows
     he is being filmed; off camera he still talks about conspiracies, just much less performatively.
+  - **Calm when others wig out (decided 2026-12-08):** Despite his jumpy streak, he becomes the
+    calm, steady one when everyone else is losing their nerve (e.g. PLUTO 08–08b).
 - **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) he
   is both the info dealer in Ottenok's chair and a member of the crew, its hacker on the jobs
   that need one, the loanshark's raids included. His own business comes first when it suits him.
