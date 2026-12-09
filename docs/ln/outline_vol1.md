@@ -112,6 +112,37 @@ bandits by choice**; the ambush is at Lerna's Icefall drop zones.
   fog, rain and meltwater lakes (canon §9: seasonal pillars). The bandits are there for the water. Ambush;
   P has his cane and leg, no gun; they grab Chip; a warning shot from the ridge; a raider lowers her visor:
   Langley. Pays off Cy's slip at Keno's (the Lerna supply drops, the pulled-back troops).
+  - Wasu, 2026-12-09: the raiders are the unseen enemy already in PLUTO's upper corridors at the end of 10
+    (the electrified javelin); P and Chip come out of the crater into them, surrounded. P grabs a Cerberus
+    rifle even though he'll be disarmed at once. The Cerberus fight honourably, defend P and Chip, and make
+    a last stand; men and Charons dropping in the dark, some to gunfire, most to the bandits' exotic,
+    low-tech, haphazard weapons. Seed a captured female Cerberus soldier; muddy "us vs them" here too.
+    Padre Rey is a merc hired by this bandit faction, which grew rich on smuggling and is having trouble in
+    its elections. Last lines: "Have you lost hope?" … eyes as blue as Ouranos … "Hope is that thing with wings."
+  - [proposed] Being disarmed while armed beats being caught with only a cane; it's the third time P loses
+    his weapon (after the holster in the fall).
+  - [proposed] P reads the fight by ear: Cerberus volleys vs mismatched noise (no rhythm, mixed calibres,
+    things that aren't guns), so he knows they're irregulars before he sees them; the dark gives the images
+    (muzzle flashes, javelin sparks, blood in each flash).
+  - [proposed] The bandits fight with their trade, the gear of Icefall water harvesting: harpoons for tethering
+    falling pillars, ice axes and saws, steam lances, cutting torches, rebar from bolt guns, sling-thrown charges.
+  - [proposed] One clean, disciplined shot among the sloppy noise; P clocks the one professional. It's Langley.
+  - [proposed] The Cerberus, worst and best: readers come out of Kathay's interlude hating the dog's-head
+    insignia, then men wearing it die defending P and Chip. Both true; P's read: soldiers are soldiers. Answers
+    Kathay's "us versus them" without him in the room.
+  - [proposed] The captured Cerberus woman shares the cell in 20: the Ministry beside Langley the half-deserter,
+    and a danger to P and Chip — she saw them on the Ministry's side, while Esagila's cover story calls them
+    Vigla traitors, so each side has reason to think they belong to the other.
+  - [proposed] The bandits have politics: the PLUTO raid is a campaign stunt for a faction losing a vote, a
+    spectacle like the Ministry's at Opiconsivia. Padre Rey blesses the campaign. Keep his canon baptism
+    question ("is it a person?", the series twist) for later volumes; give him something smaller here.
+  - [open] Is the election why P and Chip are kept alive? The War Idol as a trophy for a losing faction; Langley's
+    staged capture works because they're worth more alive.
+  - [open] The choke-out thread: she wouldn't have seen it (Wasu), but the soldier P choked out lives and the story
+    of the cane, the lion and the man who didn't kill spreads; she puts it together when she sees the cane in the
+    cell. Drop it if too neat.
+  - [open] Langley's line misquotes Dickinson ("Hope is the thing with feathers"): deliberate, a homeschooled
+    frontier girl half-remembering her schoolbooks?
 - **20. Captives by Choice** (≈1.8–2.2k). Langley stages their capture to stop a bloodbath and sits in the
   cell with them. She finally gets an answer to her question at Keno's ("Where did you pull that
   transmission?"). **The last page: a trace of her father — provisional.** Wasu's direction: he was on the
