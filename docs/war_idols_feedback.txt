@@ -1,0 +1,147 @@
+Notes I took as I went, then general feedback and advice
+
+Phoroneus
+- It's clear what tone you are aiming for. I see war vibes, a bit of noir in his interactions with Chip
+- Voice: distinct from others? or author's voice? -- watch
+- Lots of referencing things by name without explaining them. for a 1st-time reader it may be harder to follow
+- 01 is a bit hard to follow, there's a lot of cuts without transitions to ground you in where you are or what you're doing
+- 02 has better grounding. it mentions a place, you know where you're going, you know a person you're talking to in the first paragraph
+- Chip vs Phoro character dynamics. Chip's voice is distinct; if she's going to interact with Phoro, add a line or 2 about her noticing him. Think like this: each character has motivations; she's there for the room, before she's there for him. So for her to notice him, give us a good reason why.
+- Show vs tell: action lines in Chip-Phoro scene have a lot of "Thing happens. Other thing happens." in a novel you want more descriptive text.
+- I liked the drink sequence prose with Keno and Chip. That's probably the first time I felt immersed in the story, there's something nice about it.
+- 03 alley: Chip should speak early on. She has a loud voice and attitude in the previous scene, so it's odd that she would not be shouting or raising hell about it. "Same bit, more practiced and bombastic" -- move that into a sentence or two describing the action so a glossing reader understands what's going on better. Then show her reaction to getting pushed around. Also, if Phoro is here early, she would recognize him, so it may be better to have him hear her from a distance, come up and then do the rescue after it's already gone bad.
+- War idols title drop. cute, a little out of left field though? It's hard to imagine how we jump from "I rescued her from a few guys" -> "we're working together on a literal contract" without some better grounding, but I respect this is going style first
+
+General critique of Phoro's chapter: this follows 4 scenes
+- Prologue, Phoro losing his leg at war. Establishes tone
+- 01, aftermath. I thought this chapter was the hardest to follow because there's not much grounding. On second read I see there is stuff about recruitment, but nothing directly explains what he's signed up for or what he does.
+- 02, chance encounter meeting Chip.
+- 03, rescuing Chip from some guys. I think this section has weaker characterization. The guys are "bad guys" in the sense they have no real motivation or character, they exist just to put Chip in distress so we can conveniently rescue her.
+
+Some suggestions to improve chapter 03:
+- Where are we? Why are we here (alley)? Adding a paragraph to ground us in this: is it a bustling area? is it downtrodden and filthy? what kind of people live here? why is Phoro here other than for the sake of the plot?
+- Chip could express that this has happened before -- given the way it reads, you'd think she's pretty vulnerable to this. Try to get in her head. What would her reaction during and after actually be? Did something about This Time make it different from Another Time in a way that endears her to Phoro? It's just hard to believe that she would be trembling in a wet blanket without more grounding
+- A little bit more lead up to the "Our contract" part could be good
+- Opportunity for comfy: if you added a small extra scene, you could have Phoro bring her to a warm/safe place (apartment, room, bar, w/e) to make those arrangements, and sort of show how they get to the point of working together.
+
+
+---
+
+Chip
+
+- 01 I found the stream kinda hard to read -- I think you have to be thoughtful about how you present an interactive influencer chat in a novel because the formats are very different.
+- What is an Ottenokay? Chip mentions it, then Phoro mentions it, but I still have no idea what it is
+- Phoro's voice in exchange 02 is weaker and sounds more like author voice than a masculine war veteran that others refer to as an "old man"
+- "Normies are sheep" had me laughing lol I'm not sure if that's what you intended. It seems like sometimes the characters have very in-universe speech and sometimes they use modern slang, which can be funny if that's what you're going for.
+- 03 you use the phrase "Can it" twice. This is one that probably has better impact in VN. Needs description of the car, the feeling on the seat, that kind of thing.
+- 04 Phoro's voice line seems mis-marked on "…Isabella? Ooh, Isabella? So you DO have romance, young man!"
+- 05 "And… we're free." repeated twice. I like the prose in this opening actually. I like the countdown in paragraph 1 and the theme of blue.
+- 05 "We set up a shortwave radio and a pirate interview set in the back of the Arion." this is dropped with no follow-up or context, it feels like it belongs somewhere else. It doesn't directly tie into the conversation right after
+- 07 "The Watcher 6 tape blows up overnight and puts our viral man on every screen in Juno." -- show me. Why? Need a stronger connection from chapter 05-06-07 to understand how they fit together.
+- 07 this section is duplicated twice: "The Watcher 6 tape blows up overnight and puts our viral man on every screen in Juno. The Feed calls him a hero, and the girl who caught his last words his angel. Neither of us talks about the doomed man. By morning, a courier from the Logothete's office brings a half-time slot on the main stage, and a staff armband for me. Good publicity for them; a front-row post to watch Chip for me."
+- 07 section about "Logothete" has LOTS of big words. Try reading the sentence out loud to yourself and you will find places it is awkward to say/read. I like some of these big words tbh I would try to cut it about 50%.
+
+Analysis of what each chapter's doing for the story
+- 01 establishes Chip's character and streaming behavior
+- 02 shows Phoro and Chip interacting about the stream
+- 03 shows Phoro and Chip doing work together
+- 04 introduces a new character "Tank", and further establishes Chip on stream annoying her friends/coworkers
+- 05 I like the prose but I don't actually know what's happening. It's 2 scenes in one chapter, transitioning from what looks like finishing a run to a timeskip/montage describing what they're doing now/next. It seems like we are setting up for a gala?
+- 06 We're interviewing someone? Not clear how we got here? I found this chapter hard to read and follow.
+- 07 the gala foreshadowed/explained at 05. Lots of characters introduced, not a lot of connection to main characters.
+- 07B shows Chip performing at the gala?
+- 08 Revisits Keno's, slice of life, introduces new character Langley.
+- 09 unclear (seems beta/possibly from older plot)
+
+Suggestions to improve 05-06-07:
+- Remove 06 entirely. Instead, let it happen "in the background" and show 1/5th of it (the important/interesting part) as frontmatter to 07. You want to establish Chip, so show her reaction or handling while a guy breaks down or does something viral-worthy. I'm not sure that my reading of 06 made me feel like that would go viral so to speak.
+- 07 song lyrics are really hard to include in written media. Not sure I have a solution for you but I would shorten the march to 4 lines, and focus on using them to sell the identity of the country or the relation A has to it. (e.g. a singer for a dystopian country, what would she focus on?) -- the song as is doesn't mean much other than "Left for the anthem, right for the war" the rest is mostly about dancing but I see the intent.
+- 07 watch pacing. There are a LOT of words in this chapter from people who are lore figures we haven't met before and are seeing from a distance. What is Phoro thinking? What is Chip thinking? Put them together and let them have opinions in between chunks of Albrecht talking -- he even stops and talks with Phoro but I still have no idea what Phoro thinks/feels.
+- 07B same issue with song lyrics. You can't convey songs well in text, so keep it brief and focused on feeling. This one has 2 songs and a crying sequence in between.
+
+About "the invasion"
+- Check how many times you use the word "invasion". Is the invasion ever explained? Are aliens ever shown? In the intro, this would be a pretty good place to establish it because Phoro is losing his leg.
+
+---
+
+Kathay
+
+Analysis of what each chapter's doing for the story
+- 01 Another stream, shows Chip and Langley interacting. I finally know that Ott is a man/golem? I thought it was a place :)
+- 02 not sure how we got on a job? aliens, cool. I think we are rescuing Kathay but it took me 2 reads to get that.
+- 03 first interactions with Kathay + more mission
+- 04 continued interactions with Kathay + more mission
+- 05 We're in a safe room now? I see Kathay is a streamer too. Ott and K talk, then Ott and Phoro
+- 06 We were missing Chip? That surprised me
+- 06B fanservice
+- 07 in a box, presumably leaving/getting out of tube worm hell
+- 07B not clear what the base is, why we went here, maybe I didn't read close enough. Short. Reasonably effective, would be better with visuals
+- 08 reached destination
+- 08b rescue girls from weird room. I liked this weird room.
+
+I thought this chapter set was overall harder to follow and a lot more scattered than the Phoro + Chip chapters. However, it also shows us Ott and more interesting territory (underground?) than some of the earlier stuff.
+
+---
+
+Bad words feedback
+- stood out while reading: retard, hussy, normie, whores, bad bitches
+I'm not saying you can't use these words, it's your story. I'm just flagging these for you because when I read over them my brain says "that's edgy writing" and not necessarily good writing. You want your character's voice to sound like the character, not like the author writing the character. Does that make sense? So think about in context, how would this dialogue actually flow? Literally talk it out with yourself and imagine the character saying it.
+Quick example; Phoro says "hump it" instead of "fuck it" several times in Kathay chapter. If you're gonna have the swearing anyway, either commit or don't -- either say "fuck it" or don't have him casually say "retard" cos those are 2 different languages used by 2 different characters. If he's a gentleman that doesn't swear except under duress, you might pick other words when he's just mulling it over.
+Example of good usage; Garloid says "who are you accusing bitch" and this doesn't feel out of place with the way the character is talking or the context, and it's used to help demonstrate Ott's personality (who lightly admonishes him for the language).
+
+In the social circles I am from hard R is not acceptable to say. The audience you're aiming for probably will not care that much though. Honestly, I thought the line was pretty funny in its beat and delivery, but you have to weigh that against Phoro's characterization and the way the story is perceived. I think you could get a similar emotional beat across with any of "trash like me", "fuck-ups", "losers", "rejects", "assholes", "actual idiots", "bottom-feeders", "scum of the earth", etc. I just flag this for you because it felt out of place vs the rest of the script. Most of these words you have only used once. If you want the work's tone to feel mature, the trick is to use the nasty words in context with the right characters, or to find alternatives that fit the genre and setting. When anyone can randomly get nasty but otherwise wouldn't, it weakens the character's voice and overall writing. If everyone is nasty all the time, you've got, IDK, HuniePop or Crossed. HuniePop works because the whole game is self-aware ("trashy on purpose"), Crossed works because it's shock horror. If you want the HuniePop effect, then that's gotta be introduced early and stay as a consistent theme in the work; from my reading it seems like you want that but it comes and goes through the chapters.
+
+Normie isn't really a slur either obv. I just read "normies are sheep" and "your behavior needs correction" was like, haha funny meme lines, but also it seems wildly out of pocket for the setting and characters. If you wanna keep that vibe and exchange it would read better if the characters had established voices that use that kind of language more regularly/naturally, not in just 1 scene for fun. It's weird when you have invested all this world building and expect the reader to memorize lots of names of things/places/people, but then drop modern slang randomly for a meme. I think that can work if you lean into it more consistently though.
+
+---
+
+General thoughts
+
+You can tell this is/was a VN script. I think a lot of the beats you have would read better in VN than they do as full prose right now. For prose, you need more grounding and descriptive text because you have much fewer illustrations.
+
+Overall I think it's clear you have put a lot into the world building and I feel like I know the story and characters better now, which is cool. Some parts are in a rough state.
+
+Dialogue and voice
+- I think your voice on Chip is strongest and stays consistent. She's cute
+- Phoro's voice starts strong in the Phoro chapter, but it's much weaker as time goes on and he spends more time with the girls. You can't really tell him apart from a generic male anime protagonist and I think extra time into thinking about his lines would help. Moments of levity or pressure are felt better if they are rare with a masculine character like this.
+- Kathay I couldn't tell apart from Chip, they have similar personalities and roles as streamers. It isn't clear why to include her in the story?
+- Other side characters range from notably different voices to, eh, kinda sounds generic. Keno and Ott are serviceable. Aysel and Albrecht I think need another pass.
+
+Conflict
+- The biggest problem with the story: it's lacking conflict. Chip is successful at being an idol from the moment we rescue her. We go on "missions" but it's not clear who assigned us, what we're doing. (Missions being my word to describe, I don't know what, all the time we spend driving.)
+- A lack of conflict reads as wish fulfillment
+- A lot of scenes establish *world* but they don't establish conflict or story. So for the reader, I don't grasp what Phoro is feeling except occasionally he shuts down or has war flashbacks where the girls have to pull him out of it (Kathay's chapter shows him in pain).
+
+Conflict needs to be personal. Examples of conflict you could do:
+- Chip actually struggles as a streamer first
+- Chip and Kathay don't get along or are rivals instead of cooperating
+- Phoro's leg won't work in a moment they need it and he has feelings about being useless that Chip can reassure
+- Albrecht is evil and planning something that the protagonists have a vested interest in preventing
+- Introduce an alien creature that has a name and a face (e.g. the thing that took Phoro's leg could become a recurring villain)
+- Introduce a source of the aliens or someone high-power working with them secretly (e.g. Albrecht) and drop hints about it.
+- You probably want more than one of these. Have an overarching conflict/plot for the story to follow, a mini-conflict that gets us introduced/eased in to the larger plot as we uncover it
+- Chip being harassed by some guys is a motif, but none of the guys ever have plot relevance or involvement. You could easily elevate this by having one of her commentators try to get to her in a public/physical space and tie that off nicely to show Phoro protecting her
+- The moment where we see the clone lab is cool, but nothing leads up to this and nothing really comes out of it (it's at the far end so I assumed it's very beta writing still). You need stronger plot earlier, I would have stopped reading about midway through Chip's chapter as you were leading up to the gala if I had elected to read this on my own.
+
+Characters and story outline
+- Some characters are brought once and never mentioned again. Tank stands out as the worst of this, she's working with us? but is only in one chapter, briefly, as a prop for Chip's stream?
+- Keno's bar sees a lot of action, which seems fitting for the setting, but our relation to it and how we're working around it is hard to follow. I read the whole thing but I don't have any clue where Phoro and Chip live, what their day-to-day looks like when they aren't driving, etc. An example of grounding this -- Akiba's Trip is a very silly game, but it firmly places your HQ in a manga cafe, introduces you to the proprietor and the girls, and you go on with the main conflict from there. You have elements of this, but you're missing grounding of Phoro's daily life. Another example that's good is AI the Somnium Files, it does great at loredump + grounding at the same time and with an amnesiac protagonist to boot. In that one, you see Date's apartment and meet Aiba and the supporting cast very quickly, so you can then get on with "the stuff that you do."
+- You could probably cut your cast in half and have a better flowing story. I think for most emotional impact you could deepen Phoro/Chip and centralize the story around them. If you really like the angle of having a few different war idols, I would pick 3 (including Chip) and introduce them all relatively early, but that's more of a VN format.
+- When you reach for "bad guys" who aren't named or are just throwaway to make a point (the guys in Chip's alley chapter, the cygnus soldier) it's usually weak and less interesting writing. We know they are just there to get shown up or to make the place feel seedier. Stronger: named characters with real motivations; recurring cast; bad guys who demonstrate something about the world or the character intentionally. (examples of demonstrating: a cygnus soldier pressuring someone into drafting or inspection like HL2 combine stuff; a streamer fan who is attached to a specific aspect of Chip or has a request she doesn't feel comfortable with. These demonstrate a) world - drafts or b) character - something only Chip would do, not a generic streamer-fan interaction.)
+
+Things to lean into more
+- Intentionality of actions and scenes. Your scenes generally flow in a logical order and have continuity from one to the next, so you are already partway there. But not every action in every scene makes sense for the characters to do or clearly moves the plot forward. On revisions, you want everything in the story to have a purpose, and to cut anything that doesn't fit.
+- More prose and description of environment, people, especially at the start of scenes or transitions to new areas / intro to new characters. When you have prose, I often liked reading it. Don't drown us in it though, the motion and dialogue you have is also good, so trust your instinct on what's a good balance.
+- Changing of style between sections. Some sections read as stage plays or radio dramas. Others read as long blocks of noir inner monologue. It's kinda cool to have both, but for an LN the stage plays need more grounding; and the noir monologues feel out-of-place sometimes compared to the lighthearted dialogue. When I write, I try to read each paragraph with the one before and after it to evaluate for the flow of the whole story.
+- Phoro's voice. Do a whole character study on him and look at every line of dialogue. If you are writing a war veteran military guy that's a very particular voice. He's the player, so you want him to feel as the player feels (most times) and have depth. I think early Phoro is notably different from the Chip/Kathay chapters. Example of a good story centralized around a male protagonist's issue is Saya no Uta. The guy can't see other humans as humans, so much of his choices and personality are driven by this. You have with Phoro, what I'm reading is someone jaded who's taking care of these girls because they won't take care of themselves. That's a strong character, you can lean into it. I'd draw notes from Persona Dojima/Sojiro, Papa Nier, NIKKE Commander for vibes. All of them occupy sort of a stoic masculine father role. Right now he's also got a little note of Billy(ZZZ) when he's riding with the girls and getting into anime. If you intended that, I'd keep it, I think it is a fun element to the character just needs a little blending together so that he feels capable of both ranges all the time. Some ways of getting to this could be -- having him take care of the girls or advise them on life during downtime at base/home (fatherly); exploring him going out with one of the girls and trying to get on her level (dating sim adjacent probably better suited for VN, but I could see this being awkward-fun and later romantic); showing more scenes where Phoro is in a leading role or communicating with military (you have some of this but it needs clearer tie-in to the plot). When he's with the girls right now, I think Phoro often sounds more like a generic anime protagonist than the character you establish when he's on his own.
+
+Where I would end this story as it's currently written: probably at the end of Chip's chapters, or maybe cut the gala from Chip and merge some of Kathay's chapters together so you get more of the underground stuff earlier. Put the gala later as the final chapter if you want something to tie it off/sequel hook. Story example: if you had something like the undgerground lab reveal before the gala, and pinned it to Albrecht, this would really change the tone of the gala because you already know he's a bad guy. Then you could lean into like a Damon Gant energy where you know he's bad news, but he's also an authority figure, and the player experiences dramatic tension because we know but we can't reveal it. I have no idea if you intend him as a bad guy, I just give it as an example to show one way you might restructure the story to flow better if you did.
+I felt the story right now has clear through-line to around the end of Chip's chapter, and then after that it goes off the rails a little, starts introducing more named original characters, and loses track of the earlier named characters and plot threads without having really resolved them.
+
+If you are open to doing more writing from scratch or heavy revisions, here are my recommendations.
+- Revise cast. Focus on Phoro, Chip, and 1-2 other girls. Give those girls more screen time and their own focus, and formally fold them into war idols group early. You use idols with an S, but the intro implies it's Phoro+Chip's thing and then it's mostly those 2 adventuring together consistently.
+- For every character, write 1-2 paragraphs about their perspective and voice. Think about what's important to them, what they want in the story, what's standing in their way. Who are they under pressure. The more you can model in your head each character as a person, how they would act and think and speak, the better your writing for that character will be. This applies to protagonists, villains, and even minor NPCs are worth a quick study.
+- Pick a major villain to overcome ("alien sympathizer"), and a minor villain ("thug"), and a plot thread for each main character (Phoro=loneliness+military, Chip=streamer?vulnerability?fame and stardom?). Your early scenes are dealing with daily life and the minor villain, later scenes hint and then transition into the major plot as the early stuff resolves. Each scene needs to move one of these threads forward in some way, not just introduce a new character. Your base writing is good, so re-evaluate for structure.
+- Keno, Ott, Kathay, Langley, Tank: Do you need every single one? Do they have adequate screentime and serve purpose in the story? Will the player remember all of them? (I forgot about Langley while I was reading Kathay's chapter ...) --- you have a limited budget of attention to showcase and emphasize everything that you want to show, and probably more you want to show than room in that budget. So start by figuring out what is the most important to you and build the rest around it.
+- For random encounters: what are they demonstrating about world, a main character, or both? Push them so they are as justifiable as a scene with named characters, or remove them.
+- What do you most want the reader to feel as they're reading each section? You should style the writing for that section accordingly. I see you go for a broad range: sometimes funny or lighthearted anime antics, sometimes dramatic action and intrigue, sometimes noir and brooding. There's absolutely room for all this in your story. But I would flag each section/chapter and actually write down the intention and relevance to the story, then reread it while thinking about that, and you will probably find places you want to improve it.
