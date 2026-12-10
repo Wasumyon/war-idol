@@ -4,6 +4,7 @@
 > Word target: **35,000–75,000 words** (projected ~38–41k).
 > Working doc: `1QdW9UXBso-h3bhZ4nNmt3XYDHkKXyW6AaFJrSQ8rw5M` (**never read Overflow; read one tab at a time**).
 > Manuscript doc: `1oUY3Hm0lyQPhqgCy26u6SC1kDI-LIRzpk_rDIXiszBU`.
+> **Edit & feedback triage rules:** Read `E:\Work\AI\production\craft\story-craft.md` ("Triaging feedback & edit passes") before any edit pass — always sort notes into `[Fix]` / `[Upgrade]` / `[Choice?]` and never dump an unranked wall of red notes onto a draft.
 
 ---
 
