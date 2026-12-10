@@ -6,7 +6,9 @@
 ---
 
 ## Global Register Rules (Locked)
-- **In-world profanity:** `hump` / `hump it` / `dry hump` carries the same weight as `fuck` in Io's military slang — it is **not** a censored euphemism. Keep swearing grounded in Io's world and each speaker's voice, never lazy or trite.
+- **Profanity & in-world slang:**
+  - Treat profanity as a **marker of class and social mores**, not a morality meter — who uses which swear signals their background and social layer, distinct from the intent behind it.
+  - `hump` / `hump it` / `dry hump` carries the same weight as `fuck` in Io's military slang (not a censored euphemism), **but use invented swears sparingly**: like *choom* or *droog*, world slang works when it feels natural and catches on, and feels hokey if forced where plain, readable human speech hits cleaner. Keep swearing grounded in each speaker's voice, never lazy or trite.
 - **Enemy naming law (`docs/style_guide.md` §3):** `bugs` / `bots` (grunts, reactive), `beasts` (Phoroneus, reflective only), `the Horned` (civilians), `Sectoid` (briefings / people trying to sound briefed). No fourth synonym (cut `insectoid`).
 - **Stream economy terms (`docs/ln/notes.md`):** `turbo chat` / `turbo` (paid chat message), `tithe` (viewers'/streamers' verb/noun), `turbo-tithe` (superfan slang), `obol` (Io's coinage). Avoid generic `"donations"`.
 
@@ -16,6 +18,7 @@
 
 ### Phoroneus — VII. The Chariot
 - **Role:** Former Cheiro driver holding two opposing forces on the road by sheer will. Dry, physical, hard-boiled veteran; acts rather than explains.
+- **Voice anchor (`[provisional]`):** **Joshua Graham** (*Fallout: New Vegas* — Keith Szarabajka): low, dry, gravelly, measured baritone; unhurried, solemn, never melodramatic even when talking about fire and blood. *(Provisional — swap when a closer match is found.)*
 - **Voice & rhythm:**
   - Flat delivery, specific nouns (*gore*, *knife-rent*, *realgar*, *tantalum*). Never lyric or self-impressed.
   - Keeps subject `"I"` when acting; drops `"I"` when acted upon (`"Three recoils. A pipe across my back."`).
@@ -45,7 +48,7 @@
 ### Ty Ge — IX. The Hermit
 - **Role:** The blind, ruined prophet in the gutter holding up an uncomfortable lantern nobody wants to look at.
 - **Voice & rhythm:**
-  - Swings from wry, razor-sharp recognition (`"Is that what Albrecht calls his nancy boys now? You were there, weren't you, Decanus?"`) into Old Testament / revelatory cadence (`"Proclaim not your judgement on me! ... the ash is on my brow."`).
+  - Swings from wry, razor-sharp recognition (`"Is that what Albrecht calls his nancy boys now? You were there, weren't you, Decanus?"`) into **Shakespearean / King Lear** and Old Testament revelatory cadence (`"Proclaim not your judgement on me! ... the ash is on my brow."`). Push his phrasing slightly more Shakespearean where it lands naturally.
   - Uses pre-Albrecht military terms (`Decanus`, `Argos`) rather than the Ministry's new vocabulary.
 - **Never does:** Speaks in clean, clinical exposition; sounds like a harmless comic drunk.
 - **Golden anchor lines (Part 1):**
