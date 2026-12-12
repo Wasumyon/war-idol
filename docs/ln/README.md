@@ -3,14 +3,17 @@
 The LN is a separate book built from the same story as the VN. This folder is its local mirror.
 
 ## Where the text lives
-- **Writing happens in the Google Doc "War Idol — LN working"** (id 1QdW9UXBso-h3bhZ4nNmt3XYDHkKXyW6AaFJrSQ8rw5M). **Story-arc tabs (the only tabs read as story and counted for LN word counts):** `Phoroneus` (prologue to the contract), `Chip`, `Kathay`, `Langley`, `Aysel`, `Albrecht`. Read one tab at a time (never the whole doc if a single tab or snapshot will do). **Never read `Overflow`.** **Do not read meta/non-story tabs as story** (`Read Me`, `Doc Map`, `Feedback`, `Assorted Interviews`) unless Wasu explicitly asks.
-- **Converted chapters go to the Google Doc "War Idol — LN manuscript"** (id 1oUY3Hm0lyQPhqgCy26u6SC1kDI-LIRzpk_rDIXiszBU), one tab per arc, matching the working doc's tabs. Claude's additions are red until Wasu approves a chapter; then the red comes off.
+- **Volume 1 (`Phoroneus`, `Chip`, `Kathay`) lives locally in `docs/ln/vol1_working.md`** (migrated 2026-12-11). **The local Markdown file is the source of truth for Volume 1.** Edit it in VS Code; big structural passes happen in this single combined file before splitting approved chapters into `docs/ln/chapters/`.
+- **Volume 1 tabs in Google Doc "War Idol — LN working"** (id `1QdW9UXBso-h3bhZ4nNmt3XYDHkKXyW6AaFJrSQ8rw5M`: `Phoroneus`, `Chip`, `Kathay`) are **frozen as of 2026-12-11** (comment-only beta copy; no two-way sync).
+- **Volume 2+ tabs** (`Langley`, `Aysel`, `Albrecht`) remain in Google Doc "War Idol — LN working" until migrated. Read one tab at a time (never the whole doc if a single tab or snapshot will do). **Never read `Overflow`.** **Do not read meta/non-story tabs as story** (`Read Me`, `Doc Map`, `Feedback`, `Assorted Interviews`) unless Wasu explicitly asks.
+- **Converted / approved chapters** go into `docs/ln/chapters/` (and to Google Doc "War Idol — LN manuscript", id `1oUY3Hm0lyQPhqgCy26u6SC1kDI-LIRzpk_rDIXiszBU`, if needed for beta sharing).
 - **Manuscript layout: web style** (2026-12-05): a 10 pt gap after each paragraph, no first-line indent. Centred `* * *` only for a jump in time or place.
-- **The Google Docs win** if they disagree with anything in this folder.
+- **For Volume 1, the local `.md` wins.** For Volume 2+ tabs still in Google Docs, the Google Doc wins until migrated.
 
 ## What is in this folder
-- `snapshots/` — cheap UTF-8 Markdown copies of working-doc tabs, for agents to read and search. Name: `<tab>_working_<date>.md`. Claude's red text shows as **bold**. Re-take a snapshot before relying on it; Wasu edits the doc daily.
-- `chapters/` — approved manuscript chapters, one file each (`ch00_chaac.md`, ...), copied from the manuscript doc once approved.
+- `vol1_working.md` — **Volume 1 working manuscript** (combined `Phoroneus`, `Chip`, `Kathay`, ~41.5k words). Agents grep `###` headings and read only the chapter line range needed.
+- `snapshots/` — older UTF-8 Markdown copies of working-doc tabs (kept for reference until Pass 1 closes).
+- `chapters/` — approved manuscript chapters, one file each (`ch00_chaac.md`, ...), split out after structural passes and approval.
 - `outline_vol1.md` — Volume 1 (the contest entry): parts, chapter order, status, word budget. The game's beat list stays in `docs/outline.md`.
 - `notes.md` — typo fixes, open questions and proposals per chapter.
 - `fix_notes/` — the notes behind the yellow ⟦?N⟧ marks in the working doc, one file per tab (`fix_notes_<tab>.md`: mc-chip, kathay, kathay_warrens, langley, collector). Moved out of `scratch/` 2026-12-08.
@@ -30,4 +33,4 @@ Full guide for any project: `E:\Work\AI\ai-optimization\rules\vn-ln.md`. The War
 - LN register: short paragraphs, dialogue-forward, centred scene-break marks, end on the source's hook.
 - No new facts, names, places or plot; stop and ask on anything canon-flavoured. Keep [TK] marks.
 - Distances in klicks; register words per the style guide.
-- Every added word is marked (bold in chat, red in the doc). Wasu reviews in the manuscript Doc; nothing is approved until he says so.
+- Edit marks follow `docs/rules/editing.md`: in `.md` files, cuts are `~~cut~~`, reasons are `[WHY: ...]`, inline additions are `⟦...⟧`, and added paragraphs start with `* `. Nothing is approved until Wasu says so.
