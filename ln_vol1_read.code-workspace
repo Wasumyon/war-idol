@@ -1,0 +1,121 @@
+{
+  "folders": [
+    {
+      "name": "Vol 1 chapters",
+      "path": "docs/ln/chapters"
+    }
+  ],
+  "settings": {
+    "[markdown]": {
+      "editor.fontFamily": "'Georgia', 'Cambria', 'Times New Roman', serif",
+      "editor.fontSize": 16,
+      "editor.lineHeight": 27,
+      "editor.wordWrap": "bounded",
+      "editor.wordWrapColumn": 82,
+      "editor.lineNumbers": "off",
+      "editor.minimap.enabled": false,
+      "editor.renderWhitespace": "none",
+      "editor.folding": true,
+      "editor.smoothScrolling": true,
+      "editor.cursorSmoothCaretAnimation": "on",
+      "editor.padding.top": 24,
+      "editor.padding.bottom": 200,
+      "editor.quickSuggestions": {
+        "other": false,
+        "comments": false,
+        "strings": false
+      },
+      "editor.snippetSuggestions": "none",
+      "editor.wordBasedSuggestions": "off"
+    },
+    "zenMode.centerLayout": true,
+    "zenMode.fullScreen": false,
+    "zenMode.hideActivityBar": true,
+    "zenMode.hideLineNumbers": true,
+    "zenMode.hideStatusBar": false,
+    "zenMode.hideTabs": true,
+    "highlight.regexFlags": "gi",
+    "highlight.regexes": {
+      "(⟦\\?\\d+⟧|⟦seam:[^⟧]+⟧)": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#1a1a1a",
+            "backgroundColor": "#facc15",
+            "borderRadius": "3px",
+            "fontWeight": "bold"
+          }
+        ]
+      },
+      "(⟦[^⟧]+⟧)": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#ff6b6b",
+            "backgroundColor": "rgba(255, 107, 107, 0.12)",
+            "borderRadius": "3px"
+          }
+        ]
+      },
+      "(~~[^~]+~~)": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#b56565",
+            "textDecoration": "line-through"
+          }
+        ]
+      },
+      "(\\[(?:WHY|note|TK|OPEN|choice)[^\\]]*\\])": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#fbbf24",
+            "backgroundColor": "rgba(251, 191, 36, 0.14)",
+            "borderRadius": "3px"
+          }
+        ]
+      },
+      "(===[^=]+===)": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#60a5fa",
+            "backgroundColor": "rgba(96, 165, 250, 0.12)",
+            "borderRadius": "3px",
+            "fontWeight": "bold"
+          }
+        ]
+      },
+      "(\\{\\+\\+[^+]+\\+\\+\\})": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#ff6b6b",
+            "backgroundColor": "rgba(255, 107, 107, 0.12)",
+            "borderRadius": "3px"
+          }
+        ]
+      },
+      "(\\{--[^-]+--\\})": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#b56565",
+            "textDecoration": "line-through"
+          }
+        ]
+      },
+      "(\\{>>[^<]+<<\\})": {
+        "filterFileRegex": ".*\\.md$",
+        "decorations": [
+          {
+            "color": "#fbbf24",
+            "backgroundColor": "rgba(251, 191, 36, 0.14)",
+            "borderRadius": "3px"
+          }
+        ]
+      }
+    }
+  }
+}
