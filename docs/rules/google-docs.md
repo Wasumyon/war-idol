@@ -1,0 +1,3 @@
+<!-- task rules | updated 2026-12-11 | source: E:\Work\AI\ai-optimization\rules\tasks\google-docs.md | copied by sync-rules.ps1: edit the master, not this copy -->
+# Reading a Google Doc
+- Read only what the task covers. When the task is one tab or chapter of a big multi-tab doc, never read the whole doc to get at it (Claude: no Docs `read_doc`, not even into a file or through a helper): ask me to paste it, or export that tab in the browser (`/export?format=txt&tab=<tab id>`), and review it in chat (red marks in the doc need a whole-doc read for positions). Read the whole doc only when the task is the whole doc.
