@@ -21,10 +21,10 @@ The game outline's beats are cited by a short name with the number, e.g. "the ba
 - **The debt runs through it:** Chip's loan, the Showman's job, gone after PLUTO, still broke.
 - **Last page:** in the bandits' cell, a trace of Langley's father (provisional, see Part 4).
 
-## Part 1 — Introduction: The Contract (done, ≈7.6k)
+## Part 1 — Introduction: The Contract (done, ≈9.2k)
 | # | Chapter | Source (working doc tab) | Words | To do |
 |---|---|---|---|---|
-| 00 | Prologue: The Battle of Chaac Patera | Phoroneus 00 | 390 | — |
+| 00 | Prologue: The Battle of Chaac Patera | Phoroneus 00 | ≈2,000 | orbital drop + Chaac run + `A leg.` drafted 2026-12-11; strip draft notes & move `# 00.` heading to top |
 | 01 | The Recruiter & the Prophet of the Gutter | Phoroneus 01 | 1,640 | [open] reword "when dad moved out to the Jovian moons" (his family has been on Io for generations) |
 | 02 | Captain Keno's White Cow | Phoroneus 02 | 1,430 | pick P's drink (the `[choice]` list) |
 | 03 | The Alley & the Contract | Phoroneus 03 | 940 | — |
@@ -75,7 +75,7 @@ broken promises, shattered expectations. Langley, the most naive, has only begun
 **Settled by the draft:** the phantom pain Albrecht cured at Opiconsivia comes back in the Processing hall;
 Kathay learns about the Showman's job in the corpser ("You're henching for the Showman?!").
 
-## Part 4 — Conclusion (to write, ≈8–9.5k)
+## Part 4 — Conclusion (drafted in live `Kathay` tab as of 2026-12-11; needs prose conversion & `[tk]` fixes)
 Settled 2026-12-08: Volume 1 ends with P and Chip captured by the Icer Bandits; **Langley is with the
 bandits by choice**; the ambush is at Lerna's Icefall drop zones.
 - **17. The Prank** (≈2–2.5k).
@@ -175,9 +175,7 @@ bandits by choice**; the ambush is at Lerna's Icefall drop zones.
 - The rig's name (ARION on the hood; "Isabella" as P's joke; `Stagetank`).
 - Nemean Company vs Cohort (canon §15: Cohort); Chip's eye colour (ruby / blue / sapphire); dollars vs obols.
 
-## Word budget and calendar
-- Done: ≈28.5k usable prose (Phoroneus 4.4k, Chip ≈13.8k, Kathay ≈10.4k), before cuts.
-- To write: Interlude B, the fall, the Aysel rewrite, Part 4: ≈10–12k. **Landing ≈38–41k** (floor 35k).
-- The bigger job: script-to-prose conversion of every chapter (none converted yet).
-- [proposed] Dec 8–16 write; Dec 10–24 convert and approve in order; Dec 25–28 read-through, synopsis,
-  export; **submit Dec 29**.
+## Word budget and calendar (updated 2026-12-11)
+- **Live working-doc word counts (`War Idol — LN working`, 2026-12-11):** `Phoroneus` **6,825** · `Chip` **16,260** · `Kathay` **18,510** = **41,595 raw words** (already over the 35k contest floor; Part 4 is drafted through Langley's reveal and `END OF VOLUME 1` at the end of `Kathay`, though raw tabs still include draft notes, script tags, and `[tk]` blocks).
+- **Remaining work:** finish `Phoroneus` prologue sweep → export Vol 1 tabs to local Markdown (`docs/ln/chapters/`) and freeze Google Doc tabs → tune VS Code for prose editing → run independent Opus + Carbon audits and compare notes → convert remaining script-style dialogue (`P:`, `M:`, `L?:`) to LN prose, resolve `[tk]` notes (including the vehicle-bay register switch), and decide whether to add Interlude B (`H3R3T1C`).
+- [proposed] Dec 11–24 export, audit, convert and approve in order; Dec 25–28 read-through, synopsis, export; **submit Dec 29**.

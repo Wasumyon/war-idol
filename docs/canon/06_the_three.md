@@ -9,6 +9,8 @@ The story bible owns the big picture and **wins any conflict**.
 the narrator. One of them died in the weeks after. So **four landed, one is dead,
 three are alive.**
 
+**The battle's real toll (decided 2026-12-11, Wasu).** Many more came out of Chaac than the slogan admits: stranded, Gazestruck, reassigned, or wounded and fitted with prosthetics, and most don't show their old colours the way he does. Battles rarely kill everyone, even Cannae; painting Chaac worse than it was boosted morale, which is why the recruitment centres are packed. "The Three returned" is a slogan, not a count, like the reform's extra heads on the Cerberean seal. His own crew (§8, *Isabella*): Bartok died; Kallinikos survived and went back to the front; Moses went missing (AWOL, Gazestruck).
+
 **And the number stays soft.** The prose calls it *"a month later"* — keep it vague. He
 itemises his own rehabilitation to the month and rounds off his friend's death, and the blur
 is the tell. Do not tighten it to a figure, and do not reconcile it to this note.

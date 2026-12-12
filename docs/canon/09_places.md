@@ -21,9 +21,11 @@ The story bible owns the big picture and **wins any conflict**.
   **Argus Panoptes**, the Vigla's network of Watcher stations (§15): Hera's hundred-eyed
   watchman, serving Juno, watching where the Eye can't. On the page, **"Argos" is always the
   city and "Argus" or "the Panoptes" always the network**, so the two never blur.
-  **[proposed]** The recruiter's "Argus Panoptes" is the space battle where the network fell;
-  Watcher Station 6's slow rainbow over Loki is one of its scattered eyes (Hera set Argus's
-  eyes in the peacock's tail).
+  *(Decided 2026-12-11, Wasu:)* The recruiter's "Argus Panoptes" is the space battle the narrator
+  fought on a station for the last four months before Chaac. **Argus Panoptes was saved, with parts of it
+  destroyed**; Watcher Station 6 still stood during the Chaac drop and was scuttled months later. Seeds a
+  return-to-space arc in Vol 2 (restoring the station). **[proposed]** Watcher Station 6's slow rainbow
+  over Loki is one of its scattered eyes (Hera set Argus's eyes in the peacock's tail).
 - **Chaac Patera** — where the narrator was maimed. Verdigris hellpits.
 - **Keno's** — best dive bar in the new capital. Technically *the White Cow*, named for
   the myth: Io, Jupiter's harem-girl, hidden as a cow from Juno's jealousy. Everyone

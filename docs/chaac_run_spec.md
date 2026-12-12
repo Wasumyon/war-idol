@@ -46,8 +46,8 @@ This reverses the earlier plan (2026-11-16) to playtest the cut before adding an
 
 - **Roll-call payoff.** In the prologue, Bartok's roll call (*"I know all of them. Then
   mine."*) calls the name the player typed at New Game, and he cannot answer.
-- **The briefing speaks Ministry; the crew speak the street.** The form says *the Settling*;
-  the pilot says *landtide* (§15, language is allegiance).
+- **The briefing speaks Ministry; the crew speak the street** (§15, language is allegiance). Both
+  call the tide a *landtide*; the Ministry's press word *the Settling* is only [proposed] (§12, 2026-12-11).
 
 ## 4. Open
 
@@ -82,10 +82,10 @@ JOVIAN STANDARD [4050.163] · 4TH MONTH OF THE INVASION
 NEMEAN COHORT — THE PROUD LIONS OF THE JOVIAN SYSTEM
 VANGUARD // CHAAC PATERA
 DEKARCHOS [NAME], COMMANDING CHEIROSIPHON [HULL NO.]
-NEXT SETTLING: T+40
+LANDTIDE: T−40
 HOSTILE CONTACT. ARM UP.
 ```
-`NEXT SETTLING: T+40` is the tide clock the ground proves wrong (§12).
+`LANDTIDE: T−40` is the tide clock the ground proves wrong (§12).
 
 **The tide, by canon §12.** Feet first: camera rumble, then the horizon dips and rises, then the
 dust front crosses the plain. "Exaggerated" means a shorter wavelength, not a bigger number: a

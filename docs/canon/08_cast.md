@@ -122,6 +122,10 @@ detail and the supporting cast. The original design doc's cast table is the sour
 - **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) he
   is both the info dealer in Ottenok's chair and a member of the crew, its hacker on the jobs
   that need one, the loanshark's raids included. His own business comes first when it suits him.
+- ***Isabella*'s crew (Chaac Patera, decided 2026-12-10)** — Phoroneus's four-man cheirosiphon crew in the Nemean Cohort:
+  - **Bartok** — comms (*Mandator*). Formal and steady; slips into old-Latin *Decanus* and ribs Dek over Albrecht's Greek rebranding. **Completely dead** (killed at Chaac).
+  - **Kallinikos ("Kali")** — gunner (*Siphonarios*). Young punk-rocker **Varangian** (frontier bandit turned Ministry soldier for citizenship): mohawk with blue hydra heads inked across both shaved sides of his scalp; mocks Juno's turret as no fancier than a bandit *polybolos*. Survived Chaac and returned to the front; **Dek hears he died at the front, but it is fog of war — Kali is still alive.**
+  - **Moses ("Abba")** — driver. Onyx skin with a translucent, star-flecked shine (long-removed Polyhymnia bloodline marker; look ref: Tosh from SC2); speaks in a Tosh-like Coptic pidgin (*"bossman"*, *"Me think"*, *"da motion of da ocean"*) — not a class/rank marker, but imprinted from traveling with starfaring Coptic pilgrims (reflecting House Polyhymnia's ties to Io's religious movements and spiritual attunement); follows the Coptic/Eastern desert-father tradition (contrasting with Padre Rey's Latin Jesuit rite), muttering Bohairic Coptic (*"…nahmen evol ha pikhrom ente ti-Gehenna…"*) and crossing himself thrice before every drop (seeding Dek's own sign-of-the-cross reflex before the boost). **Went lost / MIA after Chaac** (AWOL and Gazestruck; Dek does not know whether he is alive until Vol 2).
 - Unwritten stubs: Aysel's stream, **Issac Thermidor** (intelligence officer), special
   ops, a wartuber, the bartender, duelling fans, a jaded soldier, a contented officer, a
   stoic soldier, a fake pioneer.
