@@ -33,7 +33,6 @@
     "zenMode.hideActivityBar": true,
     "zenMode.hideLineNumbers": true,
     "zenMode.hideStatusBar": false,
-    "zenMode.hideTabs": true,
     "highlight.regexFlags": "gi",
     "highlight.regexes": {
       "(⟦\\?\\d+⟧|⟦seam:[^⟧]+⟧)": {
@@ -116,6 +115,9 @@
           }
         ]
       }
-    }
+    },
+    "zenMode.showTabs": "single",
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
   }
 }
