@@ -1,7 +1,7 @@
 # War Idol — how every agent works here
 
 Every AI agent reads this file first, whatever tool it runs in. `CLAUDE.md` is the map of the
-project (engine, folders, code rules). `STATUS.md` says what is being worked on now.
+project (engine, folders, code rules). `STATUS.md` says what is being worked on now (carries `## Pulse` for the game and `## Pulse: LN` for the light novel).
 Rule modules from E:\Work\AI\ai-optimization: core, story, art, ui, vn-engine, delegation.
 
 Main branch: `master`. Remote: `https://github.com/Wasumyon/war-idol`. Tests: `powershell -File tools/run_tests.ps1`.
@@ -42,7 +42,7 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 - Engine gaps & migrations: if War Idol needs an engine feature, log it in the report and engine `docs/STATUS.md` ("Not built anywhere yet"). Moving a feature onto the engine updates its row in engine `docs/STATUS.md` in its own docs-only commit.
 
 
-<!-- rule-module: core | updated 2026-12-11 | source: E:\Work\AI\ai-optimization\rules\core.md -->
+<!-- rule-module: core | updated 2026-12-14 | source: E:\Work\AI\ai-optimization\rules\core.md -->
 ## Core rules
 
 ### Working with me
@@ -56,8 +56,8 @@ or a draft to match canon, without asking Wasu. Canon, bible and outline edits a
 - When I describe a bug or suggest its cause, treat my diagnosis as a hypothesis. Check the actual error, code or file before changing anything. If the evidence points elsewhere, tell me before fixing. Skip this for simple, obvious requests.
 
 ### Every session
-1. Start: `git status` and check the branch. If there are uncommitted changes you didn't make, stop and tell me before touching anything. Then `git pull`.
-2. Read the project's status file (STATUS.md / TASKS.md).
+1. Start (git repos): `git status` and check the branch. If there are uncommitted changes you didn't make, stop and ask before touching anything (never commit others' work without my OK). Then `git pull` if there is a remote.
+2. Read the project's status file (STATUS.md / TASKS.md, or what AGENTS.md names).
 3. Say the task back in one sentence before starting.
 4. One main task per session. Only one AI session writes in a repo's checkout at a time.
 5. Load only the files the task needs. Find line numbers with search/grep first and read targeted line ranges; do not dump whole multi-hundred-line files. Never load `.import` or `build/`, and don't load art files unless the task is an art task.
@@ -78,30 +78,28 @@ Stop and ask me; don't guess and carry on, when:
 - Don't infer decisions from old drafts; record decisions instead.
 - Inside a repo, files and folders starting with `_` are drafts, generated copies or archives, and so is `archive/`. Don't read, edit or use them as source unless asked.
 
-### Git
-- One step, one commit, with a message that says what changed. Commit before any risky step (moves, renames, bulk edits).
+### Git (git repos only)
+- Commit your own work as soon as a step is done and verified (code projects: tests first)—never leave finished edits uncommitted for me to commit later (mid-read prose exception: story editing rules). Commit before any risky step (moves, renames, bulk edits).
 - "Main" means the project's main branch, named in its AGENTS.md. Only a tiny one-file fix may go straight to it; anything beyond that goes on a feature branch.
 - Push branches freely. Merge into main only after my sign-off. Never force-push or rewrite history.
 - The engine is the exception: main only, and push nothing unless I ask.
 - Never commit ignored files.
-- Don't commit work you didn't make without telling me.
 
 ### Files & folders
 - The repo root holds current docs only. Dated reports and finished hand-offs go in `archive/`.
-- Scratch notes, temporary scripts and screenshots go in a git-ignored scratch folder, never the root. Nothing tracked may point into it.
-- Progress lives in the tracked status file (STATUS.md, or TASKS.md where the project uses it). Chat-to-chat notes go in scratch. No tracked HANDOFF.md.
+- Scratch notes, temporary scripts, review briefs/reports and screenshots go in a git-ignored scratch folder, never the root. Nothing tracked may point into it.
+- Progress lives in the tracked status file (STATUS.md / TASKS.md, or what AGENTS.md names): rewrite in place, never append, keep under ~50 lines. No tracked HANDOFF.md and no handover files—use a ready-to-paste opening prompt between chats.
 - Project work goes in the project's folder. Anything not tied to a project goes in `E:\Work\AI`.
-
-### On-demand rules (in `E:\Work\AI\ai-optimization\rules`)
-- Audit or cleanup: read `audit.md` first. "Stretch mode" or a radical target ("halve it"): `stretch.md`. A review by another model: `review.md`.
+- **On-demand rules** (in `E:\Work\AI\ai-optimization\rules`): `audit.md` (audits, cleanup), `stretch.md` ("stretch mode", "halve it"), `review.md` (another model's review).
 
 ### Hand-off (end of every session)
-- Commit (code projects: full test suites first).
-- Update the status file: what's done, what's next, what's blocked or waiting on me.
+- Make sure all your work is committed (git repos; code projects: full test suites first).
+- Rewrite the status file in place: what's done, what's next, what's blocked or waiting on me. Then rewrite its `## Pulse` block; read `docs/rules/pulse.md` first.
+- Before closing, if you fixed or decided items from a report, update that report's item tags and `Status:` line (keep unfinished reports in `scratch/`, never `archive/`).
 - List any branches awaiting my sign-off.
-- Log any decision made in the chat.
+- Log settled decisions as one dated line each (noting what they replaced) in the project's decision log or status file.
 - Tell me in plain words what changed, how to see it, and what I need to decide.
-- When the task is done and saved, say so and suggest a fresh session for the next one. If the same task continues but the session has grown long, save progress first, then suggest /compact.
+- When the task is done and saved, say so and suggest a fresh session with a ready-to-paste opening prompt (same when handing off to another project). If the same task continues in a long session, save progress first, then suggest `/compact`.
 <!-- /rule-module: core -->
 
 <!-- rule-module: story | updated 2026-12-11 | source: E:\Work\AI\ai-optimization\rules\story.md -->
@@ -133,14 +131,14 @@ The engine is its own repo, `E:\Work\AI\vn-engine`, linked into each game (not c
 - A fresh clone has no link; run the project's link script first.
 <!-- /rule-module: vn-engine -->
 
-<!-- rule-module: delegation | updated 2026-12-11 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
+<!-- rule-module: delegation | updated 2026-12-14 | source: E:\Work\AI\ai-optimization\rules\delegation.md -->
 ## Delegating & model choice
 | Tier | Models | Use it for |
 |---|---|---|
 | Fast/Cheap | Haiku, Flash | Mechanical or read-only work: renames, path fixes, searches, test runs, typos in non-story docs, crops. |
 | Everyday | Sonnet, Carbon | Most build steps, everyday staging and engine work, docs, lighter step-check reviews. |
-| Deep | Opus, Neon | Hard stages: subtle logic, cross-system changes, save formats, design/narrative grills, voice/pacing reviews, and high-stakes step checks. Fable only for whole-project audits where a wrong guess is costly. |
-| GPT | Codex | **Paused (GPT sub lapsed): don't call Codex or gpt-image until Wasu says he resubscribed.** Was: code offload and image generation. |
+| Deep | Opus, Neon | Hard stages: subtle logic, cross-system changes, save formats, design/narrative grills, voice/pacing reviews, and high-stakes step checks. |
+| GPT | Codex | **Paused until Wasu resubscribes:** no Codex or gpt-image calls. |
 
 - Unsure: start one tier lower and move up if the result disappoints. Don't use a bigger tier on routine file work. If a job fits a cheaper tier, say so before starting.
 - **Before handing work to a subagent, builder or linked session, or asking another model for a step check,** read `docs/rules/delegating.md`. Read-only lookups can go straight out.
