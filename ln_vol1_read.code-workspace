@@ -3,6 +3,10 @@
     {
       "name": "Vol 1 chapters",
       "path": "docs/ln/chapters"
+    },
+    {
+      "name": "LN passes",
+      "path": "docs/ln/passes"
     }
   ],
   "settings": {

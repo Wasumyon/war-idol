@@ -69,6 +69,6 @@
 ## To Be Expanded in Later Parts (from `docs/tarot_archetypes.md`)
 - **Part 1 (Ch. 04–05):** Tank (Keno's-network mechanic, supporting local).
 - **Interlude A:** Watcher 6 operator (grounded Vigla soldier).
-- **Part 2:** Albrecht (**IV — The Emperor**), Esagila (**II — The High Priestess**), Aysel (**XVII — The Star**), The Showman (**XV — The Devil**), Langley (**VIII — Strength**), Kathay (**XII — The Hanged Man**).
-- **Part 3:** Ott / The Faceless Man (**XVI — The Tower**).
+- **Part 2:** Albrecht (**IV — The Emperor**), Esagila (**II — The High Priestess**), **Aysel (XVII — The Star)** — *provisional voice anchor: cold, sneering posh British/Malfoy aristocratic edge under hot stage lights, masking real terror underneath*, The Showman (**XV — The Devil**), Langley (**VIII — Strength**), **Kathay (XII — The Hanged Man)** — *provisional voice anchor: cool, husky Japanese-VA boyish alto, sharply distinct from Chip*.
+- **Part 3:** **Ott / The Faceless Man (XVI — The Tower)** — full profile in `docs/voices/ottenok.md` (normal voice ref: `youtube.com/watch?v=zaXPGqTibd0`; lower distorted hidden-stream voice ref: `youtube.com/watch?v=MaNt1jJIVRE`).
 - **Part 4:** Padre Rey (**V — The Hierophant**), Esagila (mask cracked), Langley (unguarded).

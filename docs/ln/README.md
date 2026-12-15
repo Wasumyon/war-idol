@@ -15,6 +15,7 @@ The LN is a separate book built from the same story as the VN. This folder is it
 - `vol1_working.md` — **Volume 1 working manuscript** (combined `Phoroneus`, `Chip`, `Kathay`, ~41.5k words). Agents grep `###` headings and read only the chapter line range needed.
 - `snapshots/` — older UTF-8 Markdown copies of working-doc tabs (kept for reference until Pass 1 closes).
 - `chapters/` — Volume 1 by chapter, one file each: `00_prologue.md` … `09_icefall.md`, interludes `02b_` and `08b_` (split 2026-12-12 from the pass-1 review copy; still marked up, pending Wasu's read, then pass 2: script tags → prose).
+- `passes/` — pick sheets for focused passes during the read (e.g. `chip_voice_blockA.md`); shown in the read workspace as "LN passes".
 - `outline_vol1.md` — Volume 1 (the contest entry): parts, chapter order, status, word budget. The game's beat list stays in `docs/outline.md`.
 - `notes.md` — typo fixes, open questions and proposals per chapter.
 - `fix_notes/` — the notes behind the yellow ⟦?N⟧ marks in the working doc, one file per tab (`fix_notes_<tab>.md`: mc-chip, kathay, kathay_warrens, langley, collector). Moved out of `scratch/` 2026-12-08.
@@ -31,6 +32,7 @@ The LN is a separate book built from the same story as the VN. This folder is it
 - Wasu hands a chapter over by asking for the change and doesn't type in it until the agent says "done"; VS Code then shows the change at once. Other chapters are safe to edit meanwhile.
 - If his tab shows an unsaved dot, VS Code won't reload the file from disk, and saving warns that the disk copy is newer: **Overwrite** keeps his version, **Compare** shows both. The agent then re-applies its lines on the saved file.
 - Commit at handoffs (the end of a chapter or block, and before stage 2 clean-up), not mid-read, so VS Code's margin markers keep showing Wasu's changes since the last commit.
+- **Main writer for now: Opus** (Wasu, 2026-12-12). Other agents read and report; they write to a chapter only when Wasu hands it to them.
 
 ## Converting VN script to LN prose (Wasu's rules, 2026-12-05)
 Full guide for any project: `E:\Work\AI\ai-optimization\rules\vn-ln.md`. The War Idol specifics:

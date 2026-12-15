@@ -4,6 +4,8 @@ Ottenok is based on Faceless (the man in the green ski mask), with his blessing.
 
 ## Sources
 - **Presenter voice:** "The Dangers of AI Psychosis (Explained)" (FaceIess clips channel, 2025-08-21; youtube.com/watch?v=GBfJX4adTbk), first ~30 of 45 minutes read from the auto-transcript.
+- **Ott's normal voice reference (added 2026-12-10, Wasu):** "ART IS DEAD / CHAT GPT 4.0 / JOIN PLUNDERGANG" (Faceless; https://www.youtube.com/watch?v=zaXPGqTibd0).
+- **Hidden-voice stream / Faceless modulator reference (added 2026-12-10, Wasu):** lower, distorted version — "Discovering Black Independent Cinema" (Faceless; https://www.youtube.com/watch?v=MaNt1jJIVRE).
 - **Interview / normal voice:** still to study. Wasu has round-table interview videos with transcripts; that register is the one for Kathay's interview.
 
 ## Presenter voice (from the source above)

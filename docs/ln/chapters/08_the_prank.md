@@ -26,7 +26,7 @@ K: I can't think of anything else. If you're sure… put it over here, on this t
 
 I set it on the terminal's touch display. Nothing happens. I look at Kathay and he shrugs. Chip leans in, puffs up her cheeks and blows on the cube.
 
-As if on cue, the cube unlocks itself and expands into a bigger cube, then a bigger cube, until it's the size of a small takeout box. It begins to beep, slowly at first… counting down from 10 in big letters on every face.
+As if on cue, the cube unlocks itself and expands into a bigger cube, then a bigger cube, until it's the size of ~~a small takeout box~~ ⟦a sci-fi toaster oven: a little door, a window glowing orange, a timer dial ticking on the side⟧. [WHY: Wasu (12-14): the cube folds out into a miniature oven, which is how it makes something bigger than itself; nobody can tell what it is] It begins to beep, slowly at first… counting down from 10 in big letters on every face.
 
 C: What does that mean?!
 
@@ -34,7 +34,7 @@ P: How should I know?!
 
 Chip and Kathay duck behind the sides of the table and cover their ears.
 
-I flinch back as the cube explodes. Party poppers crackle and party blowers honk, and underneath the confetti is a little cake with a glazed fruit-tart heart and a single candle in it.
+I flinch back as ⟦the dial hits zero. *Ding!* A cartoon kitchen-timer ping, and⟧ the cube explodes⟦: the little oven's walls fly outward, harmless as cardboard⟧. [WHY: Wasu (12-14): a kitchen-timer ping, then the sci-fi mini oven's walls burst outward harmlessly and the cake is there; draft for Wasu to rewrite] Party poppers crackle and party blowers honk, and underneath the confetti is a little cake with a glazed fruit-tart heart and a single candle in it.
 
 The wall screens all light up with a figure whose height is still apparent while seated. His side-parted long hair reaches down his chest. He stares at us from behind small circular spectacles, one lens blue and one red, his fingers in a steeple. The images montage him from severe to smiling, with the words: CONGRATULATIONS!
 

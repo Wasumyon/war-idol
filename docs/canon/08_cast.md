@@ -119,6 +119,7 @@ detail and the supporting cast. The original design doc's cast table is the sour
     interior/exteriority. His devil-may-care attitude is armor for a genuine need to find and share
     the truth as best he can sense it — at odds with Io society and adult socioeconomic life,
     finding expression only on the niche pirate net.
+  - **The split at PLUTO (decided 2026-12-14, Wasu):** his first reaction to Phoroneus playing along with Esagila is disgust; once they collect themselves, he simply realizes the two of them have to do different things in different ways. The parting is a difference of method, not a break.
 - **Kathay is crew** (author, 2026-11-20). From the crew's reorganisation (outline Beat 26) he
   is both the info dealer in Ottenok's chair and a member of the crew, its hacker on the jobs
   that need one, the loanshark's raids included. His own business comes first when it suits him.

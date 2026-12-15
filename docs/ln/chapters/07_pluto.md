@@ -50,6 +50,12 @@ P: Then once we’re done, we’ll go back up the same way, wait for the light t
 
 C: PSYCHOPOMP!
 
+[WHY: tube worm forest beat (Wasu, 12-14): the worms turn to watch the corpser, but it’s a hard shell, so they lose interest. Safe, but terrifying from inside.]
+
+* The tunnel opens up and the roof climbs away into the dark. We’re crawling into a forest of them now, tube worms thick as reactor pipes, hanging down from the ceiling by the thousands. For a second it’s just scenery. Then the nearest one turns toward us. Then the one behind it. A ripple runs out ahead of us, row after row of plumes swinging our way like a crowd turning to see who walked in late. The bickering dies. Nobody in the coffin makes a sound.
+
+* One lowers itself right down onto the screen, so close I can see the feathery gills pulse. Drool strings off its plume and smears across the glass over Chip’s face. It drags along the shell with a wet, whispering scrape. Tap. Tap. Tasting us. Finding nothing but metal. Then it loses interest and sways back up into the dark with the others, and I realize I’ve been holding my breath this whole time. A pane of glass. That’s all that was between us and that.
+
 K: There’s lights!
 
 P: Quiet now! We’re entering the base!

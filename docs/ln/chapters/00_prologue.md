@@ -22,17 +22,19 @@ I fucking hate space.
 
 "Decanus," Bartok says in my ear. "Bearing's off center. Within tolerance. Cradle's green. Net's green. Lions are green! Ready to flash."
 
-"It's Dekarchos, Bartok."
+"It's Dekarchos now, Bartok."
 
-A static snort over the net. "Right, right — *Dekarchos*. Same brass, fresh Greek paint. ~~*Mandator* ~~Bartok calling in the lightning."
+A static snort over the net. "Right, right — *Dekarchos*. Same brass, fresh Greek paint. *Mandator* Bartok calling in the lightning."
 
-"⟦Kallinikos! How’s the Thunder?⟧" [WHY: his full name for first readers; "Kali" is saved for the climax ("KALI!")]
+"⟦Kallinikos! Thunder green?⟧"
 
-"When're you gonna call me Kali, Dek?" The Varangian kid flashes a raider's grin, blue hydra heads spilling out both sides of a mohawk flattened against the cheirosiphon's ⟦flame-rig⟧ frame. The magma wastes only send their best. Still, gotta admire the Ministry's cunning; swap sides for civilization and citizenship, kill two bandits with one bullet.
+"When're you gonna call me Kali, Dek?" The Varangian kid flashes a raider's grin, blue hydra heads spilling out both sides of a mohawk flattened against the cheirosiphon's ⟦turret⟧ frame. The magma wastes only send their best. Still, gotta admire the Ministry's cunning; swap sides for civilization and citizenship, kill two bandits with one bullet. [WHY: "turret" tells a first reader the cheirosiphon is an armoured vehicle; replaces "flame-rig", which chimed with "frame"]
 
 "When you lose your cherry, Kallinikos."
 
-"Oh, long overdue then. Juno ain't as flash as she thinks! Just aim and crank, same as our ⟦bolt-throwing⟧ polybolos." He squeezes the trigger, and a jet of green fire engulfs the viewports.
+"Oh, long overdue then." He squeezes the trigger, and a jet of green fire engulfs the viewports.
+
+ "Juno ain't as flash as she thinks! Just aim and crank, same as our ~~polybolos~~ ⟦harpoon gattlers⟧." [WHY: Wasu's pick, Kali's bandit slang; no "polybolos" this early; "harpoon" echoes Chapter 9's "hand-cranked harpoon organ-guns", where the polyboloi get their name]
 
 Ionian fire. Burns on nothing, even hotter than its Terran great-granddaddy.
 

@@ -34,6 +34,7 @@ class VoiceSpec:
     voice: str
     rate: str = "+0%"
     pitch: str = "+0Hz"
+    fx: str = ""  # optional ffmpeg -af filter (e.g. voice-changer distortion for Faceless)
 
 
 # Cast voice map — edit here to tune any character's voice, rate, or pitch.
@@ -45,22 +46,31 @@ CAST: dict[str, VoiceSpec] = {
     "C":                 VoiceSpec("en-US-AvaNeural", rate="+5%", pitch="+5Hz"),  # alt: en-US-AriaNeural
     "CHIP":              VoiceSpec("en-US-AvaNeural", rate="+5%", pitch="+5Hz"),
     "STRANGE PINK GIRL": VoiceSpec("en-US-AvaNeural", rate="+5%", pitch="+5Hz"),
-    "OLD MAN":           VoiceSpec("en-GB-ThomasNeural", rate="-4%", pitch="-8Hz"),
-    "TY GE":             VoiceSpec("en-GB-ThomasNeural", rate="-4%", pitch="-8Hz"),
+    "OLD MAN":           VoiceSpec("en-GB-RyanNeural", rate="-2%", pitch="-14Hz"),
+    "TY GE":             VoiceSpec("en-GB-RyanNeural", rate="-2%", pitch="-14Hz"),
     "KENO":              VoiceSpec("en-US-AndrewNeural", rate="-3%", pitch="-5Hz"),
     "RECRUITER":         VoiceSpec("en-US-EricNeural", rate="+3%", pitch="+2Hz"),
     "MARINE":            VoiceSpec("en-US-BrianNeural", rate="+4%", pitch="+3Hz"),
     "THUG":              VoiceSpec("en-US-SteffanNeural", rate="-2%", pitch="-8Hz"),
     "L":                 VoiceSpec("en-US-JennyNeural", rate="-2%", pitch="-2Hz"),
     "LANGLEY":           VoiceSpec("en-US-JennyNeural", rate="-2%", pitch="-2Hz"),
-    "E":                 VoiceSpec("en-GB-SoniaNeural", rate="-4%", pitch="-3Hz"),
-    "ESAGILA":           VoiceSpec("en-GB-SoniaNeural", rate="-4%", pitch="-3Hz"),
+    "E":                 VoiceSpec("en-ZA-LeahNeural", rate="-6%", pitch="-5Hz"),
+    "ESAGILA":           VoiceSpec("en-ZA-LeahNeural", rate="-6%", pitch="-5Hz"),
+    "AYSEL":             VoiceSpec("en-GB-SoniaNeural", rate="+8%", pitch="-2Hz"),  # alt: en-GB-LibbyNeural
     "R":                 VoiceSpec("en-IE-ConnorNeural", rate="-3%", pitch="-2Hz"),
     "PADRE REY":         VoiceSpec("en-IE-ConnorNeural", rate="-3%", pitch="-2Hz"),
     "K":                 VoiceSpec("en-AU-NatashaNeural", rate="+4%", pitch="-7Hz"),  # alt: en-US-MichelleNeural
     "KATHAY":            VoiceSpec("en-AU-NatashaNeural", rate="+4%", pitch="-7Hz"),
-    "A":                 VoiceSpec("en-GB-RyanNeural", rate="-4%", pitch="-8Hz"),
-    "ALBRECHT":          VoiceSpec("en-GB-RyanNeural", rate="-4%", pitch="-8Hz"),
+    "A":                 VoiceSpec("en-GB-ThomasNeural", rate="-5%", pitch="-10Hz"),
+    "ALBRECHT":          VoiceSpec("en-GB-ThomasNeural", rate="-5%", pitch="-10Hz"),
+    "OTT":               VoiceSpec("en-US-BrianNeural", rate="+0%", pitch="-2Hz"),
+    "OTTENOK":           VoiceSpec("en-US-BrianNeural", rate="+0%", pitch="-2Hz"),
+    "FACELESS":          VoiceSpec(
+        "en-US-BrianNeural",
+        rate="-4%",
+        pitch="-14Hz",
+        fx="highpass=f=180,lowpass=f=2800,acrusher=bits=10:mode=log:aa=1",
+    ),
     "HEADING":           VoiceSpec("en-US-ChristopherNeural", rate="-4%", pitch="-8Hz"),
 }
 
@@ -180,11 +190,22 @@ async def synth_segment(
     spec: VoiceSpec,
     extra_rate: int,
     out_mp3: Path,
+    ffmpeg_bin: str = "",
 ) -> None:
     async with sem:
         rate = shift_rate(spec.rate, extra_rate)
         comm = edge_tts.Communicate(text=text, voice=spec.voice, rate=rate, pitch=spec.pitch)
-        await comm.save(str(out_mp3))
+        if spec.fx and ffmpeg_bin:
+            raw_mp3 = out_mp3.with_suffix(".raw.mp3")
+            await comm.save(str(raw_mp3))
+            subprocess.run(
+                [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(raw_mp3), "-af", spec.fx,
+                 "-c:a", "libmp3lame", "-b:a", "48k", str(out_mp3)],
+                check=True,
+            )
+            raw_mp3.unlink(missing_ok=True)
+        else:
+            await comm.save(str(out_mp3))
 
 
 def make_silence(ffmpeg_bin: str, ms: int, out_mp3: Path) -> None:
@@ -271,7 +292,7 @@ async def render_chapter(
             spec = CAST["NARRATOR"] if single_voice else CAST.get(spk, CAST["NARRATOR"])
             seg = tmp_dir / f"seg_{idx:04d}.mp3"
             ordered_files.append(seg)
-            tasks.append(synth_segment(sem, text, spec, extra_rate, seg))
+            tasks.append(synth_segment(sem, text, spec, extra_rate, seg, ffmpeg_bin))
 
         await asyncio.gather(*tasks)
         concat_mp3s(ffmpeg_bin, ordered_files, out_mp3)

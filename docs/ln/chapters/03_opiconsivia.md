@@ -98,6 +98,132 @@ L: Hey—are you still recording?
 
 C: ⟦Still partners!⟧ We're gonna find your poppa!
 
+* ⟦END OF ARCHIVE⟧ [WHY: closes the Chip Feed transcript before P's live view (Neon); styled with the feed headers in pass 2 (#54)]
+
+* ⟦Chip stays with Langley and the feed. I drift to the edge of the crowd by the Arion while the faithful file back out into the vog.⟧ [WHY: seam from the archive into P's live view; draft for Wasu to rewrite]
+
+* ⟦A beggar works the stragglers with a bowl and a staff. Blue ink on a shaved scalp stops me cold.⟧ [WHY: where P spots Kali; draft]
+
+P: ⟦Stars and sulfur!⟧ Kallinikos? They said you died!
+
+I rush to him and stop. I put a hand on his shoulder. I ⟦won't⟧ believe ⟦it⟧ until I⟦'ve⟧ laid hands on him.
+
+Kali: And you believed ~~them~~ ⟦'em⟧?
+
+P: I should have known they couldn't have killed you.
+
+Kali: You know how it is with the ghosts out there⟦, innit⟧. Can't tell who's ~~alive or dead~~ ⟦breathing and who's brown bread⟧.
+
+I look him up and down. No more mohawk. His hair is just the blue ink of snapping hydra heads. Combined with his shaved and nearly naked body, it ⟦gives⟧ him a new imposing look. ⟦His head rides a hand's width above his collar. His arms and legs hang loose at the joints, three of them metal, one bare flesh, bobbing like buoys on a slow tide; now and then a hand thins to glass and comes back.⟧ But most ⟦disconcerting of all are⟧ his soft smile and his eyes. Downturned, pointed at the abyss, full of something I can't put a finger on. Fury? Peace? Pity? [TK: a touch of the gazers' fire at his eyes] [WHY: the floating body needs showing before "Or man or machine" (Neon); draft from Wasu's design and Musica's "fading in and out of translucency"]
+
+P: Or man or machine.
+
+He looks at my leg.
+
+Kali: Who can these days⟦, mate⟧.
+
+P: Nice... threads.
+
+I ruffle his bald head.
+
+P: This look suits you! You went back to the desert after all.
+
+Kali: ~~I did, but once~~ ⟦Didn't have much choice. Once⟧ a Varangian, always a Varangian. ⟦The brass didn't want a turncoat who'd walked out of Chaac. A month on, they had me back out front.⟧ I'm not trusted on neither side of ~~the border~~ ⟦the Line⟧. And then out there, after what we saw— [WHY: the brass threw him straight back as cannon fodder; pays off Ch 1's "one was gone a month later" (Neon, Wasu's catch); draft]
+
+P: —I don't know what I saw.
+
+He pauses, studying my features.
+
+Kali: Affirmative, Dek.
+
+He looks down, puts his hands together, one fist and one palm, one planet and one moon, together. He bows and smiles softly again.
+
+Kali: It was ⟦proper⟧ rough out there, scraping on the sands as a nugget. Io's sulfur and chlorine burned me when my suit was cut through.
+
+He waves his floating ⟦arm⟧, spinning it laterally at the shoulder like a drummer flourishing his sticks. [note: a drumstick twirl, not a drill spinning on its axis]
+
+Kali: But she saved me too. Burned the holes, cauterized the wounds. Gazers found me and took me in. They have a monastery out there. The rest is history.
+
+P: The "Cult of ⟦Impermanence and⟧ Bodily Detachment." Well... I'm glad you're taking it well.
+
+I take out a pack and offer ⟦it⟧ to Kali. I ⟦assume he'll⟧ refuse, but he gladly accepts. I ~~strike up a torch~~ ⟦strike a light⟧ and inhale as if I could ⟦breathe⟧ fresh air for the first time in months.
+
+P: What are you doing out here?
+
+Kali: I've come to see the "Prophet of the Gutter."
+
+P: ~~Old Ty?~~ ⟦The old man from the gutter?⟧
+
+Kali: You know him?
+
+P: Everyone knows the mad gazer on ~~Juno main street~~ ⟦Callisto Street⟧. Why would anyone travel from the wastes—
+
+Kali: He's got something to tell us on Brumalia.
+
+P: It's ⟦Opiconsivia⟧ now.
+
+He shakes his head.
+
+Kali: Juno, always reinventing herself, pretending to be all flash.
+
+P: So you will be joining the festivities then! I hope you lost your cherry in the desert, before you went all monk on me. I heard that they cut off your *bodily desires* too.
+
+I make a glance downwards.
+
+He gives a hearty chuckle.
+
+Kali: I told you, already long taken care of, Dek. But even the Cult celebrates opposite day⟦, bruv⟧.
+
+He mirrors my glance, and it's like time never moved on. Chip is shouting and waving at me in the distance. I give a curt nod.
+
+P: Well, it was good ⟦seeing⟧ you in seven pieces, ~~Kalli~~ ⟦Kallinikos⟧. You heard tell of the others?
+
+Kali: I buried Bartok at the monastery. You can come see him any time.
+
+P: Abba?
+
+He shakes his head and looks away. He crushes the cigarette and gives me his old nod. He picks back up his collection bowl and stamps twice with his staff.
+
+Kali: Well, can't leave your Kentarchos waiting.
+
+He goes the other way for a while and looks back.
+
+Kali: And it's Kali, Dek.
+
+* ⟦Siphonarios Kallinikos disappears into the vog.⟧ [WHY: Wasu's closing beat (via Neon): P holds on to the rank and full name]
+
+[TK: P rejoins Chip; off-camera, she asks him what he believes]
+
+P: They say atheists don't die in foxholes, but I've seen people die screaming all kinds of things. Things I thought stupid sounded smart, and smart things sounded stupid. I try all I can, thinking about how to survive the day.
+
+C: That's a ⟦cop-out⟧!
+
+P: Haha... Maybe so. Well... it does seem like we're being tested. Whether it's to pass on our genes or a test of character, there's some kind of trial to it.
+
+C: Like a game!
+
+P: Haha, yeah. One hell of a dangerous game.
+
+C: Then you do believe in a good God!
+
+P: How do you figure?
+
+C: Well, a test has to be given by a teacher, and the teacher has to be smarter than the student to grade him.
+
+P: Haha, that's one way to put it, though I think he'd be more like a general. What about you? What do you believe in?
+
+C: Money!
+
+P: Haha! That's refreshing. Never change.
+
+C: Don't knock it till you try it. It feels great!
+
+P: I might not know a lot about money, never had much neither. But ~~I but~~ I know hunger. And I know it never goes away.
+
+C: True. That's why I think one day we'll never go hungry again. We'll eat and never have to worry that we're eating too much, or whether we'll get to eat again. We'll be infinitely rich and never have to earn it by hurting people. We'll spend it on whatever we want, and it will last forever and never get old or lost again. That's what I believe. ⟦We'll⟧ grow old and wrinkly, and into soft babies again, and then we won't even know the difference one day.
+
+P: One day.
+
 * * *
 
 The Watcher 6 tape blows up overnight and puts our viral man on every screen in Juno. The Feed calls him a hero, and the girl who caught his last words his angel. Neither of us talks about the doomed man. By morning, a courier from the Logothete's office brings a half-time slot on the main stage, and a staff armband for me. Good publicity for them; a front-row post to watch Chip for me.⟦ Best seats in the house.⟧
