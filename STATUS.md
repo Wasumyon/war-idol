@@ -2,6 +2,13 @@
 
 Updated at the end of every session (see `AGENTS.md`, Hand-off). Last update: 2026-11-30 (ticket 019 built on `feat/019-vn-midscene-saves`).
 
+## Pulse: LN
+- Stage: Playtest / Polish
+- Progress: 41.7k words drafted (Vol 1); Wasu's pass-1 read touched 5 of 12 chapters (00, 01, 03, 07, 08); pass 2 (script tags to prose) 0 of 12
+- Next: Vol 1 submitted to the J-Novel Club contest by 2026-12-30
+- Waiting on wasu: 4 batches (15 [choice] flags in docs/ln/chapters, 20 picks in docs/ln/passes/chip_voice_blockA.md, synopsis in docs/ln/synopsis_vol1.md, unread chapters 02, 02b, 04, 05, 06, 08b, 09)
+- Updated: 2026-12-14
+
 ## Focus
 - **The runner and the stealth minigame.** Both will be playtested through upcoming game jams.
 - Story is written as it comes; ideas that turn up mid-build go to `docs/story_inbox.md`.
